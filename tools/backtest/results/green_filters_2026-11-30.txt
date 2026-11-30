@@ -1,0 +1,54 @@
+Entry filters that move the systems deeper into the green (governor 2026-11-30: "exclude [costs], find some ways to move more systems into
+Costs added back. PF = profit factor. R:R = avg win / avg loss. BE = break-even win rate for that R:R. Edge = win rate - BE.
+
+== PULLBACK: 444 trades, win 50%, R:R 1:1.30, BE 43%, edge +6, avg +0.15%, PF 1.29
+   unfiltered: train PF 1.62 sum +78 | test PF 0.90 sum -10  (2023 PF 0.54, 2025 PF 1.25)
+   filter (picked on train)                                    kept train PF |  test PF test sum test win    R:R  edge | per test year PF   | verdict
+   QQQ gap % >= -0.49                                          70%     2.06 |     0.82      -13      37% 1:1.38    -5 | 2023 0.49 2025 1.08 | 
+   prior close vs 20-day avg, with trade % >= -16.88           80%     1.93 |     0.85      -14      39% 1:1.31    -4 | 2023 0.47 2025 1.19 | 
+   weekday (0 Mon) >= 1.00                                     83%     1.89 |     0.88      -11      40% 1:1.33    -3 | 2023 0.51 2025 1.28 | 
+   QQQ prior-day return % >= -2.00                             90%     1.77 |     0.92       -7      40% 1:1.39    -2 | 2023 0.55 2025 1.32 | PASS
+
+== IBS-LONG: 305 trades, win 57%, R:R 1:1.19, BE 46%, edge +11, avg +0.57%, PF 1.56
+   unfiltered: train PF 1.75 sum +109 | test PF 1.40 sum +66  (2023 PF 1.32, 2025 PF 1.48)
+   filter (picked on train)                                    kept train PF |  test PF test sum test win    R:R  edge | per test year PF   | verdict
+   prior close vs 20-day avg, with trade % >= 0.80             80%     2.14 |     1.31      +41      55% 1:1.05    +7 | 2023 0.95 2025 1.79 | 
+   QQQ move since open % >= -0.21                              81%     2.02 |     1.48      +67      56% 1:1.17   +10 | 2023 1.57 2025 1.38 | test better
+   entry bar >= 1.00                                          100%     1.75 |     1.40      +66      56% 1:1.10    +8 | 2023 1.32 2025 1.48 | 
+   weekday (0 Mon) >= 0.00                                    100%     1.75 |     1.40      +66      56% 1:1.10    +8 | 2023 1.32 2025 1.48 | 
+
+== MIRROR: 157 trades, win 52%, R:R 1:1.59, BE 39%, edge +13, avg +0.70%, PF 1.70
+   unfiltered: train PF 1.33 sum +42 | test PF 3.27 sum +69  (2023 PF 7.49, 2025 PF 2.03)
+   filter (picked on train)                                    kept train PF |  test PF test sum test win    R:R  edge | per test year PF   | verdict
+   UVXY prior-day return % <= -2.77                            61%     2.14 |     6.17      +51      79% 1:1.62   +41 | 2023 4.61 2025 7.18 | test better
+   QQQ gap % <= 0.32                                           72%     2.12 |     1.43       +7      64% 1:0.81    +9 | 2023 28.21 2025 0.16 | 
+   QQQ move since open % <= 0.16                               71%     1.99 |     5.64      +77      75% 1:1.88   +40 | 2023 7.19 2025 4.54 | test better
+   first-bar rel. volume >= 0.83                               70%     1.79 |     3.84      +53      70% 1:1.67   +32 | 2023 5.65 2025 2.98 | test better
+   QQQ prior-day return % >= 0.65                              72%     1.76 |     3.62      +42      73% 1:1.33   +30 | 2023 6.21 2025 2.78 | test better
+   prior-day range % <= 3.63                                   70%     1.76 |     3.54      +69      69% 1:1.60   +30 | 2023 7.49 2025 2.20 | test better
+
+== DIP: 232 trades, win 58%, R:R 1:1.22, BE 45%, edge +13, avg +0.59%, PF 1.67
+   unfiltered: train PF 1.91 sum +101 | test PF 1.38 sum +36  (2023 PF 1.03, 2025 PF 1.80)
+   filter (picked on train)                                    kept train PF |  test PF test sum test win    R:R  edge | per test year PF   | verdict
+   move since open with trade % <= 0.17                        70%     2.54 |     1.46      +30      53% 1:1.30    +9 | 2023 1.12 2025 1.85 | test better
+   prior close vs 20-day avg, with trade % >= -3.42            90%     2.34 |     1.53      +45      56% 1:1.21   +11 | 2023 1.17 2025 1.94 | PASS
+   QQQ prior-day return % >= -2.46                             90%     2.05 |     1.33      +31      53% 1:1.17    +7 | 2023 1.03 2025 1.69 | 
+   prior-day range % >= 0.93                                   90%     2.02 |     1.47      +41      55% 1:1.18   +10 | 2023 1.10 2025 1.91 | PASS
+   entry bar >= 1.00                                          100%     1.91 |     1.38      +36      54% 1:1.17    +8 | 2023 1.03 2025 1.80 | 
+   weekday (0 Mon) >= 0.00                                    100%     1.91 |     1.38      +36      54% 1:1.17    +8 | 2023 1.03 2025 1.80 | 
+
+== RELVAL: 174 trades, win 54%, R:R 1:1.26, BE 44%, edge +10, avg +0.29%, PF 1.48
+   unfiltered: train PF 2.08 sum +55 | test PF 0.90 sum -5  (2023 PF 0.95, 2025 PF 0.88)
+   filter (picked on train)                                    kept train PF |  test PF test sum test win    R:R  edge | per test year PF   | verdict
+   UVXY prior-day return % <= 6.35                             89%     3.03 |     0.97       -1      50% 1:0.97    -1 | 2023 0.82 2025 1.10 | test better
+   move since open with trade % <= -0.99                       70%     2.89 |     0.73      -13      48% 1:0.79    -8 | 2023 0.85 2025 0.67 | 
+   weekday (0 Mon) >= 1.00                                     85%     2.76 |     0.76      -12      47% 1:0.87    -7 | 2023 0.82 2025 0.74 | 
+   prior-day range % >= 1.20                                   70%     2.54 |     0.70      -15      50% 1:0.70    -9 | 2023 0.97 2025 0.59 | 
+   QQQ prior-day return % <= 1.52                              89%     2.32 |     0.90       -5      53% 1:0.81    -3 | 2023 1.07 2025 0.84 | 
+   QQQ gap % <= 0.92                                           89%     2.25 |     0.97       -1      52% 1:0.91    -1 | 2023 0.95 2025 0.98 | PASS
+
+PASSING FILTERS (test PF unfiltered -> filtered):
+   PULLBACK  QQQ prior-day return % >= -2.00                         keeps 90% of trades | test PF 0.90 -> 0.92
+   DIP       prior close vs 20-day avg, with trade % >= -3.42        keeps 90% of trades | test PF 1.38 -> 1.53
+   DIP       prior-day range % >= 0.93                               keeps 90% of trades | test PF 1.38 -> 1.47
+   RELVAL    QQQ gap % <= 0.92                                       keeps 89% of trades | test PF 0.90 -> 0.97
