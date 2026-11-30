@@ -72,8 +72,9 @@
     "v0": 223209.55
    }
   },
-  "status": "open",
+  "status": "closed",
   "ticker": "SOXS",
-  "xbar": null
+  "why": "stop",
+  "xbar": 32
  }
 }
