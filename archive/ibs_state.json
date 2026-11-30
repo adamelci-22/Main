@@ -45,5 +45,28 @@
  "2026-11-25": {
   "signals": {},
   "status": "none"
+ },
+ "2026-11-30": {
+  "signals": {
+   "QQQ": {
+    "ibs": 0.9654,
+    "kind": "mirror",
+    "side": -1,
+    "v0": 1037394.45
+   },
+   "SOXX": {
+    "ibs": 0.9889,
+    "kind": "mirror",
+    "side": -1,
+    "v0": 1185341.5
+   },
+   "XLK": {
+    "ibs": 0.9796,
+    "kind": "mirror",
+    "side": -1,
+    "v0": 223209.55
+   }
+  },
+  "status": "signal"
  }
 }
