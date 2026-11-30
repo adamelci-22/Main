@@ -258,3 +258,13 @@
 - **Controls:** losing streak 1 of 5. PULLBACK lost yesterday (UVXY -$62.76) but the same-system loss block resets daily. Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24, so no skip.
 - **Cycle (D4):** no pending proposal, no approved challenger. NVDQ drop paper trial continues.
 - **Container:** uptime 0 at 8:43 (restarted). 9:30 waiter started. Triggers were updated for v5.2.70 on 11-24 and are enabled.
+
+## 2026-11-30 (Monday) 9:00 research, rulebook v5.2.70
+- **IBS-TREND SIGNAL TODAY: MIRROR on QQQ (SQQQ), SOXX (SOXS), XLK (TECS).** Prior session 2026-11-25 (11-27 early close is a NO_TRADE day and not in the store). All three closed below their 20-session average with IBS above 0.95 (QQQ 0.97, SOXX 0.99, XLK 0.98). `ibs_trend.py enter --now 09:35` picks the leg. 9:35 waiter started.
+- **9:00 value:** $2,538.49, all cash, flat. No positions, no open orders, no overnight position. Account high $2,634.56, drawdown stop $1,975.92 (value -3.65% from the high).
+- **RELVAL prep (20 sessions ending 2026-11-25), triggers at |rp|:** SOXX 5.05%, IWM 2.36%, XLK 1.63%, DIA 2.64%, XLF 3.39%, XLRE 3.76%, XLE 4.35%.
+- **Overnight leg (v5.2.70):** first live day for the QQQ SOXX IWM XLK FXI set (YINN leg).
+- **Controls:** losing streak 1 of 5. Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24, no skip.
+- **Cycle (D4):** no pending proposal, no approved challenger. NVDQ drop paper trial continues.
+- **Triggers (A2):** all 8 standing triggers enabled. Holiday pause pairs scheduled for 12-24/12-28 and 12-31/1-4.
+- **Container:** uptime 0 at 8:42 (restarted). RVOL baseline 2026-10-30..2026-11-27 -> `archive/paper_rvol_2026-11-30.json`. 9:30 and 9:35 waiters started.
