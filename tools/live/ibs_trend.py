@@ -33,6 +33,9 @@ OVN_LEG = dict(LEG, **{p: v[0] for p, v in OVN_ADD.items()})
 def ovn_proxies(day): return [p for p in LEG if not (p in OVN_DROP and day >= OVN_DROP[p])] + [p for p, v in OVN_ADD.items() if day >= v[1]]
 FAM_LEG = dict(LEG, SPY='SPXL'); FAM_INV = dict(INV, SPY='SPXS')    # v5.2.67 (governor 2026-11-20 "lets add spy"): SPY joins the 9:35 family only; the overnight leg keeps LEG
 LO, HI, SMA, STOP_PCT, LEV, COST = 0.10, 0.95, 20, 1.0, 3, 0.06
+MIRROR_TRAIL = dict(frm='2026-12-01', g=3, arm=0.5, trail=0.75)   # v5.2.71 (governor 2026-11-30 "let's do that"): MIRROR only. On 15-minute closes
+# (bars 3, 6, 9 ... = the 9:50, 10:05, 10:20 ... closes) once the best close is 0.5R up, sell at the next bar's open when a 15-minute close is 0.75R
+# under that best close. R = 1% of the proxy. Evidence: tools/backtest/results/lag_trail_all_2026-11-30.txt (+3.0 pts/yr, max DD 23.1% -> 19.8%, win 45% -> 52%).
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
 OUT_BAR = 77                                            # the 15:55 bar: the position is sold at its open
@@ -104,17 +107,25 @@ def check(store, day, strict=False):
     return out
 
 
-def model(b, K, side=1):
+def model(b, K, side=1, day=None):
     """b: today's proxy bars (completed bars 0..K-1). Entry at the 9:35 open; side +1 = long leg, -1 = inverse leg (the proxy stop is above).
-    Returns dict(status, side, entry, stop, xbar, px, why)."""
-    e = b[1][0]; stop = e * (1 - side * STOP_PCT / 100)
+    MIRROR (side -1) from MIRROR_TRAIL['frm']: the 15-minute trail (v5.2.71). Returns dict(status, side, entry, stop, xbar, px, why, best)."""
+    e = b[1][0]; stop = e * (1 - side * STOP_PCT / 100); r = e * STOP_PCT / 100
+    tr = MIRROR_TRAIL if (side < 0 and day is not None and day >= MIRROR_TRAIL['frm']) else None; best = 0.0; leave = None
     for j in range(1, min(K, OUT_BAR)):
         o, h, l = b[j][0], b[j][1], b[j][2]
+        if leave is not None:
+            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=o, why='trail', best=best)
         if (l <= stop) if side > 0 else (h >= stop):
-            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=min(stop, o) if side > 0 else max(stop, o), why='stop')
+            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=min(stop, o) if side > 0 else max(stop, o), why='stop', best=best)
+        if tr and j % tr['g'] == 0:
+            cr = (b[j][3] - e) * side / r; best = max(best, cr)
+            if best >= tr['arm'] and cr <= best - tr['trail']: leave = j
+    if leave is not None:     # the trail fired on the last completed bar: sell now (the next bar's open is the model price)
+        return dict(status='closed', side=side, entry=e, stop=stop, xbar=leave + 1, px=b[leave][3], why='trail', best=best)
     if K >= OUT_BAR:
         return dict(status='closed', side=side, entry=e, stop=stop, xbar=OUT_BAR - 1, px=b[OUT_BAR][0] if K > OUT_BAR else b[OUT_BAR - 1][3], why='time')
-    return dict(status='open', side=side, entry=e, stop=stop, xbar=None, px=b[K - 1][3], why=None)
+    return dict(status='open', side=side, entry=e, stop=stop, xbar=None, px=b[K - 1][3], why=None, best=best)
 
 
 def pct_leg(m): return LEV * m.get('side', 1) * (m['px'] / m['entry'] - 1) * 100 - COST
@@ -203,11 +214,13 @@ def cmd_manage(argv):
     if not bars: print(f"IBS-TREND: no {p} bars for {day} in the dump - refetch; the resting stop protects the position (A4.5)."); return
     K = P.t2k(opts['now']) if 'now' in opts else (max(bars) - 570) // 5 + 1
     if K < 2: print(f"IBS-TREND {leg}: entered at 9:35, first management at 9:40."); return
-    b = P.grid(bars, min(K, 78)); m = model(b, min(K, 78), s.get('side', 1)); lnow = None
+    b = P.grid(bars, min(K, 78)); m = model(b, min(K, 78), s.get('side', 1), day); lnow = None
     if leg in raw and day in raw[leg]: lg = P.grid(raw[leg][day], min(K, 78)); lnow = lg[-1][3] if lg else None
     if m['status'] == 'open':
         print(f"  HOLD IBS-TREND {leg} (proxy {p} entry {m['entry']:.2f}, model stop {m['stop']:.2f}, now {m['px']:.2f}, {pct_leg(m) + COST:+.2f}% on the leg)"
-              + (f", {leg} {lnow:.2f}" if lnow else '') + f". Stop-market rests at F x {1 - LEV * STOP_PCT / 100:.2f}. Sell at the 15:55 slot. No new entries.")
+              + (f", {leg} {lnow:.2f}" if lnow else '') + f". Stop-market rests at F x {1 - LEV * STOP_PCT / 100:.2f}. Sell at the 15:55 slot. No new entries."
+              + (f" MIRROR trail (B6.5a): best 15-minute close {m['best']:.2f}R" + (f", exit on a 15-minute close at or under {m['best'] - MIRROR_TRAIL['trail']:+.2f}R" if m['best'] >= MIRROR_TRAIL['arm'] else f", arms at {MIRROR_TRAIL['arm']:g}R")
+                 if s.get('side', 1) < 0 and day >= MIRROR_TRAIL['frm'] else ''))
         return
     first = s.get('status') == 'open'
     if first:
@@ -218,7 +231,11 @@ def cmd_manage(argv):
             if new: w.writeheader()
             w.writerow(dict(day=day, system='IBS', side=s.get('kind') or ('long' if s.get('side', 1) > 0 else 'mirror'), proxy=p, ticker=leg, ibs=s['signals'][p]['ibs'], entry_time='9:35', entry_px_proxy=f"{m['entry']:.4f}", stop_proxy=f"{m['stop']:.4f}",
                             exit_time=P.k2t(m['xbar'] + (1 if m['why'] == 'time' else 0)), exit_px_proxy=f"{m['px']:.4f}", exit_reason=m['why'], pct_leg=f"{pct_leg(m):.3f}"))
-    if m['why'] == 'time':
+    if m['why'] == 'trail':
+        tr = MIRROR_TRAIL
+        print(f"  MIRROR TRAIL EXIT (v5.2.71, B6.5a): the {P.k2t(m['xbar'] - 1)} 15-minute close is {tr['trail']:g}R under the best close ({m['best']:.2f}R up). Cancel the resting stop, "
+              f"sell ALL {leg} now (marketable limit), verify flat, log. Model {pct_leg(m):+.2f}% on the leg. No new entry today (B6.6).")
+    elif m['why'] == 'time':
         print(f"  IBS EXIT (15:55, B6.5): cancel the resting stop, sell ALL {leg} now (marketable limit), verify flat, then buy USDG only if the rule is ON (B4.8). Model {pct_leg(m):+.2f}% on the leg.")
     else:
         print(f"  IBS-TREND model STOPPED at {P.k2t(m['xbar'])} (proxy {p} touched {m['stop']:.2f}); model {pct_leg(m):+.2f}% on the leg. Check the real stop filled (get_equity_orders). "
@@ -248,7 +265,7 @@ def cmd_replay(argv):
                     rv = b[0][4] / s['v0'] if s['v0'] else 0.0
                     if best is None or rv > best[1]: best = (p, rv, b, s['side'])
             if best:
-                m = model(best[2], 78, best[3]); g = pct_leg(m); by[d[:4]] = by.get(d[:4], 1.0) * (1 + min(1.0, 3.0 / (LEV * STOP_PCT)) * g / 100); n += 1
+                m = model(best[2], 78, best[3], d); g = pct_leg(m); by[d[:4]] = by.get(d[:4], 1.0) * (1 + min(1.0, 3.0 / (LEV * STOP_PCT)) * g / 100); n += 1
         for p in LEG:
             b = bars(p, d)
             if b: store[p][d] = day_row(b)
