@@ -1,0 +1,8 @@
+Book-level test of the two entry filters from green_filters (governor 2026-11-30 "Do it"): DIP skips a signal when the prior close is more
+trades: DIP 232 -> 215 kept (PF 1.59 -> 1.84); MIRROR 157 -> 112 kept (PF 1.62 -> 2.60); RELVAL 174; PULLBACK 444
+
+book                              | year returns 22 23 24 25 26             | 5-yr total | train 22/24/26 | test 23/25 | max DD | worst-year DD | verdict
+v5.2.71 book (no filters)         | +188.7  +36.3  +35.5 +127.7 +132.9 |     +2728% |          +811% |      +210% |  18.4% |         18.4% | 
++ DIP 20-day filter               | +196.6  +36.3  +31.7 +136.0 +132.9 |     +2827% |          +810% |      +222% |  18.4% |         18.4% | fails
++ MIRROR first-5-minute filter    | +199.6  +31.9  +38.4 +142.3 +136.5 |     +3031% |          +880% |      +219% |  19.2% |         19.2% | qual
++ both filters (v5.2.72)          | +207.7  +31.9  +34.5 +151.1 +136.5 |     +3141% |          +879% |      +231% |  19.2% |         19.2% | qual
