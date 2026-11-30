@@ -36,6 +36,9 @@ LO, HI, SMA, STOP_PCT, LEV, COST = 0.10, 0.95, 20, 1.0, 3, 0.06
 MIRROR_TRAIL = dict(frm='2026-12-01', g=3, arm=0.5, trail=0.75)   # v5.2.71 (governor 2026-11-30 "let's do that"): MIRROR only. On 15-minute closes
 # (bars 3, 6, 9 ... = the 9:50, 10:05, 10:20 ... closes) once the best close is 0.5R up, sell at the next bar's open when a 15-minute close is 0.75R
 # under that best close. R = 1% of the proxy. Evidence: tools/backtest/results/lag_trail_all_2026-11-30.txt (+3.0 pts/yr, max DD 23.1% -> 19.8%, win 45% -> 52%).
+V72_FROM = '2026-12-01'     # v5.2.72 (governor 2026-11-30 "Do it"): entry filters, B6.4a
+MIRROR_QQQ_MAX = 0.16      # MIRROR: skip the signal when QQQ's first 5-minute bar (9:30-9:35) rose more than 0.16%
+DIP_FLOOR = -3.42          # DIP: skip the signal when the prior close is more than 3.42% under the average of the 20 closes before it
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
 OUT_BAR = 77                                            # the 15:55 bar: the position is sold at its open
@@ -187,8 +190,18 @@ def cmd_enter(argv):
     if s.get('status') in ('open', 'closed', 'skipped'): print(f"IBS-TREND: today's trade is already {s['status']} ({s.get('proxy')} -> {s.get('ticker')}). No second entry."); return
     why = blocked(day)
     if why: print(f"IBS-TREND: signal not traded today: {why}."); s['status'] = 'skipped'; jsave(STATE, state); return
-    best = None
+    best = None; store = jload(DAILY, {}) if day >= V72_FROM else {}
+    q0 = P.grid(raw.get('QQQ', {}).get(day, {}), 1) if day >= V72_FROM else None
     for p, g in s['signals'].items():
+        if day >= V72_FROM and g.get('kind') == 'mirror':
+            if not q0: print(f"  {p}: MIRROR filter needs QQQ's 9:30 bar - refetch group 1 before acting (A1.6)"); continue
+            qm = (q0[0][3] / q0[0][0] - 1) * 100
+            if qm > MIRROR_QQQ_MAX: print(f"  {p}: MIRROR signal skipped (v5.2.72 B6.4a): QQQ rose {qm:+.2f}% in its first 5 minutes (limit {MIRROR_QQQ_MAX:+.2f}%)"); continue
+        if day >= V72_FROM and g.get('kind') == 'dip':
+            pr = sorted(d for d in store.get(p, {}) if d < day)
+            if len(pr) >= 21:
+                pc = store[p][pr[-1]][2]; avg = st.mean(store[p][d][2] for d in pr[-21:-1]); dv = (pc / avg - 1) * 100
+                if dv < DIP_FLOOR: print(f"  {p}: DIP signal skipped (v5.2.72 B6.4a): prior close {dv:+.2f}% vs its 20-day average (floor {DIP_FLOOR:+.2f}%)"); continue
         b = P.grid(raw.get(p, {}).get(day, {}), 2)
         if not b: print(f"  {p}: no 9:30 bar in the dump - refetch the proxies before acting (A1.6)"); continue
         k = K if K is not None else (max(raw[p][day]) - 570) // 5 + 1
@@ -196,7 +209,9 @@ def cmd_enter(argv):
         rv = b[0][4] / g['v0'] if g['v0'] else 0.0
         print(f"  {p:<5} IBS {g['ibs']:.2f}, first-bar relative volume {rv:.2f}, 9:30 bar close {b[0][3]:.2f}")
         if best is None or rv > best[1]: best = (p, rv, b[0][3], g.get('side', 1))
-    if not best: return
+    if not best:
+        if day >= V72_FROM: s['status'] = 'skipped'; s['why'] = 'v5.2.72 entry filter'; jsave(STATE, state); persist('filtered ' + day); print("  LIVE ACTIONS: none (every signal filtered, B6.4a). No IBS-TREND trade today.")
+        return
     p, rv, ref, side = best; leg = leg_of(p, side); lb = P.grid(raw.get(leg, {}).get(day, {}), 1)
     s.update(status='open', proxy=p, ticker=leg, side=side, kind=s['signals'][p].get('kind'), k=1, xbar=None, ref=ref); jsave(STATE, state); persist('entry ' + day)
     print(f"  LIVE ACTIONS (only if the real account is flat; A1 safety checks first):")

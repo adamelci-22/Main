@@ -28,6 +28,7 @@ STATE = os.path.join(ROOT, 'archive', 'paper_state.json')
 FADE_ROWS = {'QQQ': ('TQQQ', 'SQQQ', 3, 3), 'SOXX': ('SOXL', 'SOXS', 3, 3), 'IWM': ('TNA', 'TZA', 3, 3), 'XLK': ('TECL', 'TECS', 3, 3),
              'XBI': ('LABU', 'LABD', 3, 3), 'XLF': ('FAS', 'FAZ', 3, 3)}     # proxy: (bull leg, inverse leg, bull leverage, inverse leverage)
 PB_LIST = ['SOXS', 'LABD', 'TECS', 'UVXY', 'NVDQ', 'NVD', 'MSFU', 'SSG', 'TECL']     # tie order for same-bar pullback triggers (v5.2.21: + NVDQ NVD MSFU SSG; v5.2.70: + TECL)
+PB_LATE_FROM, PB_FIRST_K = '2026-12-01', 12   # v5.2.72 (governor 2026-11-30 "Do it"): PULLBACK entries from the 10:30 bar (k >= 12), not 10:10
 PB_ADD_FROM = {'TECL': '2026-11-25'}   # v5.2.70 (governor 2026-11-24 "Do these"): TECL trades from this day; replays without a day leave it out
 SELL_BY = 47            # bar index of the 13:25-13:30 bar; positions are sold at its close (13:30)
 REAL_FREE = False       # --real-free: list LIVE signals even while the MODEL's own position is open (the governor closed the real one by hand; RULEBOOK A3/B4.2)
@@ -390,6 +391,7 @@ def simulate(today, prev, K, equity, base=None, streak=0, day=None):
         t = pullback(today[leg], prev[leg], K)
         if not t: continue
         if t.get('k', 0) > X_PB_LAST: continue                                 # idea switch: no PULLBACK entries after this bar
+        if day and day >= PB_LATE_FROM and t.get('k') is not None and t['k'] < PB_FIRST_K: continue    # v5.2.72: no PULLBACK entry before 10:30
         if t['status'] == 'signal': signals.append(('PB', leg, t)); continue
         t.update(system='PB', proxy='-', ticker=leg, lev=1, order=1 + i, leg_entry=t['entry'])
         cands.append(t)
