@@ -1,0 +1,136 @@
+Lagging profit-protect exits for the 9:35 family (governor 2026-11-30: "find stagnating or fading trades to take profit", after SOXS
+   live book:  +137.4   +37.0   +13.1  +112.7  +204.0 | avg 22-25 +75.1   (years 2022 2023 2024 2025 2026)
+   live trades: IBS-LONG n 305 win 55% avg +0.51% | MIRROR n 157 win 45% avg +0.55% | DIP n 232 win 58% avg +0.53%
+
+        family: give back 30% once 0.5R            +47.4   +26.2   +31.5   +55.1  +214.2 | avg 22-25  +40.0 (-35.0)
+        MIRROR: give back 30% once 0.5R            +75.0   +32.1   +37.6   +89.1  +216.5 | avg 22-25  +58.5 (-16.6)
+         MIRROR trades with the rule: n 157 win 67% avg +0.40%
+        family: give back 50% once 0.5R            +72.9   +36.7   +18.2   +62.3  +219.1 | avg 22-25  +47.5 (-27.6)
+        MIRROR: give back 50% once 0.5R            +86.4   +33.3   +30.5   +81.4  +214.5 | avg 22-25  +57.9 (-17.2)
+         MIRROR trades with the rule: n 157 win 66% avg +0.49%
+        family: give back 70% once 0.5R            +63.1   +40.7    +9.0   +93.7  +177.1 | avg 22-25  +51.6 (-23.5)
+        MIRROR: give back 70% once 0.5R            +88.8   +39.2   +27.2  +111.9  +214.5 | avg 22-25  +66.8 ( -8.3)
+         MIRROR trades with the rule: n 157 win 62% avg +0.69%
+        family: give back 30% once 0.75R           +72.0   +29.5   +33.9   +75.5  +190.6 | avg 22-25  +52.7 (-22.4)
+        MIRROR: give back 30% once 0.75R           +83.8   +31.4   +28.1   +94.1  +214.7 | avg 22-25  +59.3 (-15.7)
+         MIRROR trades with the rule: n 157 win 61% avg +0.40%
+        family: give back 50% once 0.75R          +102.8   +25.8   +17.5   +78.9  +194.5 | avg 22-25  +56.3 (-18.8)
+        MIRROR: give back 50% once 0.75R           +94.0   +32.5   +23.0   +85.3  +214.7 | avg 22-25  +58.7 (-16.4)
+         MIRROR trades with the rule: n 157 win 61% avg +0.47%
+        family: give back 70% once 0.75R           +91.9   +31.1    +6.8  +101.8  +189.6 | avg 22-25  +57.9 (-17.2)
+        MIRROR: give back 70% once 0.75R           +94.1   +37.5   +20.1  +113.0  +214.7 | avg 22-25  +66.2 ( -8.9)
+         MIRROR trades with the rule: n 157 win 58% avg +0.64%
+        family: give back 30% once 1R              +43.6   +35.6   +17.8   +73.4  +218.9 | avg 22-25  +42.6 (-32.5)
+        MIRROR: give back 30% once 1R              +72.9   +34.8   +21.0   +90.6  +222.1 | avg 22-25  +54.8 (-20.2)
+         MIRROR trades with the rule: n 157 win 55% avg +0.26%
+        family: give back 50% once 1R              +73.4   +31.3    +7.7   +90.7  +218.8 | avg 22-25  +50.8 (-24.3)
+        MIRROR: give back 50% once 1R              +82.9   +37.0   +18.2   +82.6  +218.9 | avg 22-25  +55.2 (-19.9)
+         MIRROR trades with the rule: n 157 win 55% avg +0.31%
+        family: give back 70% once 1R              +68.7   +28.6    +2.3  +114.9  +198.3 | avg 22-25  +53.6 (-21.4)
+        MIRROR: give back 70% once 1R              +85.4   +37.0   +16.8  +109.2  +217.1 | avg 22-25  +62.1 (-12.9)
+         MIRROR trades with the rule: n 157 win 53% avg +0.50%
+        family: give back 30% once 1.25R           +80.4   +36.0   +23.2   +87.4  +230.2 | avg 22-25  +56.8 (-18.3)
+        MIRROR: give back 30% once 1.25R           +96.9   +34.8   +21.0  +100.9  +222.1 | avg 22-25  +63.4 (-11.7)
+         MIRROR trades with the rule: n 157 win 52% avg +0.33%
+        family: give back 50% once 1.25R          +111.8   +33.5   +12.5   +89.2  +227.7 | avg 22-25  +61.7 (-13.3)
+   qual MIRROR: give back 50% once 1.25R          +119.9   +37.0   +18.2   +90.0  +218.9 | avg 22-25  +66.3 ( -8.8)
+         MIRROR trades with the rule: n 157 win 52% avg +0.44%
+        family: give back 70% once 1.25R          +108.0   +33.4   +11.6  +112.5  +214.0 | avg 22-25  +66.4 ( -8.7)
+   qual MIRROR: give back 70% once 1.25R          +128.2   +37.0   +16.8  +112.5  +217.1 | avg 22-25  +73.6 ( -1.4)
+         MIRROR trades with the rule: n 157 win 51% avg +0.65%
+        family: 6-bar EMA cross once 0.5R          +52.3   +11.1   +29.7   +38.9  +214.7 | avg 22-25  +33.0 (-42.0)
+        MIRROR: 6-bar EMA cross once 0.5R          +70.4   +27.7   +38.2   +87.7  +214.1 | avg 22-25  +56.0 (-19.0)
+         MIRROR trades with the rule: n 157 win 65% avg +0.46%
+        family: 9-bar EMA cross once 0.5R          +41.0   +18.5   +21.3   +46.0  +211.1 | avg 22-25  +31.7 (-43.4)
+        MIRROR: 9-bar EMA cross once 0.5R          +67.8   +32.8   +37.2   +87.8  +212.1 | avg 22-25  +56.4 (-18.6)
+         MIRROR trades with the rule: n 157 win 64% avg +0.44%
+        family: 20-bar EMA cross once 0.5R         +35.7   +25.9   +21.3   +56.0  +188.3 | avg 22-25  +34.7 (-40.3)
+        MIRROR: 20-bar EMA cross once 0.5R         +69.2   +32.9   +29.3   +93.9  +211.9 | avg 22-25  +56.3 (-18.7)
+         MIRROR trades with the rule: n 157 win 61% avg +0.33%
+        family: 6-bar EMA cross once 0.75R         +74.4    +7.0   +35.3   +63.2  +187.8 | avg 22-25  +45.0 (-30.1)
+        MIRROR: 6-bar EMA cross once 0.75R         +79.0   +27.0   +30.5   +95.0  +212.5 | avg 22-25  +57.9 (-17.2)
+         MIRROR trades with the rule: n 157 win 61% avg +0.49%
+        family: 9-bar EMA cross once 0.75R         +68.3   +13.4   +29.0   +70.8  +192.3 | avg 22-25  +45.4 (-29.7)
+        MIRROR: 9-bar EMA cross once 0.75R         +79.7   +32.2   +29.8   +93.9  +210.9 | avg 22-25  +58.9 (-16.2)
+         MIRROR trades with the rule: n 157 win 60% avg +0.47%
+        family: 20-bar EMA cross once 0.75R        +65.9   +15.8   +28.3   +85.8  +173.7 | avg 22-25  +49.0 (-26.1)
+        MIRROR: 20-bar EMA cross once 0.75R        +81.5   +32.1   +23.9   +97.4  +210.8 | avg 22-25  +58.7 (-16.3)
+         MIRROR trades with the rule: n 157 win 59% avg +0.35%
+        family: 6-bar EMA cross once 1R            +48.3   +19.7   +21.6   +67.2  +219.0 | avg 22-25  +39.2 (-35.8)
+        MIRROR: 6-bar EMA cross once 1R            +72.2   +31.9   +23.1   +91.5  +219.9 | avg 22-25  +54.7 (-20.4)
+         MIRROR trades with the rule: n 157 win 55% avg +0.31%
+        family: 9-bar EMA cross once 1R            +44.8   +27.2   +17.0   +77.1  +217.5 | avg 22-25  +41.5 (-33.5)
+        MIRROR: 9-bar EMA cross once 1R            +72.4   +38.5   +23.1   +91.0  +218.2 | avg 22-25  +56.3 (-18.8)
+         MIRROR trades with the rule: n 157 win 54% avg +0.32%
+        family: 20-bar EMA cross once 1R           +46.3   +28.0   +17.0   +97.1  +193.4 | avg 22-25  +47.1 (-28.0)
+        MIRROR: 20-bar EMA cross once 1R           +76.3   +37.6   +18.3   +93.4  +215.0 | avg 22-25  +56.4 (-18.7)
+         MIRROR trades with the rule: n 157 win 54% avg +0.23%
+        family: 6-bar EMA cross once 1.5R          +78.0   +28.0   +27.2   +81.3  +236.2 | avg 22-25  +53.6 (-21.4)
+        MIRROR: 6-bar EMA cross once 1.5R         +103.5   +31.0   +23.1   +99.0  +219.9 | avg 22-25  +64.1 (-10.9)
+         MIRROR trades with the rule: n 157 win 48% avg +0.30%
+        family: 9-bar EMA cross once 1.5R          +74.2   +34.5   +23.6   +87.8  +225.4 | avg 22-25  +55.0 (-20.0)
+        MIRROR: 9-bar EMA cross once 1.5R         +104.9   +37.5   +23.1   +97.5  +218.2 | avg 22-25  +65.7 ( -9.3)
+         MIRROR trades with the rule: n 157 win 48% avg +0.31%
+        family: 20-bar EMA cross once 1.5R         +71.1   +30.3   +20.3  +113.3  +206.8 | avg 22-25  +58.7 (-16.3)
+        MIRROR: 20-bar EMA cross once 1.5R        +109.0   +36.0   +18.3  +116.3  +215.0 | avg 22-25  +69.9 ( -5.2)
+         MIRROR trades with the rule: n 157 win 48% avg +0.38%
+        family: 30 min no new high once 0.5R       +53.6    +7.5   +21.9   +47.7  +186.6 | avg 22-25  +32.7 (-42.4)
+        MIRROR: 30 min no new high once 0.5R       +78.2   +27.0   +29.4   +89.9  +217.0 | avg 22-25  +56.1 (-18.9)
+         MIRROR trades with the rule: n 157 win 60% avg +0.49%
+        family: 60 min no new high once 0.5R       +64.6   +46.8   +16.5   +82.5  +188.6 | avg 22-25  +52.6 (-22.5)
+        MIRROR: 60 min no new high once 0.5R       +89.7   +40.7   +17.1  +108.5  +222.1 | avg 22-25  +64.0 (-11.1)
+         MIRROR trades with the rule: n 157 win 52% avg +0.49%
+        family: 90 min no new high once 0.5R       +89.1   +38.0   +11.9  +117.4  +188.8 | avg 22-25  +64.1 (-11.0)
+        MIRROR: 90 min no new high once 0.5R      +114.8   +37.7   +10.8  +119.2  +218.4 | avg 22-25  +70.6 ( -4.4)
+         MIRROR trades with the rule: n 157 win 50% avg +0.58%
+        family: 120 min no new high once 0.5R     +134.2   +43.7   +10.8  +114.5  +210.9 | avg 22-25  +75.8 ( +0.7)
+   qual MIRROR: 120 min no new high once 0.5R     +128.1   +37.4   +16.6  +112.5  +214.1 | avg 22-25  +73.6 ( -1.4)
+         MIRROR trades with the rule: n 157 win 48% avg +0.59%
+        family: 30 min no new high once 0.75R      +85.4    +2.7   +26.2   +70.5  +179.7 | avg 22-25  +46.2 (-28.8)
+        MIRROR: 30 min no new high once 0.75R      +92.1   +26.5   +26.3   +92.7  +215.3 | avg 22-25  +59.4 (-15.6)
+         MIRROR trades with the rule: n 157 win 59% avg +0.53%
+        family: 60 min no new high once 0.75R      +79.8   +37.9   +20.5  +103.7  +176.2 | avg 22-25  +60.5 (-14.6)
+        MIRROR: 60 min no new high once 0.75R      +98.5   +39.8   +16.3  +108.5  +221.0 | avg 22-25  +65.8 ( -9.3)
+         MIRROR trades with the rule: n 157 win 53% avg +0.53%
+        family: 90 min no new high once 0.75R      +94.0   +32.9   +18.5  +133.2  +188.7 | avg 22-25  +69.6 ( -5.4)
+        MIRROR: 90 min no new high once 0.75R     +119.2   +36.9   +10.5  +119.2  +216.8 | avg 22-25  +71.4 ( -3.6)
+         MIRROR trades with the rule: n 157 win 50% avg +0.57%
+   qual family: 120 min no new high once 0.75R    +132.2   +35.0   +17.2  +119.6  +210.9 | avg 22-25  +76.0 ( +1.0)
+   qual MIRROR: 120 min no new high once 0.75R    +127.0   +36.9   +16.6  +112.5  +214.2 | avg 22-25  +73.2 ( -1.8)
+         MIRROR trades with the rule: n 157 win 48% avg +0.55%
+        family: 30 min no new high once 1R         +61.9   +17.9   +15.0   +82.2  +194.5 | avg 22-25  +44.3 (-30.8)
+        MIRROR: 30 min no new high once 1R         +85.6   +32.4   +20.3   +89.9  +215.3 | avg 22-25  +57.1 (-18.0)
+         MIRROR trades with the rule: n 157 win 54% avg +0.38%
+        family: 60 min no new high once 1R         +60.4   +39.4   +12.3   +98.1  +192.2 | avg 22-25  +52.5 (-22.5)
+        MIRROR: 60 min no new high once 1R         +95.5   +41.7   +14.6  +103.2  +221.0 | avg 22-25  +63.7 (-11.3)
+         MIRROR trades with the rule: n 157 win 50% avg +0.43%
+        family: 90 min no new high once 1R         +82.2   +33.1   +13.0  +127.8  +206.3 | avg 22-25  +64.0 (-11.0)
+        MIRROR: 90 min no new high once 1R        +116.2   +38.2   +11.8  +116.3  +216.8 | avg 22-25  +70.6 ( -4.4)
+         MIRROR trades with the rule: n 157 win 48% avg +0.52%
+   qual family: 120 min no new high once 1R       +121.9   +35.1   +13.4  +116.6  +226.6 | avg 22-25  +71.8 ( -3.3)
+   qual MIRROR: 120 min no new high once 1R       +123.8   +36.7   +19.3  +109.6  +214.2 | avg 22-25  +72.4 ( -2.7)
+         MIRROR trades with the rule: n 157 win 48% avg +0.52%
+        family: 30 min no new high once 1.5R       +71.7   +26.0   +24.5   +88.7  +202.7 | avg 22-25  +52.7 (-22.4)
+        MIRROR: 30 min no new high once 1.5R      +103.1   +31.3   +20.3   +99.5  +215.3 | avg 22-25  +63.6 (-11.5)
+         MIRROR trades with the rule: n 157 win 48% avg +0.23%
+        family: 60 min no new high once 1.5R       +77.6   +38.8   +18.3   +98.1  +213.0 | avg 22-25  +58.2 (-16.9)
+        MIRROR: 60 min no new high once 1.5R      +117.5   +41.2   +14.6  +105.3  +221.0 | avg 22-25  +69.6 ( -5.4)
+         MIRROR trades with the rule: n 157 win 48% avg +0.37%
+        family: 90 min no new high once 1.5R       +78.5   +35.2   +14.9  +114.3  +230.5 | avg 22-25  +60.7 (-14.3)
+        MIRROR: 90 min no new high once 1.5R      +113.1   +38.2   +11.8  +113.2  +216.8 | avg 22-25  +69.1 ( -6.0)
+         MIRROR trades with the rule: n 157 win 46% avg +0.43%
+   qual family: 120 min no new high once 1.5R     +108.2   +34.7   +20.5  +107.8  +247.1 | avg 22-25  +67.8 ( -7.2)
+        MIRROR: 120 min no new high once 1.5R     +117.3   +36.7   +19.3  +107.8  +214.2 | avg 22-25  +70.3 ( -4.7)
+         MIRROR trades with the rule: n 157 win 46% avg +0.50%
+        family: break-even lock once 0.5R          +84.2   +33.4    +0.3  +118.6  +161.1 | avg 22-25  +59.1 (-15.9)
+        MIRROR: break-even lock once 0.5R          +88.8   +36.3   +16.9  +119.0  +213.5 | avg 22-25  +65.3 ( -9.8)
+         MIRROR trades with the rule: n 157 win 33% avg +0.56%
+        family: break-even lock once 0.75R        +109.5   +28.7    +5.7  +123.3  +192.0 | avg 22-25  +66.8 ( -8.3)
+        MIRROR: break-even lock once 0.75R        +101.6   +35.7   +14.3  +119.0  +213.5 | avg 22-25  +67.6 ( -7.4)
+         MIRROR trades with the rule: n 157 win 39% avg +0.56%
+        family: break-even lock once 1R            +88.7   +26.2    +3.8  +121.1  +203.2 | avg 22-25  +59.9 (-15.1)
+        MIRROR: break-even lock once 1R            +93.3   +37.0   +11.4  +116.8  +213.5 | avg 22-25  +64.6 (-10.4)
+         MIRROR trades with the rule: n 157 win 41% avg +0.44%
+        family: break-even lock once 1.5R         +137.4   +30.2   +11.4  +112.7  +209.7 | avg 22-25  +72.9 ( -2.1)
+        MIRROR: break-even lock once 1.5R         +137.4   +37.0   +11.4  +112.7  +213.5 | avg 22-25  +74.6 ( -0.4)
+         MIRROR trades with the rule: n 157 win 44% avg +0.61%
