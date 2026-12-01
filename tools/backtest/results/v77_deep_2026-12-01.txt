@@ -1,0 +1,160 @@
+Exit deep dive, every system (governor 2026-12-01: "we need to at least quantify a take profit full or partial or a stop loss moved to green, make these
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  v5.2.76 book (base)                                                 |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+
+==== IBS-LONG (live: 1.75R stop, out 15:55) (348 trades) ====
+  simulator check: live list mean +0.614%, re-sim mean +0.614%
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  live re-sim (stop 1.75R)                    win  60% PF 1.70/1.67   |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- STOP WIDTH
+  stop 0.75R                                  win  51% PF 1.50/1.34   |   +1501%   +370% |  4.3  5.9 |  71%  75% |  -12.2% | 17.1% | 
+  stop 1R                                     win  56% PF 1.59/1.39   |   +1749%   +410% |  4.5  4.0 |  79%  71% |   -8.7% | 13.6% | 
+  stop 1.25R                                  win  59% PF 1.58/1.58   |   +1749%   +423% |  4.7  4.2 |  79%  75% |  -10.8% | 14.1% | 
+  stop 1.5R                                   win  60% PF 1.65/1.60   |   +1949%   +398% |  4.4  4.5 |  85%  75% |  -12.5% | 14.7% | qual
+  stop 2R                                     win  60% PF 1.60/1.62   |   +1788%   +416% |  5.0  4.3 |  85%  71% |  -15.3% | 17.3% | 
+  stop 2.5R                                   win  60% PF 1.54/1.67   |   +1604%   +403% |  5.7  4.3 |  85%  71% |  -17.1% | 19.1% | 
+  -- FULL TAKE-PROFIT
+  take all at +1R                             win  62% PF 1.69/1.41   |   +1868%   +331% |  4.5  4.2 |  85%  67% |  -13.9% | 16.0% | 
+  take all at +1.5R                           win  61% PF 1.76/1.50   |   +2123%   +369% |  4.3  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  take all at +2R                             win  60% PF 1.73/1.54   |   +1981%   +384% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | qual
+  take all at +3R                             win  60% PF 1.64/1.69   |   +1803%   +458% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- PARTIAL: half at +xR, rest to the normal exit / stop to entry
+  half at +0.75R, rest hold                   win  63% PF 1.79/1.50   |   +1912%   +368% |  4.4  4.3 |  85%  75% |  -11.0% | 14.5% | qual
+  half at +0.75R, rest be                     win  66% PF 1.77/1.47   |   +1771%   +356% |  4.8  4.4 |  82%  75% |   -9.2% | 15.4% | 
+  half at +1R, rest hold                      win  61% PF 1.72/1.55   |   +1908%   +379% |  4.5  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  half at +1R, rest be                        win  62% PF 1.71/1.54   |   +1855%   +379% |  4.8  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  half at +1.5R, rest hold                    win  61% PF 1.75/1.59   |   +2020%   +397% |  4.5  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  half at +1.5R, rest be                      win  61% PF 1.73/1.58   |   +2038%   +394% |  4.5  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  half at +2R, rest hold                      win  60% PF 1.72/1.61   |   +1945%   +405% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  half at +2R, rest be                        win  60% PF 1.71/1.61   |   +1982%   +405% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER qual
+  -- STOP MOVED TO GREEN (after +a R best, stop to entry + b R)
+  after +0.5R stop to entry                   win  45% PF 1.71/1.60   |   +1672%   +421% |  4.5  4.4 |  82%  79% |  -10.2% | 13.6% | 
+  after +1R stop to entry                     win  55% PF 1.72/1.66   |   +1848%   +428% |  5.3  4.3 |  82%  71% |  -13.9% | 16.4% | 
+  after +1R stop to +0.25R                    win  62% PF 1.71/1.62   |   +1913%   +397% |  5.0  4.3 |  82%  71% |  -13.9% | 16.0% | qual
+  after +1.5R stop to +0.5R                   win  61% PF 1.71/1.67   |   +1898%   +428% |  4.8  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  after +2R stop to +1R                       win  60% PF 1.73/1.67   |   +2025%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- VARIABLE (R = half the 20-day average range)
+  ATR stop 1                                  win  54% PF 1.53/1.41   |   +1680%   +419% |  4.0  4.8 |  76%  75% |   -9.9% | 14.9% | 
+  ATR stop 1.5                                win  58% PF 1.71/1.42   |   +2002%   +409% |  4.8  4.3 |  82%  71% |  -11.2% | 14.8% | qual
+  ATR stop 2                                  win  59% PF 1.64/1.58   |   +1818%   +404% |  5.8  4.4 |  82%  75% |  -13.8% | 17.2% | 
+  ATR stop 1.75, half at +1, rest be          win  62% PF 1.72/1.28   |   +2106%   +323% |  5.3  4.8 |  85%  71% |  -12.6% | 16.4% | qual
+  ATR stop 1.75, after +1 stop to entry       win  55% PF 1.69/1.40   |   +2041%   +357% |  5.6  4.6 |  85%  71% |  -12.6% | 17.8% | 
+
+==== MIRROR (live: 1R stop, 15-min trail 0.75R armed 0.5R) (128 trades) ====
+  simulator check: live list mean +1.282%, re-sim mean +1.282%
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  live re-sim (stop 1R, trail)                win  62% PF 2.04/4.56   |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- STOP WIDTH
+  stop 0.75R                                  win  60% PF 2.44/4.24   |   +1982%   +403% |  4.6  5.6 |  85%  71% |  -13.3% | 16.8% | qual
+  stop 1.25R                                  win  64% PF 2.13/3.90   |   +1897%   +412% |  4.7  4.3 |  85%  71% |  -14.6% | 16.7% | 
+  stop 1.5R                                   win  65% PF 2.04/3.56   |   +2019%   +403% |  4.8  4.4 |  85%  71% |  -15.2% | 17.3% | qual
+  stop 1.75R                                  win  65% PF 1.90/3.46   |   +1969%   +391% |  4.8  4.4 |  85%  67% |  -15.1% | 17.2% | qual
+  stop 2R                                     win  65% PF 1.77/3.21   |   +1920%   +379% |  4.9  4.5 |  85%  67% |  -15.1% | 17.2% | 
+  stop 2.5R                                   win  66% PF 2.04/2.97   |   +1973%   +366% |  4.8  4.6 |  88%  67% |  -15.1% | 17.2% | qual
+  -- FULL TAKE-PROFIT
+  take all at +1R                             win  67% PF 1.85/3.80   |   +1451%   +353% |  4.5  4.5 |  82%  71% |  -13.9% | 16.0% | 
+  take all at +1.5R                           win  63% PF 1.78/3.91   |   +1446%   +362% |  4.8  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  take all at +2R                             win  62% PF 1.82/4.17   |   +1670%   +379% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  take all at +3R                             win  62% PF 2.03/4.55   |   +1896%   +424% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER 
+  -- PARTIAL: half at +xR, rest to the normal exit / stop to entry
+  half at +0.75R, rest hold                   win  68% PF 1.93/4.55   |   +1571%   +405% |  4.6  4.1 |  85%  75% |  -13.9% | 16.0% | 
+  half at +0.75R, rest be                     win  71% PF 1.86/4.71   |   +1410%   +413% |  4.6  4.1 |  85%  75% |  -13.9% | 16.0% | 
+  half at +1R, rest hold                      win  66% PF 2.01/4.20   |   +1652%   +396% |  4.6  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  half at +1R, rest be                        win  67% PF 1.89/4.20   |   +1479%   +397% |  4.6  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  half at +1.5R, rest hold                    win  63% PF 1.93/4.24   |   +1666%   +398% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  half at +1.5R, rest be                      win  63% PF 1.95/4.24   |   +1666%   +398% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  half at +2R, rest hold                      win  62% PF 1.93/4.36   |   +1780%   +407% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  half at +2R, rest be                        win  62% PF 1.93/4.36   |   +1780%   +407% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- STOP MOVED TO GREEN (after +a R best, stop to entry + b R)
+  after +0.5R stop to entry                   win  51% PF 1.98/6.92   |   +1568%   +449% |  4.8  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  after +1R stop to entry                     win  55% PF 1.91/4.59   |   +1530%   +429% |  4.8  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  after +1R stop to +0.25R                    win  67% PF 2.06/4.50   |   +1604%   +418% |  4.7  4.9 |  85%  71% |  -13.9% | 16.0% | 
+  after +1.5R stop to +0.5R                   win  63% PF 2.17/4.20   |   +1902%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  after +2R stop to +1R                       win  62% PF 2.06/4.56   |   +1922%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER PASS
+  -- VARIABLE (R = half the 20-day average range)
+  ATR stop 1                                  win  55% PF 1.62/3.31   |   +1764%   +387% |  4.9  4.4 |  85%  71% |  -14.2% | 16.3% | 
+  ATR stop 1.5                                win  58% PF 1.53/3.21   |   +1540%   +384% |  5.2  4.4 |  82%  67% |  -15.6% | 17.7% | 
+  ATR stop 2                                  win  58% PF 1.45/3.09   |   +1551%   +378% |  5.2  4.4 |  85%  67% |  -15.1% | 17.2% | 
+  ATR stop 1, half at +1, rest be             win  56% PF 1.42/3.08   |   +1595%   +354% |  4.9  4.4 |  85%  75% |  -14.2% | 16.3% | 
+  ATR stop 1, after +1 stop to entry          win  53% PF 1.59/3.32   |   +1747%   +387% |  4.9  4.4 |  85%  71% |  -14.2% | 16.3% | 
+
+==== DIP (live: 1R stop, out 15:55) (221 trades) ====
+  simulator check: live list mean +0.720%, re-sim mean +0.720%
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  live re-sim (stop 1R)                       win  60% PF 2.44/1.43   |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- STOP WIDTH
+  stop 0.75R                                  win  57% PF 2.05/1.55   |   +1836%   +467% |  4.9  3.9 |  85%  79% |  -13.9% | 16.0% | 
+  stop 1.25R                                  win  61% PF 2.27/1.34   |   +1734%   +388% |  4.7  5.1 |  82%  71% |  -13.9% | 16.0% | 
+  stop 1.5R                                   win  61% PF 2.19/1.53   |   +1685%   +415% |  4.8  4.5 |  79%  75% |  -13.9% | 16.0% | 
+  stop 1.75R                                  win  61% PF 2.05/1.79   |   +1580%   +446% |  4.9  4.6 |  76%  79% |  -13.9% | 16.0% | 
+  stop 2R                                     win  61% PF 2.06/1.80   |   +1603%   +445% |  4.8  4.4 |  79%  79% |  -13.9% | 16.0% | 
+  stop 2.5R                                   win  61% PF 2.14/1.77   |   +1619%   +437% |  4.9  4.5 |  82%  79% |  -13.9% | 16.0% | 
+  -- FULL TAKE-PROFIT
+  take all at +1R                             win  62% PF 2.31/1.34   |   +1720%   +399% |  4.9  4.0 |  82%  79% |  -13.9% | 16.0% | 
+  take all at +1.5R                           win  61% PF 2.40/1.39   |   +1862%   +416% |  4.7  4.3 |  82%  75% |  -13.9% | 16.0% | 
+  take all at +2R                             win  60% PF 2.50/1.47   |   +1986%   +436% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | PASS
+  take all at +3R                             win  60% PF 2.46/1.45   |   +1920%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- PARTIAL: half at +xR, rest to the normal exit / stop to entry
+  half at +0.75R, rest hold                   win  62% PF 2.27/1.41   |   +1637%   +399% |  4.9  3.7 |  82%  75% |  -13.5% | 15.6% | 
+  half at +0.75R, rest be                     win  64% PF 2.01/1.42   |   +1415%   +406% |  5.4  3.4 |  82%  75% |  -13.5% | 15.6% | 
+  half at +1R, rest hold                      win  61% PF 2.41/1.38   |   +1794%   +408% |  4.8  4.2 |  82%  71% |  -13.9% | 16.0% | 
+  half at +1R, rest be                        win  62% PF 2.24/1.35   |   +1699%   +393% |  4.9  4.2 |  82%  71% |  -13.9% | 16.0% | 
+  half at +1.5R, rest hold                    win  61% PF 2.45/1.41   |   +1846%   +422% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | 
+  half at +1.5R, rest be                      win  61% PF 2.35/1.39   |   +1841%   +411% |  4.8  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  half at +2R, rest hold                      win  60% PF 2.47/1.45   |   +1905%   +432% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | PASS
+  half at +2R, rest be                        win  60% PF 2.46/1.42   |   +1934%   +421% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | qual
+  -- STOP MOVED TO GREEN (after +a R best, stop to entry + b R)
+  after +0.5R stop to entry                   win  44% PF 2.16/1.33   |   +1493%   +384% |  5.6  4.2 |  82%  75% |  -13.5% | 15.9% | 
+  after +1R stop to entry                     win  54% PF 2.15/1.37   |   +1612%   +398% |  4.9  4.4 |  82%  71% |  -13.9% | 16.0% | 
+  after +1R stop to +0.25R                    win  62% PF 2.20/1.36   |   +1686%   +399% |  4.8  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  after +1.5R stop to +0.5R                   win  61% PF 2.33/1.40   |   +1927%   +413% |  4.8  4.3 |  82%  71% |  -13.9% | 16.0% | 
+  after +2R stop to +1R                       win  60% PF 2.38/1.40   |   +1940%   +416% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  -- VARIABLE (R = half the 20-day average range)
+  ATR stop 1                                  win  58% PF 2.22/1.57   |   +1744%   +442% |  4.5  4.0 |  85%  83% |  -13.9% | 16.0% | STEADIER 
+  ATR stop 1.5                                win  60% PF 2.28/1.40   |   +1775%   +398% |  4.6  4.5 |  82%  71% |  -13.9% | 16.0% | 
+  ATR stop 2                                  win  61% PF 2.12/1.45   |   +1630%   +369% |  4.8  4.9 |  79%  75% |  -13.9% | 16.0% | 
+  ATR stop 1, half at +1, rest be             win  62% PF 2.00/1.56   |   +1402%   +416% |  4.7  3.6 |  82%  75% |  -12.8% | 15.5% | 
+  ATR stop 1, after +1 stop to entry          win  50% PF 1.98/1.56   |   +1404%   +420% |  4.7  4.0 |  82%  79% |  -13.5% | 15.7% | 
+
+==== RELVAL (320 trades; live: stop 1 gap, take all at +0.5 gap, out 15:55; inverse leg 50%) ====
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  live re-sim                                 win  52% PF 1.62/1.18   |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  stop 0.75 gap                               win  52% PF 1.65/1.20   |   +1898%   +420% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  stop 1.25 gap                               win  52% PF 1.65/1.14   |   +1916%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  stop 1.5 gap                                win  52% PF 1.62/1.10   |   +1902%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  take all at +0.25 gap                       win  55% PF 1.41/1.03   |   +1651%   +366% |  4.7  4.5 |  85%  71% |  -13.6% | 15.7% | 
+  take all at +0.75 gap                       win  51% PF 1.69/1.14   |   +1917%   +430% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | PASS
+  take all at +1 gap                          win  50% PF 1.74/1.01   |   +1954%   +412% |  4.7  4.4 |  85%  71% |  -13.9% | 16.0% | qual
+  no target (stop / 15:55)                    win  50% PF 1.78/1.02   |   +2060%   +418% |  4.7  4.4 |  85%  71% |  -13.9% | 16.0% | qual
+  half at +0.25, rest to +0.5                 win  54% PF 1.53/1.11   |   +1759%   +412% |  4.7  4.3 |  85%  71% |  -13.8% | 15.9% | 
+  half at +0.25, rest to +0.5, stop to entry  win  55% PF 1.48/1.08   |   +1663%   +411% |  4.7  4.3 |  85%  71% |  -13.8% | 15.9% | 
+  half at +0.25, rest to +1, stop to entry    win  55% PF 1.52/0.97   |   +1628%   +399% |  4.7  4.4 |  85%  71% |  -13.8% | 15.9% | 
+  half at +0.5, rest to 15:55, stop to entry  win  52% PF 1.70/1.07   |   +1939%   +416% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | qual
+  after +0.25 stop to entry                   win  46% PF 1.54/1.13   |   +1734%   +426% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  after +0.35 stop to +0.1                    win  53% PF 1.54/1.26   |   +1765%   +423% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+
+==== PULLBACK (309 entries; live: 1/3 at the morning high, stop to entry, runner out on a close under the 20-EMA, 13:30) ====
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  live re-sim                                 win  56% PF 2.04/1.20   |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  stop 0.75x setup                            win  49% PF 1.89/1.39   |   +1671%   +445% |  4.8  4.1 |  85%  75% |  -13.9% | 16.0% | 
+  stop 1.25x setup                            win  60% PF 1.96/1.29   |   +1922%   +409% |  4.6  4.4 |  88%  71% |  -13.9% | 16.0% | qual
+  stop 1.5x setup                             win  63% PF 2.00/1.47   |   +1852%   +409% |  4.7  4.5 |  88%  71% |  -13.9% | 16.0% | 
+  half at the morning high                    win  56% PF 1.98/1.13   |   +1821%   +409% |  4.6  4.3 |  85%  71% |  -13.8% | 15.8% | STEADIER 
+  2/3 at the morning high                     win  56% PF 1.91/1.07   |   +1744%   +391% |  4.6  4.3 |  85%  75% |  -13.6% | 15.6% | STEADIER 
+  all at the morning high                     win  56% PF 1.79/0.94   |   +1635%   +345% |  4.6  4.3 |  82%  75% |  -13.3% | 15.2% | 
+  take all at +1R                             win  57% PF 1.51/1.00   |   +1526%   +342% |  4.7  4.3 |  85%  79% |  -13.3% | 15.3% | 
+  take all at +1.5R                           win  50% PF 1.66/0.90   |   +1655%   +344% |  4.8  4.4 |  82%  83% |  -12.5% | 14.8% | 
+  take all at +2R                             win  47% PF 1.65/0.92   |   +1682%   +332% |  5.0  4.4 |  82%  79% |  -14.9% | 16.6% | 
+  1/3 at high, runner on 9-EMA                win  56% PF 1.92/1.05   |   +1720%   +410% |  4.6  4.3 |  82%  71% |  -13.9% | 15.8% | 
+  live + stop to entry after +0.5R close      win  44% PF 1.66/1.34   |   +1580%   +419% |  5.2  4.4 |  82%  71% |  -13.9% | 16.9% | 
+  live + after +1R close stop to +0.25R       win  57% PF 1.93/1.14   |   +1750%   +426% |  4.8  4.2 |  82%  71% |  -13.8% | 15.9% | 
+  half at +1R, rest 20-EMA                    win  57% PF 1.72/1.25   |   +1670%   +403% |  4.8  4.3 |  82%  71% |  -13.8% | 15.8% | 
+
+==== OVERNIGHT (live: bought 15:55, sold at the next 9:35 open) ====
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  sell at the 9:30 open (127 nights)                                  |   +1984%   +409% |  4.5  4.0 |  82%  75% |  -13.3% | 15.1% | qual
+  sell at the 9:35 open (live re-sim) (127 nights)                        |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  sell at the 9:45 open (127 nights)                                  |   +1955%   +414% |  4.7  4.3 |  82%  71% |  -14.6% | 16.9% | qual
+  sell at the 10:00 open (127 nights)                                 |   +1820%   +392% |  5.1  4.7 |  85%  71% |  -15.1% | 18.1% | 
+  9:30 open if up, else 9:35 (127 nights)                             |   +1887%   +430% |  4.8  4.0 |  85%  75% |  -13.3% | 15.4% | 
+  9:35 open if up, else 10:00 (127 nights)                            |   +1822%   +413% |  4.9  4.6 |  85%  71% |  -14.1% | 17.2% | 

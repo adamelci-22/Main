@@ -1,0 +1,10 @@
+v77_deep follow-up: the exit changes that held up (DIP full take-profit at +2R, DIP variable stop, MIRROR stop to +1R after +2R), alone and together.
+  exit                                        trades: win, PF train/test|    train    test | ulcer tr/te | +months tr/te | worst mo | maxDD | verdict vs v5.2.76
+  v5.2.76 book (base)                                                 |   +1900%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | 
+  DIP take all at +2R                         win  60% PF 2.50/1.47   |   +1986%   +436% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | PASS
+  DIP half at +2R, rest normal exit           win  60% PF 2.47/1.45   |   +1905%   +432% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | PASS
+  DIP ATR stop 1                              win  58% PF 2.22/1.57   |   +1744%   +442% |  4.5  4.0 |  85%  83% |  -13.9% | 16.0% | STEADIER 
+  DIP ATR stop 1 + take all at +2 ATR-R       win  58% PF 2.19/1.54   |   +1716%   +434% |  4.5  4.1 |  85%  79% |  -13.9% | 16.0% | STEADIER 
+  MIRROR after +2R stop to +1R                win  62% PF 2.06/4.56   |   +1922%   +428% |  4.7  4.3 |  85%  71% |  -13.9% | 16.0% | STEADIER PASS
+  DIP take all +2R + MIRROR lock                                      |   +2008%   +436% |  4.7  4.3 |  85%  75% |  -13.9% | 16.0% | PASS
+  DIP ATR stop 1 + take +2 ATR-R + MIRROR lock                        |   +1736%   +434% |  4.5  4.1 |  85%  79% |  -13.9% | 16.0% | STEADIER 
