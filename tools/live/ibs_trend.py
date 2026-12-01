@@ -46,6 +46,8 @@ def stop_pct(kind=None, day=None):
     return IBS_LONG_STOP if (kind == 'long' and day is not None and day >= V76_FROM) else STOP_PCT
 
 
+V77_FROM = '2026-12-02'    # v5.2.77 (governor 2026-12-01): DIP takes all at +2R (proxy +2%, leg OCO limit F x 1.06); MIRROR: after a best of +2R the stop moves to +1R (leg F x 1.03)
+DIP_TP_R, MIRROR_LOCK = 2.0, (2.0, 1.0)
 DIP_RANGE_MIN = 0.93       # v5.2.73 (governor 2026-12-01): DIP: skip the signal when the prior day's range (high - low) / close was under 0.93%
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
@@ -123,12 +125,19 @@ def model(b, K, side=1, day=None, kind=None):
     MIRROR (side -1) from MIRROR_TRAIL['frm']: the 15-minute trail (v5.2.71). Returns dict(status, side, entry, stop, xbar, px, why, best)."""
     sp = stop_pct(kind, day); e = b[1][0]; stop = e * (1 - side * sp / 100); r = e * STOP_PCT / 100     # R stays 1% of the proxy (MIRROR trail units)
     tr = MIRROR_TRAIL if (side < 0 and day is not None and day >= MIRROR_TRAIL['frm']) else None; best = 0.0; leave = None
+    v77 = day is not None and day >= V77_FROM; tp = e * (1 + DIP_TP_R / 100) if (v77 and kind == 'dip' and side > 0) else None
+    lk = MIRROR_LOCK if (v77 and side < 0) else None; bestf = 0.0; locked = False
     for j in range(1, min(K, OUT_BAR)):
         o, h, l = b[j][0], b[j][1], b[j][2]
         if leave is not None:
-            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=o, why='trail', best=best)
+            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=o, why='trail', best=best, locked=locked)
         if (l <= stop) if side > 0 else (h >= stop):
-            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=min(stop, o) if side > 0 else max(stop, o), why='stop', best=best)
+            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=min(stop, o) if side > 0 else max(stop, o), why='lock' if locked else 'stop', best=best, locked=locked)
+        if tp and h >= tp:
+            return dict(status='closed', side=side, entry=e, stop=stop, xbar=j, px=max(tp, o), why='target', best=best)
+        if lk:
+            bestf = max(bestf, ((h if side > 0 else l) - e) * side / r)
+            if bestf >= lk[0] and not locked: stop = e + side * lk[1] * r; locked = True
         if tr and j % tr['g'] == 0:
             cr = (b[j][3] - e) * side / r; best = max(best, cr)
             if best >= tr['arm'] and cr <= best - tr['trail']: leave = j
@@ -136,7 +145,7 @@ def model(b, K, side=1, day=None, kind=None):
         return dict(status='closed', side=side, entry=e, stop=stop, xbar=leave + 1, px=b[leave][3], why='trail', best=best)
     if K >= OUT_BAR:
         return dict(status='closed', side=side, entry=e, stop=stop, xbar=OUT_BAR - 1, px=b[OUT_BAR][0] if K > OUT_BAR else b[OUT_BAR - 1][3], why='time')
-    return dict(status='open', side=side, entry=e, stop=stop, xbar=None, px=b[K - 1][3], why=None, best=best)
+    return dict(status='open', side=side, entry=e, stop=stop, xbar=None, px=b[K - 1][3], why=None, best=best, locked=locked)
 
 
 def pct_leg(m): return LEV * m.get('side', 1) * (m['px'] / m['entry'] - 1) * 100 - COST
@@ -230,6 +239,10 @@ def cmd_enter(argv):
     print(f"    ENTER IBS-TREND: buy {leg} now (marketable limit, B5.2 steps). {'Long' if side > 0 else 'MIRROR (inverse leg)'}: proxy {p} {ref:.2f}, proxy stop about {ref * (1 - side * SP / 100):.2f} ({SP:g}% of the proxy {'below' if side > 0 else 'above'} = {LEV * SP:g}% on {leg}).")
     print(f"      size: 100% of cash (the cap); risk to the stop {LEV * SP:g}% of the position" + (" (v5.2.76 IBS-LONG 1.75% proxy stop)" if SP != STOP_PCT else " (B4.1: 3% risk)") + ". Whole shares, floor.")
     print(f"      after the fill F: one stop-market for ALL shares at F x {LS:.4f}, rounded down to the cent" + (f" (est. at {leg} {lb[0][3]:.2f}: stop {lb[0][3] * LS:.2f})" if lb else '') + ". No take-profit order.")
+    if day >= V77_FROM and s['signals'][p].get('kind') == 'dip':
+        print(f"      v5.2.77 DIP: place ONE OCO instead of the plain stop (GTC): stop F x {LS:.4f} (rounded down) and take-profit limit F x {1 + LEV * DIP_TP_R / 100:.2f} (proxy +{DIP_TP_R:g}% = +{LEV * DIP_TP_R:g}% on {leg}, rounded to the cent). Cancel it at 15:55.")
+    if day >= V77_FROM and side < 0:
+        print(f"      v5.2.77 MIRROR lock: once the proxy is {MIRROR_LOCK[0]:g}R in the trade's favour, `manage` prints MIRROR LOCK: move the stop to F x {1 + LEV * MIRROR_LOCK[1] / 100:.2f}.")
     print(f"      exit: sell everything at the 15:55 slot (B6.5). No FADE or PULLBACK entry while it is open (B4.4).")
 
 
@@ -243,6 +256,8 @@ def cmd_manage(argv):
     if K < 2: print(f"IBS-TREND {leg}: entered at 9:35, first management at 9:40."); return
     b = P.grid(bars, min(K, 78)); m = model(b, min(K, 78), s.get('side', 1), day, s.get('kind')); lnow = None; LS = 1 - LEV * stop_pct(s.get('kind'), day) / 100
     if leg in raw and day in raw[leg]: lg = P.grid(raw[leg][day], min(K, 78)); lnow = lg[-1][3] if lg else None
+    if m['status'] == 'open' and m.get('locked'):
+        print(f"  MIRROR LOCK (v5.2.77 B6.5b): the proxy reached +{MIRROR_LOCK[0]:g}R. If not done yet: cancel the resting stop and place ONE stop-market for ALL {leg} shares at F x {1 + LEV * MIRROR_LOCK[1] / 100:.2f} (rounded down to the cent), verify it rests.")
     if m['status'] == 'open':
         print(f"  HOLD IBS-TREND {leg} (proxy {p} entry {m['entry']:.2f}, model stop {m['stop']:.2f}, now {m['px']:.2f}, {pct_leg(m) + COST:+.2f}% on the leg)"
               + (f", {leg} {lnow:.2f}" if lnow else '') + f". Stop-market rests at F x {LS:.4f}. Sell at the 15:55 slot. No new entries."
@@ -258,7 +273,11 @@ def cmd_manage(argv):
             if new: w.writeheader()
             w.writerow(dict(day=day, system='IBS', side=s.get('kind') or ('long' if s.get('side', 1) > 0 else 'mirror'), proxy=p, ticker=leg, ibs=s['signals'][p]['ibs'], entry_time='9:35', entry_px_proxy=f"{m['entry']:.4f}", stop_proxy=f"{m['stop']:.4f}",
                             exit_time=P.k2t(m['xbar'] + (1 if m['why'] == 'time' else 0)), exit_px_proxy=f"{m['px']:.4f}", exit_reason=m['why'], pct_leg=f"{pct_leg(m):.3f}"))
-    if m['why'] == 'trail':
+    if m['why'] == 'target':
+        print(f"  DIP TARGET (v5.2.77 B6.5b): proxy {p} reached +{DIP_TP_R:g}% ({m['px']:.2f}). The OCO take-profit should have filled: verify flat (get_equity_orders); if shares remain, sell all now (marketable limit). Model {pct_leg(m):+.2f}% on the leg. No new entry today.")
+    elif m['why'] == 'lock':
+        print(f"  MIRROR LOCK STOP (v5.2.77): proxy {p} came back to the +{MIRROR_LOCK[1]:g}R stop ({m['stop']:.2f}). Verify the F x {1 + LEV * MIRROR_LOCK[1] / 100:.2f} stop filled; if shares remain, sell all now. Model {pct_leg(m):+.2f}% on the leg. No new entry today.")
+    elif m['why'] == 'trail':
         tr = MIRROR_TRAIL
         print(f"  MIRROR TRAIL EXIT (v5.2.71, B6.5a): the {P.k2t(m['xbar'] - 1)} 15-minute close is {tr['trail']:g}R under the best close ({m['best']:.2f}R up). Cancel the resting stop, "
               f"sell ALL {leg} now (marketable limit), verify flat, log. Model {pct_leg(m):+.2f}% on the leg. No new entry today (B6.6).")
