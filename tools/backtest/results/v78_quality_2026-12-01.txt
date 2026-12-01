@@ -1,0 +1,30 @@
+Fewer, better trades (governor 2026-12-01: "my main concern is to get over 60% per year or as high as we can go but with steadier consistent results;
+  book                                                | avg yr  | worst yr | +months (tr/te) | worst mo | ulcer | maxDD | tr/yr | years 22 23 24 25 26
+  v5.2.77 book (all six systems)                      |   +157% |    +86% |  81% ( 85/ 75) |  -13.9% |  4.6 |  16.0% |   306 |  +279   +99   +86  +169  +199
+
+A. WHAT EACH SYSTEM ADDS (remove one)
+  without IBS-LONG                                    |   +114% |    +70% |  76% ( 79/ 71) |   -7.5% |  3.8 |  13.6% |   232 |  +184   +70   +93   +85  +163
+  without MIRROR                                      |   +118% |    +62% |  81% ( 85/ 75) |  -11.0% |  5.5 |  17.6% |   279 |  +139   +62   +90  +134  +190
+  without DIP                                         |   +122% |    +36% |  81% ( 85/ 75) |  -14.5% |  4.5 |  16.7% |   259 |  +286   +89   +36  +137  +128
+  without RELVAL                                      |   +126% |    +73% |  79% ( 82/ 75) |  -15.0% |  4.8 |  17.1% |   238 |  +182   +77   +73  +152  +169
+  without PULLBACK                                    |   +117% |    +58% |  78% ( 79/ 75) |  -14.8% |  4.6 |  17.7% |   241 |  +205  +107   +58  +111  +129
+  without OVERNIGHT                                   |   +133% |    +64% |  81% ( 85/ 75) |  -14.1% |  4.5 |  16.3% |   279 |  +243   +87   +64  +150  +162
+  RELVAL long leg only                                |   +152% |    +80% |  83% ( 88/ 75) |  -13.9% |  4.5 |  16.0% |   272 |  +279  +112   +80  +130  +207
+  core: IBS-LONG MIRROR DIP OVERNIGHT                 |    +88% |    +47% |  78% ( 79/ 75) |  -15.9% |  4.8 |  18.8% |   173 |  +127   +85   +47   +88  +106
+  core + RELVAL long leg                              |   +111% |    +53% |  83% ( 85/ 79) |  -14.8% |  4.6 |  17.7% |   207 |  +205  +121   +53   +72  +135
+  MIRROR DIP OVERNIGHT only                           |    +59% |    +32% |  62% ( 62/ 62) |   -7.6% |  3.1 |  11.2% |   100 |   +74   +66   +45   +32   +84
+
+B. IBS-LONG STRONGER SIGNALS ONLY (fixed rules)
+  IBS-LONG IBS under 0.05 (live: under 0.10) (158/348, PF 1.62/1.85)|   +144% |    +74% |  72% ( 74/ 71) |   -9.1% |  4.2 |  13.0% |   266 |  +275   +87   +74  +167  +168
+  IBS-LONG QQQ above its 20-day average (301/348, PF 1.52/1.73)|   +129% |    +80% |  76% ( 76/ 75) |  -13.9% |  4.8 |  16.0% |   296 |  +217  +110   +80  +109  +152
+  IBS-LONG first 5-minute bar green (168/348, PF 1.01/1.73)|   +131% |    +67% |  83% ( 82/ 83) |  -13.9% |  4.3 |  15.5% |   268 |  +192   +84   +67  +172  +169
+  IBS-LONG first-bar relative volume >= 1 (133/348, PF 1.87/2.54)|   +140% |    +82% |  79% ( 76/ 83) |   -6.9% |  4.3 |  14.6% |   260 |  +230   +82   +96  +124  +202
+  IBS-LONG proxy gap down at the open (125/348, PF 1.58/0.94)|   +131% |    +75% |  76% ( 82/ 67) |  -10.1% |  3.6 |  12.2% |   259 |  +207   +75   +79  +111  +223
+
+C. BEST 2/3 OF EACH SYSTEM BY ITS OWN SIGNAL STRENGTH (cut set on train years)
+  IBS-LONG lowest 2/3 IBS (230)                       |   +157% |    +69% |  78% ( 82/ 71) |  -13.9% |  4.4 |  15.9% |   281 |  +291   +88   +69  +181  +223
+  PULLBACK top 2/3 rel. volume (204)                  |   +158% |    +87% |  83% ( 88/ 75) |  -14.2% |  4.4 |  16.3% |   284 |  +275  +109   +87  +178  +179
+  RELVAL top 2/3 rel. volume (216)                    |   +152% |    +86% |  81% ( 85/ 75) |  -13.5% |  4.5 |  15.6% |   284 |  +259   +95   +86  +162  +199
+  MIRROR top 2/3 rel. volume (86)                     |   +154% |    +81% |  81% ( 85/ 75) |  -13.9% |  4.6 |  16.0% |   297 |  +303   +84   +81  +177  +182
+  DIP top 2/3 rel. volume (146)                       |   +135% |    +69% |  81% ( 85/ 75) |  -15.0% |  4.5 |  17.1% |   290 |  +276   +69   +74  +140  +168
+  all five cut to their best 2/3                      |   +122% |    +48% |  81% ( 85/ 75) |  -14.9% |  4.3 |  16.9% |   212 |  +290   +48   +52  +147  +150
