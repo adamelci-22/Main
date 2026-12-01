@@ -1,0 +1,35 @@
+PULLBACK after a QQQ up day (governor 2026-12-01: "check the pull back after qqq up"). Research only. Base = v5.2.74 book: v5.2.73 plus the PULLBACK
+PULLBACK trades on the v5.2.74 book: 422. Keys seen: ['day', 'k', 'leg_risk', 'pct', 'rv', 'sys', 'xbar']
+
+A. PULLBACK split by the prior QQQ day (leg %, costs in; per-year sums at the right)
+  QQQ prior day -2.0% to +0.0%        | train n 116 win  63% avg +0.46% PF 2.17 | test n  66 win  55% avg +0.27% PF 1.58 | 22:+21.6 23: -7.0 24:+12.2 25:+24.9 26:+19.7
+  QQQ prior day +0.0% to +0.5%        | train n  39 win  64% avg +0.41% PF 2.09 | test n  33 win  39% avg +0.05% PF 1.08 | 22: +3.1 23: -3.0 24:+11.5 25: +4.7 26: +1.2
+  QQQ prior day +0.5% to +1.0%        | train n  27 win  59% avg +0.18% PF 1.45 | test n  28 win  36% avg -0.22% PF 0.66 | 22: +0.4 23: -3.3 24: +1.7 25: -2.7 26: +2.8
+  QQQ prior day +1.0% to +2.0%        | train n  51 win  53% avg +0.15% PF 1.29 | test n  18 win  22% avg -0.56% PF 0.29 | 22: +0.1 23: -2.6 24: -3.1 25: -7.4 26:+10.7
+  QQQ prior day +2.0% to +99.0%       | train n  33 win  42% avg -0.04% PF 0.92 | test n  11 win  18% avg -1.23% PF 0.03 | 22: -3.7 23: -5.7 24: +2.8 25: -7.8 26: -0.5
+
+B. After a QQQ up day, split by QQQ trend (prior close vs its 20-day average)
+  QQQ more than 2% under its 20-day   | train n  27 win  59% avg +0.50% PF 2.18 | test n  18 win  39% avg +0.30% PF 1.46 | 22: +7.2 23: +0.3 24: +6.4 25: +5.1
+  QQQ 0-2% under its 20-day           | train n  26 win  54% avg +0.23% PF 1.52 | test n  10 win  30% avg -0.93% PF 0.17 | 22: +3.6 23: -3.5 24: -3.1 25: -5.8 26: +5.3
+  QQQ 0-2% over its 20-day            | train n  32 win  59% avg +0.26% PF 1.56 | test n  19 win  21% avg -0.60% PF 0.33 | 22: -1.7 23: -6.6 24: -0.3 25: -4.8 26:+10.3
+  QQQ more than 2% over its 20-day    | train n  65 win  51% avg -0.01% PF 0.98 | test n  43 win  35% avg -0.29% PF 0.52 | 22: -9.2 23: -4.9 24:+10.0 25: -7.6 26: -1.5
+
+C. After a QQQ up day, split by today's QQQ gap
+  QQQ gap -99.0% to -0.3%             | train n  63 win  46% avg -0.12% PF 0.80 | test n  29 win  41% avg -0.44% PF 0.46 | 22: -7.6 23: -3.5 24: +3.3 25: -9.1 26: -3.6
+  QQQ gap -0.3% to +0.3%              | train n  61 win  61% avg +0.29% PF 1.77 | test n  39 win  26% avg -0.41% PF 0.40 | 22: -3.3 23: -9.8 24: +9.9 25: -6.3 26:+10.9
+  QQQ gap +0.3% to +99.0%             | train n  26 win  62% avg +0.67% PF 2.77 | test n  22 win  32% avg +0.04% PF 1.05 | 22:+10.8 23: -1.5 24: -0.2 25: +2.2 26: +6.8
+
+D. After a QQQ up day, split by leg
+  leg ?                               | train n 150 win  55% avg +0.18% PF 1.38 | test n  90 win  32% avg -0.31% PF 0.58 | 22: -0.0 23:-14.7 24:+13.0 25:-13.2 26:+14.1
+
+E. Candidate filters on the full live-rules book
+                                                    | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR
+  v5.2.74 book (base)                               | +252.3  +74.1  +90.4 +167.4 +160.7 |   +8042% |  +1649% |  +366% |  17.7% |  8.58
+  skip after QQQ up more than 0.5% (168 cut)        | +267.6  +80.2  +99.6 +188.5 +137.3 |   +8952% |  +1641% |  +420% |  17.4% |  9.07
+  skip after QQQ up more than 1% (113 cut)          | +261.0  +81.1  +98.6 +190.8 +150.2 |   +9349% |  +1694% |  +427% |  18.2% |  8.83
+  skip after QQQ up more than 1.5% (69 cut)         | +268.1  +77.6  +85.7 +186.9 +159.5 |   +8938% |  +1674% |  +409% |  17.7% |  8.90
+  skip after QQQ up more than 2% (44 cut)           | +257.0  +78.1  +85.9 +184.4 +163.1 |   +8740% |  +1645% |  +406% |  17.7% |  8.83
+  skip after QQQ up while QQQ over its 20-day (159 cut)| +284.0  +79.2  +87.0 +176.8 +134.7 |   +8259% |  +1586% |  +396% |  18.2% |  8.46
+  skip after QQQ up and gap up 0.3%+ (48 cut)       | +219.6  +71.5  +91.5 +146.3 +154.4 |   +6477% |  +1457% |  +322% |  17.7% |  7.96
+  PULLBACK only after QQQ down 0-2% (240 cut)       | +254.2  +79.4  +84.4 +156.2 +131.9 |   +6863% |  +1415% |  +360% |  17.4% |  8.27
+  PULLBACK off entirely                             | +190.9  +88.3  +68.6 +128.6  +96.7 |   +4053% |   +865% |  +330% |  18.2% |  6.54
