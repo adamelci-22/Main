@@ -19,7 +19,7 @@ V72 = '2026-12-01'   # v5.2.72 (governor 2026-11-30 "Do it"): RELVAL at 50% unti
 WATCH = {'RELVAL': ('RELVAL review (v5.2.73 B8.5): 20 live trades at 100% of cash, PF bar 1.3', 1.3),
          'MIRROR': ('MIRROR trail review (v5.2.71 B6.5a): 20 live MIRROR trades on the trail', 1.0),
          'DIP': ('DIP filters review (v5.2.72-73 B6.4a: 20-day floor, prior-day range): 20 live DIP trades under the filters', 1.0),
-         'PULLBACK': ('PULLBACK 10:30 start review (v5.2.72 B3.5): 20 live PULLBACK trades from 10:30', 1.0)}
+         'PULLBACK': ('PULLBACK review (v5.2.72 10:30 start, v5.2.74-75 QQQ -2%/+1% filter): 20 live PULLBACK trades', 1.0)}
 rows = [r for r in csv.DictReader(open(CSV))] if os.path.exists(CSV) else []
 def num(v):
     try: return float(v)
