@@ -29,6 +29,22 @@ FADE_ROWS = {'QQQ': ('TQQQ', 'SQQQ', 3, 3), 'SOXX': ('SOXL', 'SOXS', 3, 3), 'IWM
              'XBI': ('LABU', 'LABD', 3, 3), 'XLF': ('FAS', 'FAZ', 3, 3)}     # proxy: (bull leg, inverse leg, bull leverage, inverse leverage)
 PB_LIST = ['SOXS', 'LABD', 'TECS', 'UVXY', 'NVDQ', 'NVD', 'MSFU', 'SSG', 'TECL']     # tie order for same-bar pullback triggers (v5.2.21: + NVDQ NVD MSFU SSG; v5.2.70: + TECL)
 PB_LATE_FROM, PB_FIRST_K = '2026-12-01', 12   # v5.2.72 (governor 2026-11-30 "Do it"): PULLBACK entries from the 10:30 bar (k >= 12), not 10:10
+PB_QQQ_FROM, PB_QQQ_MIN = '2026-12-02', -2.0   # v5.2.74 (governor 2026-12-01 "Skip pullback after qqq down 2%+"): no PULLBACK entry on a day after QQQ fell more than 2%
+_PBQ = {}
+
+
+def qqq_prior_ret(day):
+    """QQQ's prior-session return in % (prior close / the close before it), from archive/ibs_daily.json (the 8:41 `ibs_trend.py signal` keeps it). None if missing."""
+    if day in _PBQ: return _PBQ[day]
+    try:
+        q = json.load(open(os.path.join(ROOT, 'archive', 'ibs_daily.json'))).get('QQQ', {}); ds_ = sorted(d for d in q if d < day)
+        import datetime as _dt
+        fresh = len(ds_) >= 2 and (_dt.date.fromisoformat(day) - _dt.date.fromisoformat(ds_[-1])).days <= 4   # stale store (no row for the prior session) = None
+        r = (q[ds_[-1]][2] / q[ds_[-2]][2] - 1) * 100 if fresh else None
+    except Exception: r = None
+    _PBQ[day] = r; return r
+
+
 PB_ADD_FROM = {'TECL': '2026-11-25'}   # v5.2.70 (governor 2026-11-24 "Do these"): TECL trades from this day; replays without a day leave it out
 SELL_BY = 47            # bar index of the 13:25-13:30 bar; positions are sold at its close (13:30)
 REAL_FREE = False       # --real-free: list LIVE signals even while the MODEL's own position is open (the governor closed the real one by hand; RULEBOOK A3/B4.2)
@@ -385,7 +401,13 @@ def simulate(today, prev, K, equity, base=None, streak=0, day=None):
         leg = bull if t['side'] > 0 else bear; lev = lev_bull if t['side'] > 0 else lev_bear
         t.update(system='FADE', proxy=p, ticker=leg, lev=lev, order=0, leg_entry=today[leg][t['k']][0] if leg in today else None)
         cands.append(t)
+    pb_off = False
+    if day and day >= PB_QQQ_FROM:                                             # v5.2.74 B3.8a: QQQ prior-day filter
+        qr = qqq_prior_ret(day)
+        if qr is None: print(f"WARNING: PULLBACK QQQ prior-day filter (v5.2.74) has no QQQ daily rows before {day} in archive/ibs_daily.json: run `ibs_trend.py signal` (C3) first")
+        elif qr < PB_QQQ_MIN: pb_off = True; print(f"PULLBACK OFF TODAY (v5.2.74 B3.8a): QQQ prior day {qr:+.2f}% (below {PB_QQQ_MIN:+.1f}%)")
     for i, leg in enumerate(list(PB_LIST) + [x for x in X_ADD_PB if x not in PB_LIST]):          # idea switch: extra PULLBACK funds (shadow only)
+        if pb_off: break
         if leg not in today or leg not in prev or leg in X_DROP_PB: continue
         if leg in PB_ADD_FROM and (not day or day < PB_ADD_FROM[leg]): continue     # v5.2.70 start date
         t = pullback(today[leg], prev[leg], K)
