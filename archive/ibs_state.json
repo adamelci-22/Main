@@ -76,5 +76,9 @@
   "ticker": "SOXS",
   "why": "stop",
   "xbar": 32
+ },
+ "2026-12-01": {
+  "signals": {},
+  "status": "none"
  }
 }
