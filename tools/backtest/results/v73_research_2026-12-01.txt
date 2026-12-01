@@ -1,0 +1,39 @@
+RELVAL best size and further "greener" changes (governor 2026-12-01: "what is the relval best sizing and are there any other ways I can change the
+                                              | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR  | verdict vs v5.2.72
+v5.2.72 book (base)                           | +196.8  +70.1  +73.1 +152.9 +160.7 |   +5660% |  +1239% |  +330% |  14.0% | 9.62 | 
+
+1. RELVAL SIZE (fraction of cash, or fixed % of the account at risk to the leg stop)
+  RELVAL 0% of cash                           | +156.2  +65.1  +64.7 +133.3 +152.6 |   +4006% |   +966% |  +285% |  14.4% | 8.23 | 
+  RELVAL 25% of cash                          | +175.9  +67.6  +68.9 +143.0 +156.7 |   +4772% |  +1096% |  +307% |  14.2% | 8.91 | 
+  RELVAL 33% of cash                          | +182.5  +68.4  +70.2 +146.1 +158.0 |   +5042% |  +1141% |  +314% |  14.1% | 9.13 | 
+  RELVAL 50% of cash                          | +196.8  +70.1  +73.1 +152.9 +160.7 |   +5660% |  +1239% |  +330% |  14.0% | 9.62 | 
+  RELVAL 67% of cash                          | +211.7  +71.7  +76.1 +159.7 +163.3 |   +6343% |  +1345% |  +346% |  14.7% | 9.53 | PASS
+  RELVAL 75% of cash                          | +218.9  +72.5  +77.5 +163.0 +164.5 |   +6688% |  +1397% |  +354% |  15.4% | 9.25 | PASS
+  RELVAL 100% of cash                         | +242.1  +74.8  +81.8 +173.4 +168.1 |   +7873% |  +1568% |  +378% |  17.7% | 8.52 | PASS
+  RELVAL 1.5% risk (capped at 100% of cash)   | +173.5  +68.5  +69.7 +147.5 +155.3 |   +4838% |  +1085% |  +317% |  14.1% | 9.00 | 
+  RELVAL 2% risk (capped at 100% of cash)     | +179.4  +69.6  +71.4 +152.3 +156.1 |   +5147% |  +1126% |  +328% |  14.0% | 9.26 | 
+  RELVAL 3% risk (capped at 100% of cash)     | +191.6  +71.7  +74.8 +162.3 +157.8 |   +5818% |  +1214% |  +350% |  13.9% | 9.79 | test better
+  RELVAL 4% risk (capped at 100% of cash)     | +201.5  +73.8  +77.8 +171.0 +159.8 |   +6460% |  +1293% |  +371% |  14.9% | 9.47 | PASS
+  RELVAL 5% risk (capped at 100% of cash)     | +209.4  +74.5  +80.0 +177.9 +160.6 |   +6938% |  +1352% |  +385% |  15.8% | 9.16 | PASS
+  RELVAL trades 320, PF 1.43, median leg stop 5.8%
+
+2. RELVAL EXIT GEOMETRY (R:R chart: target and stop as multiples of the gap; 50% size)
+  target 0.5 gap, stop 0.75 gap (PF 1.45)     | +195.8  +67.6  +73.1 +152.9 +164.1 |   +5632% |  +1253% |  +324% |  14.0% | 9.60 | 
+  target 0.75 gap, stop 1 gap (PF 1.45)       | +198.7  +66.8  +71.2 +157.3 +164.2 |   +5698% |  +1251% |  +329% |  14.0% | 9.64 | qual
+  target 1 gap, stop 1 gap (PF 1.41)          | +201.8  +65.2  +72.5 +153.0 +163.0 |   +5622% |  +1269% |  +318% |  14.0% | 9.59 | qual
+  target 0.5 gap, stop 0.5 gap (PF 1.42)      | +200.0  +68.3  +70.6 +144.7 +167.6 |   +5543% |  +1270% |  +312% |  14.0% | 9.54 | qual
+  target 0.33 gap, stop 1 gap (PF 1.30)       | +185.5  +65.8  +71.4 +141.2 +157.0 |   +4926% |  +1157% |  +300% |  14.0% | 9.14 | 
+  target 0.75 gap, stop 0.75 gap (PF 1.47)    | +197.7  +64.3  +71.2 +157.3 +167.7 |   +5669% |  +1264% |  +323% |  14.0% | 9.62 | qual
+  exit 15:30 instead of 15:55 (PF 1.38)       | +200.7  +65.5  +69.8 +151.8 +152.1 |   +5262% |  +1187% |  +317% |  14.3% | 9.16 | 
+
+3. ENTRY FILTERS THAT PASSED green_filters (not yet in the book)
+  RELVAL skip QQQ gap > +0.92% (279/320)      | +193.2  +69.2  +71.1 +150.0 +157.1 |   +5353% |  +1189% |  +323% |  14.3% | 9.23 | 
+  DIP + prior-day range >= 0.93% (221/249)    | +196.8  +70.2  +78.9 +152.9 +152.2 |   +5661% |  +1239% |  +330% |  13.2% | 10.18 | test better smoother
+  PULLBACK skip after QQQ day < -2% (422/472) | +205.6  +69.3  +76.7 +147.3 +162.0 |   +5823% |  +1315% |  +319% |  13.2% | 10.27 | qual
+  all three                                   | +201.9  +68.5  +80.4 +144.4 +150.0 |   +5507% |  +1261% |  +312% |  13.2% | 10.08 | qual
+
+4. OVERNIGHT LEG SIZE (R:R 1:0.98, the flattest system)
+  overnight at 0% of cash                     | +168.3  +59.6  +52.7 +135.0 +128.5 |   +3410% |   +836% |  +275% |  14.4% | 7.75 | 
+  overnight at 25% of cash                    | +182.5  +64.8  +63.0 +144.0 +144.3 |   +4422% |  +1025% |  +302% |  14.1% | 8.71 | 
+  overnight at 75% of cash                    | +211.1  +75.4  +83.1 +161.6 +177.6 |   +7156% |  +1482% |  +359% |  15.7% | 9.34 | PASS
+  overnight at 100% of cash                   | +225.4  +80.7  +92.9 +170.2 +195.2 |   +8943% |  +1752% |  +388% |  18.6% | 8.47 | PASS
