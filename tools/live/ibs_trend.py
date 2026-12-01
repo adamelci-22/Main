@@ -39,6 +39,13 @@ MIRROR_TRAIL = dict(frm='2026-12-01', g=3, arm=0.5, trail=0.75)   # v5.2.71 (gov
 V72_FROM = '2026-12-01'     # v5.2.72 (governor 2026-11-30 "Do it"): entry filters, B6.4a
 MIRROR_QQQ_MAX = 0.16      # MIRROR: skip the signal when QQQ's first 5-minute bar (9:30-9:35) rose more than 0.16%
 DIP_FLOOR = -3.42          # DIP: skip the signal when the prior close is more than 3.42% under the average of the 20 closes before it
+IBS_LONG_STOP, V76_FROM = 1.75, '2026-12-02'   # v5.2.76 (governor 2026-12-01 "Do both"): IBS-LONG (kind 'long') proxy stop 1.75% (leg stop F x 0.9475); MIRROR and DIP keep 1%
+
+
+def stop_pct(kind=None, day=None):
+    return IBS_LONG_STOP if (kind == 'long' and day is not None and day >= V76_FROM) else STOP_PCT
+
+
 DIP_RANGE_MIN = 0.93       # v5.2.73 (governor 2026-12-01): DIP: skip the signal when the prior day's range (high - low) / close was under 0.93%
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
@@ -111,10 +118,10 @@ def check(store, day, strict=False):
     return out
 
 
-def model(b, K, side=1, day=None):
+def model(b, K, side=1, day=None, kind=None):
     """b: today's proxy bars (completed bars 0..K-1). Entry at the 9:35 open; side +1 = long leg, -1 = inverse leg (the proxy stop is above).
     MIRROR (side -1) from MIRROR_TRAIL['frm']: the 15-minute trail (v5.2.71). Returns dict(status, side, entry, stop, xbar, px, why, best)."""
-    e = b[1][0]; stop = e * (1 - side * STOP_PCT / 100); r = e * STOP_PCT / 100
+    sp = stop_pct(kind, day); e = b[1][0]; stop = e * (1 - side * sp / 100); r = e * STOP_PCT / 100     # R stays 1% of the proxy (MIRROR trail units)
     tr = MIRROR_TRAIL if (side < 0 and day is not None and day >= MIRROR_TRAIL['frm']) else None; best = 0.0; leave = None
     for j in range(1, min(K, OUT_BAR)):
         o, h, l = b[j][0], b[j][1], b[j][2]
@@ -217,12 +224,12 @@ def cmd_enter(argv):
     if not best:
         if day >= V72_FROM: s['status'] = 'skipped'; s['why'] = 'v5.2.72 entry filter'; jsave(STATE, state); persist('filtered ' + day); print("  LIVE ACTIONS: none (every signal filtered, B6.4a). No IBS-TREND trade today.")
         return
-    p, rv, ref, side = best; leg = leg_of(p, side); lb = P.grid(raw.get(leg, {}).get(day, {}), 1)
+    p, rv, ref, side = best; leg = leg_of(p, side); lb = P.grid(raw.get(leg, {}).get(day, {}), 1); SP = stop_pct(s['signals'][p].get('kind'), day); LS = 1 - LEV * SP / 100
     s.update(status='open', proxy=p, ticker=leg, side=side, kind=s['signals'][p].get('kind'), k=1, xbar=None, ref=ref); jsave(STATE, state); persist('entry ' + day)
     print(f"  LIVE ACTIONS (only if the real account is flat; A1 safety checks first):")
-    print(f"    ENTER IBS-TREND: buy {leg} now (marketable limit, B5.2 steps). {'Long' if side > 0 else 'MIRROR (inverse leg)'}: proxy {p} {ref:.2f}, proxy stop about {ref * (1 - side * STOP_PCT / 100):.2f} (1% of the proxy {'below' if side > 0 else 'above'} = {LEV * STOP_PCT:g}% on {leg}).")
-    print(f"      size (B4.1): 3% of the account at risk on a {LEV * STOP_PCT:g}% leg stop = 100% of cash (the cap). Whole shares, floor.")
-    print(f"      after the fill F: one stop-market for ALL shares at F x {1 - LEV * STOP_PCT / 100:.2f}, rounded down to the cent" + (f" (est. at {leg} {lb[0][3]:.2f}: stop {lb[0][3] * (1 - LEV * STOP_PCT / 100):.2f})" if lb else '') + ". No take-profit order.")
+    print(f"    ENTER IBS-TREND: buy {leg} now (marketable limit, B5.2 steps). {'Long' if side > 0 else 'MIRROR (inverse leg)'}: proxy {p} {ref:.2f}, proxy stop about {ref * (1 - side * SP / 100):.2f} ({SP:g}% of the proxy {'below' if side > 0 else 'above'} = {LEV * SP:g}% on {leg}).")
+    print(f"      size: 100% of cash (the cap); risk to the stop {LEV * SP:g}% of the position" + (" (v5.2.76 IBS-LONG 1.75% proxy stop)" if SP != STOP_PCT else " (B4.1: 3% risk)") + ". Whole shares, floor.")
+    print(f"      after the fill F: one stop-market for ALL shares at F x {LS:.4f}, rounded down to the cent" + (f" (est. at {leg} {lb[0][3]:.2f}: stop {lb[0][3] * LS:.2f})" if lb else '') + ". No take-profit order.")
     print(f"      exit: sell everything at the 15:55 slot (B6.5). No FADE or PULLBACK entry while it is open (B4.4).")
 
 
@@ -234,11 +241,11 @@ def cmd_manage(argv):
     if not bars: print(f"IBS-TREND: no {p} bars for {day} in the dump - refetch; the resting stop protects the position (A4.5)."); return
     K = P.t2k(opts['now']) if 'now' in opts else (max(bars) - 570) // 5 + 1
     if K < 2: print(f"IBS-TREND {leg}: entered at 9:35, first management at 9:40."); return
-    b = P.grid(bars, min(K, 78)); m = model(b, min(K, 78), s.get('side', 1), day); lnow = None
+    b = P.grid(bars, min(K, 78)); m = model(b, min(K, 78), s.get('side', 1), day, s.get('kind')); lnow = None; LS = 1 - LEV * stop_pct(s.get('kind'), day) / 100
     if leg in raw and day in raw[leg]: lg = P.grid(raw[leg][day], min(K, 78)); lnow = lg[-1][3] if lg else None
     if m['status'] == 'open':
         print(f"  HOLD IBS-TREND {leg} (proxy {p} entry {m['entry']:.2f}, model stop {m['stop']:.2f}, now {m['px']:.2f}, {pct_leg(m) + COST:+.2f}% on the leg)"
-              + (f", {leg} {lnow:.2f}" if lnow else '') + f". Stop-market rests at F x {1 - LEV * STOP_PCT / 100:.2f}. Sell at the 15:55 slot. No new entries."
+              + (f", {leg} {lnow:.2f}" if lnow else '') + f". Stop-market rests at F x {LS:.4f}. Sell at the 15:55 slot. No new entries."
               + (f" MIRROR trail (B6.5a): best 15-minute close {m['best']:.2f}R" + (f", exit on a 15-minute close at or under {m['best'] - MIRROR_TRAIL['trail']:+.2f}R" if m['best'] >= MIRROR_TRAIL['arm'] else f", arms at {MIRROR_TRAIL['arm']:g}R")
                  if s.get('side', 1) < 0 and day >= MIRROR_TRAIL['frm'] else ''))
         return
@@ -352,7 +359,7 @@ def cmd_ovn_exit(argv):
                         exit_time='9:35', exit_px_proxy=f"{px:.4f}", exit_reason='time', pct_leg=f"{pct:.3f}"))
     t = state.get(day, {})
     if t.get('status') == 'open' and t.get('ticker') == leg:
-        print(f"  OVERNIGHT KEEP (B7.5): today's IBS-TREND entry is the same leg {leg}. Keep the shares, cancel the overnight stop, buy up to the full B6 size, and place ONE stop-market for all shares at (the 9:35 fill) x 0.97. Model overnight leg {pct:+.2f}%.")
+        print(f"  OVERNIGHT KEEP (B7.5): today's IBS-TREND entry is the same leg {leg}. Keep the shares, cancel the overnight stop, buy up to the full B6 size, and place ONE stop-market for all shares at (the 9:35 fill) x {1 - LEV * stop_pct(t.get('kind'), day) / 100:.4f}. Model overnight leg {pct:+.2f}%.")
     else:
         print(f"  OVERNIGHT EXIT (9:35, B7.5): cancel the resting stop, sell ALL {leg} now (marketable limit), verify flat. Then act on any IBS-TREND entry (buy USDG only if the rule is ON, B4.8). Model overnight leg {pct:+.2f}%.")
     print("  logged the model trade to archive/ibs_trades.csv"); persist('overnight exit ' + day)

@@ -43,6 +43,7 @@ A, Z, XM, KSD, NHIST, MINH = 48, 72, 1.0, 2.5, 20, 15       # signal bars A..Z-1
 TG, SM, LEV, COST, OUT_BAR, RISK = 0.5, 1.0, 3, 0.06, 77, 3.0
 LIVE_FROM = '2026-11-20'
 HALF_FROM = '2099-01-01'   # v5.2.72 half size (50% of cash) is withdrawn by v5.2.73 (governor 2026-12-01 "Let's go back to 100%"): 100% of cash again (B8.5)
+INV_HALF_FROM = '2026-12-02'   # v5.2.76 (governor 2026-12-01 "Do both"): the inverse leg (sector ahead of QQQ) trades at 50% of cash, the long leg at 100% (B8.5)
 FULL_FROM = '2026-11-23'   # v5.2.69 (governor 2026-11-20 "push RELVAL full size"): 100% of cash on every RELVAL trade
 DAILY = os.path.join(ROOT, 'archive', 'relval_daily.json'); STATE = os.path.join(ROOT, 'archive', 'relval_state.json'); LOG = os.path.join(ROOT, 'archive', 'relval_trades.csv')
 FIELDS = ['day', 'proxy', 'side', 'ticker', 'rp_pct', 'sd_pct', 'signal_bar', 'entry_time', 'entry_px_proxy', 'stop_proxy', 'target_proxy', 'exit_time', 'exit_px_proxy', 'exit_reason', 'pct_leg']
@@ -197,7 +198,8 @@ def cmd_signal(argv):
     jsave(STATE, st_); persist('signal ' + day)
     print("  LIVE ACTIONS (A1 safety checks first: account flat, no open orders, spread A1.7, daily loss limit A1.2, losing streak A1.1):")
     print(f"    ENTER RELVAL: buy {c['ticker']} now (marketable limit, B5.2 steps). Gap {gap * 100:.2f}% on {c['proxy']} -> leg risk {lr:.2f}%.")
-    if full and day >= HALF_FROM: print(f"      size (v5.2.72 half size): 50% of cash, shares = floor(0.5 x buying power / ask). Risk to the stop = half the {lr:.2f}% leg stop. Whole shares, floor. (Back to 100% only by the governor's instruction once 20 live RELVAL trades show PF above 1.3.)")
+    if full and c['side'] < 0 and day >= INV_HALF_FROM: print(f"      size (v5.2.76 inverse leg): 50% of cash, shares = floor(0.5 x buying power / ask). Risk to the stop = half the {lr:.2f}% leg stop. Whole shares, floor.")
+    elif full and day >= HALF_FROM: print(f"      size (v5.2.72 half size): 50% of cash, shares = floor(0.5 x buying power / ask). Risk to the stop = half the {lr:.2f}% leg stop. Whole shares, floor. (Back to 100% only by the governor's instruction once 20 live RELVAL trades show PF above 1.3.)")
     elif full: print(f"      size (v5.2.69 full size): 100% of cash, shares = floor(buying power / ask). Risk to the stop = the {lr:.2f}% leg stop. Whole shares, floor.")
     else: print(f"      size: {RISK:.0f}% of the account at risk on a {lr:.2f}% leg stop = {frac * 100:.0f}% of the account (capped at cash). Whole shares, floor.")
     print(f"      after the fill F: ONE OCO on all shares, GTC: stop F x {1 - L * SM * gap:.4f} (rounded down to the cent), take-profit limit F x {1 + L * TG * gap:.4f} (rounded to the cent). Leg leverage {L}x.")

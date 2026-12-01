@@ -17,6 +17,7 @@ STATE = opts.get('state', os.path.join(ROOT, 'archive', 'review_state.json'))
 NEW = ['IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']; ALL = ['FADE', 'PULLBACK', 'RELVAL'] + NEW
 V72 = '2026-12-01'   # v5.2.72 (governor 2026-11-30 "Do it"): RELVAL at 50% until 20 live trades with PF above 1.3; MIRROR trail (v5.2.71) review at 20
 WATCH = {'RELVAL': ('RELVAL review (v5.2.73 B8.5): 20 live trades at 100% of cash, PF bar 1.3', 1.3),
+         'IBS-LONG': ('IBS-LONG 1.75% stop review (v5.2.76 B6.5): 20 live IBS-LONG trades', 1.0),
          'MIRROR': ('MIRROR trail review (v5.2.71 B6.5a): 20 live MIRROR trades on the trail', 1.0),
          'DIP': ('DIP filters review (v5.2.72-73 B6.4a: 20-day floor, prior-day range): 20 live DIP trades under the filters', 1.0),
          'PULLBACK': ('PULLBACK review (v5.2.72 10:30 start, v5.2.74-75 QQQ -2%/+1% filter): 20 live PULLBACK trades', 1.0)}
