@@ -39,6 +39,7 @@ MIRROR_TRAIL = dict(frm='2026-12-01', g=3, arm=0.5, trail=0.75)   # v5.2.71 (gov
 V72_FROM = '2026-12-01'     # v5.2.72 (governor 2026-11-30 "Do it"): entry filters, B6.4a
 MIRROR_QQQ_MAX = 0.16      # MIRROR: skip the signal when QQQ's first 5-minute bar (9:30-9:35) rose more than 0.16%
 DIP_FLOOR = -3.42          # DIP: skip the signal when the prior close is more than 3.42% under the average of the 20 closes before it
+DIP_RANGE_MIN = 0.93       # v5.2.73 (governor 2026-12-01): DIP: skip the signal when the prior day's range (high - low) / close was under 0.93%
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
 OUT_BAR = 77                                            # the 15:55 bar: the position is sold at its open
@@ -202,6 +203,10 @@ def cmd_enter(argv):
             if len(pr) >= 21:
                 pc = store[p][pr[-1]][2]; avg = st.mean(store[p][d][2] for d in pr[-21:-1]); dv = (pc / avg - 1) * 100
                 if dv < DIP_FLOOR: print(f"  {p}: DIP signal skipped (v5.2.72 B6.4a): prior close {dv:+.2f}% vs its 20-day average (floor {DIP_FLOOR:+.2f}%)"); continue
+            if pr:
+                h, l, c = store[p][pr[-1]][:3]; rg = (h - l) / c * 100
+                if rg < DIP_RANGE_MIN: print(f"  {p}: DIP signal skipped (v5.2.73 B6.4a): prior day ({pr[-1]}) range {rg:.2f}% (minimum {DIP_RANGE_MIN:.2f}%)"); continue
+            else: print(f"  {p}: DIP range filter has no prior daily row - run `signal` first (C3)")
         b = P.grid(raw.get(p, {}).get(day, {}), 2)
         if not b: print(f"  {p}: no 9:30 bar in the dump - refetch the proxies before acting (A1.6)"); continue
         k = K if K is not None else (max(raw[p][day]) - 570) // 5 + 1

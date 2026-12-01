@@ -16,9 +16,9 @@ CSV = opts.get('csv', os.path.join(ROOT, 'archive', 'live_trades.csv')); EXE = o
 STATE = opts.get('state', os.path.join(ROOT, 'archive', 'review_state.json'))
 NEW = ['IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']; ALL = ['FADE', 'PULLBACK', 'RELVAL'] + NEW
 V72 = '2026-12-01'   # v5.2.72 (governor 2026-11-30 "Do it"): RELVAL at 50% until 20 live trades with PF above 1.3; MIRROR trail (v5.2.71) review at 20
-WATCH = {'RELVAL': ('RELVAL size review (v5.2.72 B8.5): 50% of cash until 20 live trades with PF above 1.3', 1.3),
+WATCH = {'RELVAL': ('RELVAL review (v5.2.73 B8.5): 20 live trades at 100% of cash, PF bar 1.3', 1.3),
          'MIRROR': ('MIRROR trail review (v5.2.71 B6.5a): 20 live MIRROR trades on the trail', 1.0),
-         'DIP': ('DIP 20-day floor review (v5.2.72 B6.4a): 20 live DIP trades under the filter', 1.0),
+         'DIP': ('DIP filters review (v5.2.72-73 B6.4a: 20-day floor, prior-day range): 20 live DIP trades under the filters', 1.0),
          'PULLBACK': ('PULLBACK 10:30 start review (v5.2.72 B3.5): 20 live PULLBACK trades from 10:30', 1.0)}
 rows = [r for r in csv.DictReader(open(CSV))] if os.path.exists(CSV) else []
 def num(v):
@@ -45,7 +45,7 @@ for s, (what, bar) in WATCH.items():
     x = S72[s]; key = f'v72_{s}_20'
     if x['n'] >= 20 and key not in state['alerted']:
         ok = x['pf'] is None or x['pf'] > bar
-        due.append((key, f"{what}: PF {fmt(x['pf'])} vs bar {bar:.1f} -> " + ('PASSES' if ok else 'FAILS') + (': governor decides a return to 100% of cash' if s == 'RELVAL' and ok else '')))
+        due.append((key, f"{what}: PF {fmt(x['pf'])} vs bar {bar:.1f} -> " + ('PASSES' if ok else 'FAILS') + (': PF at or under 1.3 at 100% of cash, governor decides size' if s == 'RELVAL' and not ok else '')))
 if newn >= 60 and 'new_60' not in state['alerted']: due.append(('new_60', f'the new systems reached {newn} live trades: FULL REVIEW'))
 slip = []
 if os.path.exists(EXE):
