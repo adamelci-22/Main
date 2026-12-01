@@ -40,7 +40,9 @@ def qqq_prior_ret(day):
     try:
         q = json.load(open(os.path.join(ROOT, 'archive', 'ibs_daily.json'))).get('QQQ', {}); ds_ = sorted(d for d in q if d < day)
         import datetime as _dt
-        fresh = len(ds_) >= 2 and (_dt.date.fromisoformat(day) - _dt.date.fromisoformat(ds_[-1])).days <= 4   # stale store (no row for the prior session) = None
+        d0 = _dt.date.fromisoformat(day) - _dt.timedelta(days=1)
+        while d0.weekday() >= 5 or d0.isoformat() in NO_TRADE: d0 -= _dt.timedelta(days=1)
+        fresh = len(ds_) >= 2 and ds_[-1] == d0.isoformat()   # v5.2.74: the newest row must be the prior trading day, else None (filter off, WARNING printed)
         r = (q[ds_[-1]][2] / q[ds_[-2]][2] - 1) * 100 if fresh else None
     except Exception: r = None
     _PBQ[day] = r; return r
