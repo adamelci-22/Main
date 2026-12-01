@@ -1,0 +1,34 @@
+Follow-up to v76_fix (governor 2026-12-01 "Let's fix relval and ibs long"): RELVAL by side (the inverse leg loses on train and test), IBS-LONG stop width
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  v5.2.75 book (base)                                       | +261.0  +81.1  +98.6 +190.8 +150.2 |   +9349% |  +1694% |  +427% |  18.2% |  8.83 | 
+
+RELVAL by side
+  RELVAL long leg only (trades 159, win 63%, train PF 3.57, test PF 1.46)| +263.8 +104.5  +90.4 +127.3 +168.5 |   +8546% |  +1760% |  +365% |  12.8% | 12.16 | qual
+  RELVAL long leg 100%, inverse leg 50%                     | +263.9  +92.2  +95.8 +165.3 +159.5 |   +9326% |  +1749% |  +410% |  13.6% | 11.81 | qual
+    SOXX  long trades 37, win 68%, train PF 4.86, test PF 0.68 | inverse trades 26, win 46%, train PF 1.38, test PF 0.23
+    IWM   long trades 16, win 62%, train PF 1.09, test PF 2.60 | inverse trades 24, win 38%, train PF 0.72, test PF 2.24
+    XLK   long trades 12, win 83%, train PF 45.46, test PF 0.19 | inverse trades 8, win 62%, train PF 0.65, test PF 9.99
+    DIA   long trades 22, win 50%, train PF 2.42, test PF 2.59 | inverse trades 23, win 48%, train PF 0.41, test PF 2.20
+    XLF   long trades 21, win 52%, train PF 3.64, test PF 1.21 | inverse trades 30, win 37%, train PF 0.54, test PF 1.86
+    XLRE  long trades 23, win 57%, train PF 2.37, test PF 2.75 | inverse trades 24, win 42%, train PF 0.80, test PF 0.48
+    XLE   long trades 28, win 71%, train PF 2.62, test PF 3.18 | inverse trades 26, win 31%, train PF 0.17, test PF 3.19
+  RELVAL long leg only, stop 1.25 gap (trades 159, win 63%, train PF 3.57, test PF 1.45)| +263.8 +104.5  +90.4 +126.7 +168.5 |   +8524% |  +1760% |  +364% |  12.8% | 12.15 | qual
+
+IBS-LONG stop width (full size = 100% of cash; 3% risk = shares cut so the leg stop risks 3% of the account)
+  stop 1.25R, full size (trades 348, win 59%, train PF 1.58, test PF 1.58)| +260.6  +88.5  +91.0 +186.5 +160.6 |   +9589% |  +1694% |  +440% |  15.6% | 10.38 | test better
+  stop 1.25R, 3% risk (80% of cash)                         | +247.0  +81.3  +89.2 +167.8 +158.6 |   +8143% |  +1598% |  +385% |  15.6% |  9.82 | 
+  stop 1.5R, full size (trades 348, win 60%, train PF 1.65, test PF 1.60)| +284.5  +84.7  +87.7 +178.6 +175.5 |  +10132% |  +1888% |  +415% |  15.6% | 10.57 | qual
+  stop 1.5R, 3% risk (67% of cash)                          | +252.8  +74.2  +85.8 +151.2 +166.8 |   +7552% |  +1649% |  +338% |  15.6% |  9.57 | 
+  stop 1.75R, full size (trades 348, win 60%, train PF 1.70, test PF 1.67)| +280.1  +85.1  +83.3 +194.7 +178.6 |  +10487% |  +1841% |  +445% |  16.0% | 10.41 | PASS 2/2
+  stop 1.75R, 3% risk (57% of cash)                         | +241.6  +71.4  +82.8 +151.5 +165.9 |   +7056% |  +1560% |  +331% |  15.6% |  9.34 | 
+  stop 2R, full size (trades 348, win 60%, train PF 1.60, test PF 1.62)| +270.4  +83.6  +79.0 +190.1 +176.4 |   +9658% |  +1732% |  +433% |  17.3% |  9.35 | PASS
+  stop 2R, 3% risk (50% of cash)                            | +231.0  +68.5  +80.5 +142.9 +162.8 |   +6324% |  +1470% |  +309% |  15.6% |  8.99 | 
+
+COMBINED
+  RELVAL long only + IBS-LONG stop 1.5R full size           | +287.4 +108.6  +80.0 +117.7 +195.6 |   +9263% |  +1961% |  +354% |  14.7% | 10.89 | qual
+  RELVAL long only + IBS-LONG stop 1.5R 3% risk             | +255.4  +96.7  +78.2  +96.3 +186.3 |   +6902% |  +1713% |  +286% |  13.3% | 10.88 | 
+
+FINAL CANDIDATES (IBS-LONG stop 1.75R full size)
+  IBS-LONG 1.75R alone                                      | +280.1  +85.1  +83.3 +194.7 +178.6 |  +10487% |  +1841% |  +445% |  16.0% | 10.41 | PASS 2/2
+  IBS-LONG 1.75R + RELVAL inverse leg at 50%                | +283.1  +96.4  +80.7 +168.8 +188.8 |  +10461% |  +1900% |  +428% |  16.0% | 10.40 | PASS
+  IBS-LONG 1.75R + RELVAL long leg only                     | +282.9 +109.0  +75.8 +130.3 +198.9 |   +9587% |  +1912% |  +381% |  16.0% | 10.10 | qual

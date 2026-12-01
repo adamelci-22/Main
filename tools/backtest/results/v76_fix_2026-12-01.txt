@@ -1,0 +1,58 @@
+Fix RELVAL and IBS-LONG (governor 2026-12-01: "Let's fix relval and ibs long ... the exit system are all good cause you said this before and we had to
+
+Base v5.2.75 book: 5-yr +9349%, max DD 18.2%, MAR 8.83
+
+==== IBS-LONG (348 trades; simulator check: book mean +0.471% vs re-sim +0.471%) ====
+  diagnostics: losers 154, of which reached +0.5R first 24%, +1R first 6% | winners' best +1.22R vs kept +0.86R
+  by proxy: IWM n51 PF 0.96/1.66 | QQQ n45 PF 1.38/1.04 | SOXX n51 PF 2.48/1.27 | SPY n43 PF 0.74/2.97 | XBI n57 PF 1.51/1.91 | XLF n54 PF 1.40/1.44 | XLK n47 PF 2.85/0.75
+
+  A. EXITS (all IBS-LONG trades re-simulated; R = 1% of the proxy)
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  v5.2.75 (1R stop, out 15:55)                              | +261.0  +81.1  +98.6 +190.8 +150.2 |   +9349% |  +1694% |  +427% |  18.2% |  8.83 | 
+  stop 0.75R (trades 348, win 51%, train PF 1.50, test PF 1.34)| +245.1  +60.5  +86.5 +202.5 +141.4 |   +7445% |  +1454% |  +386% |  17.5% |  8.46 | 
+  stop 1.5R (trades 348, win 60%, train PF 1.65, test PF 1.60)| +284.5  +84.7  +87.7 +178.6 +175.5 |  +10132% |  +1888% |  +415% |  15.6% | 10.57 | qual
+  target 1R (trades 348, win 58%, train PF 1.43, test PF 1.22)| +195.5  +71.7 +104.8 +158.0 +158.8 |   +6838% |  +1466% |  +343% |  18.2% |  7.93 | 
+  target 1.5R (trades 348, win 57%, train PF 1.54, test PF 1.27)| +217.1  +82.1 +109.7 +160.9 +173.8 |   +8548% |  +1721% |  +375% |  18.2% |  8.56 | qual
+  target 2R (trades 348, win 56%, train PF 1.55, test PF 1.27)| +213.6  +78.1 +105.2 +174.0 +163.4 |   +8174% |  +1595% |  +388% |  18.2% |  8.43 | 
+  break-even after +1R (trades 348, win 52%, train PF 1.54, test PF 1.43)| +255.2  +79.2  +87.2 +194.1 +153.1 |   +8772% |  +1584% |  +427% |  18.2% |  8.64 | test better
+  break-even after +1.5R (trades 348, win 55%, train PF 1.55, test PF 1.40)| +244.6  +79.2  +98.6 +190.8 +158.0 |   +9099% |  +1665% |  +421% |  18.2% |  8.75 | 
+  trail 15-min 0.75R armed 0.5R (MIRROR rule) (trades 348, win 54%, train PF 1.45, test PF 1.47)| +228.3  +84.2  +88.5 +191.5 +146.6 |   +8096% |  +1426% |  +437% |  18.2% |  8.40 | test better
+  trail 15-min 1R armed 1R (trades 348, win 55%, train PF 1.49, test PF 1.44)| +217.9  +78.9  +88.9 +196.5 +164.7 |   +8335% |  +1490% |  +431% |  18.2% |  8.49 | test better
+  trail 30-min 1R armed 1R (trades 348, win 56%, train PF 1.50, test PF 1.45)| +222.1  +78.9  +92.5 +198.4 +160.0 |   +8510% |  +1513% |  +434% |  18.2% |  8.55 | test better
+  out 12:00 (trades 348, win 51%, train PF 1.46, test PF 0.97)| +207.9  +49.2  +94.7 +154.1 +136.6 |   +5276% |  +1318% |  +279% |  18.2% |  7.22 | 
+  out 13:30 (trades 348, win 53%, train PF 1.50, test PF 1.15)| +214.4  +69.4  +96.8 +171.5 +143.5 |   +6830% |  +1407% |  +360% |  18.2% |  7.92 | 
+  out 15:00 (trades 348, win 55%, train PF 1.52, test PF 1.31)| +244.9  +80.5  +92.8 +202.9 +135.3 |   +8456% |  +1465% |  +447% |  18.2% |  8.53 | test better
+
+  B. ENTRY FILTERS (cut picked on train only)
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  keep QQQ prior day % <= 0.63 (trades 318, win 55%, train PF 1.65, test PF 1.29)| +261.0  +77.2 +104.2 +159.0 +142.3 |   +8097% |  +1686% |  +359% |  15.6% |  9.80 | 
+  keep UVXY prior day % >= -3.98 (trades 320, win 56%, train PF 1.67, test PF 1.34)| +261.0  +81.0  +92.6 +168.6 +170.3 |   +9037% |  +1779% |  +386% |  15.6% | 10.17 | 
+  drop the worst train proxy SPY (trades 305, win 55%, train PF 1.67, test PF 1.33)| +261.0  +69.8  +88.3 +185.1 +154.8 |   +8286% |  +1632% |  +384% |  18.2% |  8.47 | 
+
+==== RELVAL (320 trades, trades 320, win 52%, train PF 1.62, test PF 1.18) ====
+  by proxy: SOXX n63 PF 2.86/0.40 | IWM n40 PF 0.76/2.37 | XLK n20 PF 2.99/1.56 | DIA n45 PF 1.03/2.39 | XLF n51 PF 1.38/1.45 | XLRE n47 PF 1.70/1.61 | XLE n54 PF 0.94/3.19
+  long leg (sector lagging QQQ): trades 159, win 63%, train PF 3.57, test PF 1.46
+  inverse leg (sector leading QQQ): trades 161, win 41%, train PF 0.68, test PF 0.94
+
+  A. EXITS (gap = the signal gap; stop 1 gap, target 0.5 gap today)
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  v5.2.75 (stop 1 gap, target 0.5 gap, out 15:55)           | +261.0  +81.1  +98.6 +190.8 +150.2 |   +9349% |  +1694% |  +427% |  18.2% |  8.83 | 
+  break-even after +0.25 gap (trades 320, win 46%, train PF 1.54, test PF 1.13)| +257.1  +80.5  +92.1 +189.6 +142.3 |   +8589% |  +1562% |  +423% |  18.2% |  8.58 | 
+  target 0.5 gap + trail 15-min 0.25 gap armed 0.25 (trades 320, win 52%, train PF 1.57, test PF 1.19)| +254.6  +81.1  +98.6 +192.5 +143.6 |   +8986% |  +1616% |  +430% |  18.2% |  8.71 | test better
+  no target, trail 15-min 0.25 gap armed 0.25 (trades 320, win 51%, train PF 1.71, test PF 1.03)| +277.5  +71.8 +100.2 +189.9 +146.2 |   +9166% |  +1761% |  +398% |  18.2% |  8.77 | qual
+  no target, trail 15-min 0.5 gap armed 0.5 (trades 320, win 50%, train PF 1.78, test PF 1.00)| +291.3  +69.8  +97.6 +188.3 +154.6 |   +9537% |  +1868% |  +390% |  18.2% |  8.89 | qual
+  stop 0.75 gap, target 0.75 gap (trades 320, win 51%, train PF 1.73, test PF 1.15)| +262.9  +69.0  +94.2 +200.9 +163.9 |   +9357% |  +1760% |  +409% |  15.9% | 10.08 | qual
+  stop 1.25 gap (trades 320, win 52%, train PF 1.65, test PF 1.14)| +255.8  +81.1  +98.6 +190.8 +158.2 |   +9506% |  +1724% |  +427% |  15.6% | 10.36 | 
+
+  B. CONFIRMATION ENTRY (wait until the gap shrinks 10% from the signal bar, within N bars; no confirmation = no trade)
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  confirm within 2 bars (trades 12, win 67%, train PF 2.30, test PF 9.99)| +170.3  +71.0  +86.6 +160.7 +136.8 |   +5226% |  +1094% |  +346% |  12.8% | 10.23 | 
+  confirm within 4 bars (trades 30, win 50%, train PF 1.10, test PF 2.30)| +155.9  +71.0  +86.8 +161.8 +136.8 |   +4969% |  +1032% |  +348% |  12.8% | 10.04 | 
+  confirm within 6 bars (trades 53, win 49%, train PF 0.84, test PF 2.45)| +159.9  +72.8  +86.7 +171.4 +120.1 |   +4910% |   +968% |  +369% |  15.5% |  8.26 | 
+
+  C. ENTRY FILTERS (cut picked on train only)
+                                                            | year returns 22 23 24 25 26             | 5-yr    | train  | test  | max DD | MAR   | verdict vs v5.2.75
+  keep UVXY prior day % <= 8.60 (trades 287, win 52%, train PF 2.07, test PF 1.12)| +256.9  +75.6  +98.6 +181.8 +179.4 |   +9701% |  +1881% |  +395% |  12.8% | 12.70 | 
+  keep QQQ move today at signal % >= -2.29 (trades 284, win 53%, train PF 1.80, test PF 1.30)| +258.1  +79.9 +100.2 +177.1 +146.3 |   +8699% |  +1665% |  +398% |  18.2% |  8.61 | 
+  keep proxy prior-day range % >= 1.00 (trades 250, win 56%, train PF 2.03, test PF 1.19)| +261.0  +85.8 +104.9 +175.1 +152.7 |   +9457% |  +1770% |  +411% |  18.2% |  8.86 | qual
+  drop the worst train proxy IWM (trades 280, win 52%, train PF 1.77, test PF 1.08)| +271.0  +82.2  +93.8 +170.1 +150.1 |   +8749% |  +1699% |  +392% |  18.2% |  8.63 | 
