@@ -268,3 +268,12 @@
 - **Cycle (D4):** no pending proposal, no approved challenger. NVDQ drop paper trial continues.
 - **Triggers (A2):** all 8 standing triggers enabled. Holiday pause pairs scheduled for 12-24/12-28 and 12-31/1-4.
 - **Container:** uptime 0 at 8:42 (restarted). RVOL baseline 2026-10-30..2026-11-27 -> `archive/paper_rvol_2026-11-30.json`. 9:30 and 9:35 waiters started.
+
+## 2026-12-01 (Tuesday) 9:00 research, rulebook v5.2.78 (today trades v5.2.73; v5.2.74-78 start 12-02)
+- **NO IBS-TREND SIGNAL.** All seven proxies closed below their 20-session average except XBI (IBS 0.73, no); XLF IBS 0.07 but below its average (no long).
+- **9:00 value:** $2,466.70, all cash, flat. No positions, no open orders, no overnight position (11-30 15:55 check: no entry). Account high $2,634.56, drawdown stop $1,975.92 (value -6.37% from the high).
+- **RELVAL prep (20 sessions ending 2026-11-30), triggers at |rp|:** SOXX 5.03%, IWM 2.41%, XLK 1.62%, DIA 2.71%, XLF 3.48%, XLRE 3.93%, XLE 4.35%. Size 100% of cash today (v5.2.73).
+- **Live today:** MIRROR trail and QQQ first-bar filter, DIP 20-day floor and prior-day range filter, PULLBACK entries from 10:30 (no QQQ filter until 12-02).
+- **Controls:** losing streak 1 of 5 (11-30 MIRROR loss). Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24, no skip.
+- **Cycle (D4):** no pending proposal, no approved challenger.
+- **Container:** restarted 02:07; research run at 8:42. RVOL baseline 2026-11-02..2026-11-30 -> `archive/paper_rvol_2026-12-01.json`. 9:30 waiter started.
