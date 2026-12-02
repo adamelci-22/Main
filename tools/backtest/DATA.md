@@ -10,6 +10,10 @@ lost whenever the container restarts (first seen 2026-12-01 13:29 ET). Rebuild t
 
 One superset tape serves both paths: the loader (`fade_diag.DS(path, symbols)`) reads only the symbols it is asked for.
 
+## Status 2026-12-01: the 5-year rebuild is BLOCKED by the data plan
+
+The rebuild run of 2026-12-01 20:07 ET failed: 24 of 31 symbols errored, and the 7 that returned data start at 2024-12-02. A direct request for 2021-11-01 5-minute bars through the Massive connector answered NOT_ENTITLED ("not included in the current Massive plan", plans: https://massive.com/pricing). The current plan reaches back about 2 years, not 5. Until the plan covers 2021-11 onward, or a saved copy of the old tape turns up, book-level studies on 2022-2026 cannot be rerun; studies on 2024-12 .. today can.
+
 ## Rebuild (about 30-60 minutes, needs the `MASSIVE_API_KEY` environment variable, never printed)
 
 ```
