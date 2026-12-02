@@ -48,6 +48,12 @@ def stop_pct(kind=None, day=None):
 
 V77_FROM = '2026-12-02'    # v5.2.77 (governor 2026-12-01): DIP takes all at +2R (proxy +2%, leg OCO limit F x 1.06); MIRROR: after a best of +2R the stop moves to +1R (leg F x 1.03)
 DIP_TP_R, MIRROR_LOCK = 2.0, (2.0, 1.0)
+RISK_CAP, V79_FROM = 3.0, '2026-12-02'   # v5.2.79 (governor 2026-12-01 "the 3% cap"): every IBS-TREND trade risks at most 3% of the account to its leg stop
+
+
+def size_frac(sp, day):
+    """Share of the account to buy: 100% of cash before v5.2.79; from it min(1, 3% / leg stop %). IBS-LONG 1.75% proxy stop = 5.25% leg -> 57%."""
+    return min(1.0, RISK_CAP / (LEV * sp)) if day >= V79_FROM else 1.0
 DIP_RANGE_MIN = 0.93       # v5.2.73 (governor 2026-12-01): DIP: skip the signal when the prior day's range (high - low) / close was under 0.93%
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
@@ -237,7 +243,9 @@ def cmd_enter(argv):
     s.update(status='open', proxy=p, ticker=leg, side=side, kind=s['signals'][p].get('kind'), k=1, xbar=None, ref=ref); jsave(STATE, state); persist('entry ' + day)
     print(f"  LIVE ACTIONS (only if the real account is flat; A1 safety checks first):")
     print(f"    ENTER IBS-TREND: buy {leg} now (marketable limit, B5.2 steps). {'Long' if side > 0 else 'MIRROR (inverse leg)'}: proxy {p} {ref:.2f}, proxy stop about {ref * (1 - side * SP / 100):.2f} ({SP:g}% of the proxy {'below' if side > 0 else 'above'} = {LEV * SP:g}% on {leg}).")
-    print(f"      size: 100% of cash (the cap); risk to the stop {LEV * SP:g}% of the position" + (" (v5.2.76 IBS-LONG 1.75% proxy stop)" if SP != STOP_PCT else " (B4.1: 3% risk)") + ". Whole shares, floor.")
+    fr = size_frac(SP, day)
+    if day >= V79_FROM: print(f"      size (v5.2.79 3% cap): {fr:.0%} of the account, shares = floor(min(buying power, {fr:.4f} x total value) / ask): the {LEV * SP:g}% leg stop then risks at most {RISK_CAP:g}% of the account. Whole shares, floor.")
+    else: print(f"      size: 100% of cash (the cap); risk to the stop {LEV * SP:g}% of the position" + (" (v5.2.76 IBS-LONG 1.75% proxy stop)" if SP != STOP_PCT else " (B4.1: 3% risk)") + ". Whole shares, floor.")
     print(f"      after the fill F: one stop-market for ALL shares at F x {LS:.4f}, rounded down to the cent" + (f" (est. at {leg} {lb[0][3]:.2f}: stop {lb[0][3] * LS:.2f})" if lb else '') + ". No take-profit order.")
     if day >= V77_FROM and s['signals'][p].get('kind') == 'dip':
         print(f"      v5.2.77 DIP: place ONE OCO instead of the plain stop (GTC): stop F x {LS:.4f} (rounded down) and take-profit limit F x {1 + LEV * DIP_TP_R / 100:.2f} (proxy +{DIP_TP_R:g}% = +{LEV * DIP_TP_R:g}% on {leg}, rounded to the cent). Cancel it at 15:55.")
