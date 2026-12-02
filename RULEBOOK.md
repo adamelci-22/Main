@@ -536,8 +536,16 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Wednesday 2026-12-02, 9:00 research (morning trigger fired 8:41 ET, v5.2.81; first day of the v5.2.74-81 rules).**
+- **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders, no overnight position. Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
+- **IBS-TREND:** NO IBS-TREND SIGNAL (QQQ IBS 0.91, SOXX 0.86, IWM 0.75, XLK 0.86, XBI 0.62, XLF 0.10 below its average, SPY 0.84). **PULLBACK OFF today:** QQQ prior day +1.82% (above the +1% limit, B3.8a). RELVAL runs from 13:35 (prep: trigger levels SOXX 5.15%, IWM 2.48%, XLK 1.62%, DIA 2.82%, XLF 3.67%, XLRE 4.15%, XLE 4.36%).
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK (24 checks). RVOL baseline 2026-11-03..12-01 -> `archive/paper_rvol_2026-12-02.json`.
+- **Container:** restarted before 8:41 (uptime 0); the hook and the 8:41 trigger revived it. The 9:30 waiter was started on the new container (a first attempt exited at once and was restarted).
+- **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force.
+
 ## E6. Known issues
 
+- **2026-12-02 (Wednesday): restart before 8:41 ET** (uptime 0). Account flat, nothing open. Hook output reached the session (A2.6 working). The 9:30 waiter was restarted at 8:44 after a doubled background flag made the first one exit immediately: start waiters with the plain command in run_in_background and no trailing `&`.
 - **2026-12-01 (Tuesday): a third restart at about 20:01 ET (after the close).** The account was flat. The 5-year backtest tapes in the scratchpad were already lost at 13:29; rebuild started 20:07 with `tools/backtest/massive_rest.py` (`tools/backtest/DATA.md`). Restart recovery (A2.6) added in v5.2.79.
 - **2026-12-01 (Tuesday): the 5-year tape cannot be rebuilt on the current data plan.** The Massive key and connector reach back about 2 years (2021 5-minute bars answer NOT_ENTITLED). Book-level research on 2022-2026 is blocked until the plan covers it; `tools/backtest/DATA.md`.
 - **2026-12-01 (Tuesday): the container restarted twice: at 02:07 ET (overnight) and at 13:29 ET (uptime 1 minute at 13:30).** The 13:15, 13:20 and 13:25 waiters were lost. The account was flat with no orders, and no entry is allowed after 12:55, so nothing was missed. The 13:35-15:25 RELVAL waiters were started at 13:31.
