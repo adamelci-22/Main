@@ -14,6 +14,10 @@ One superset tape serves both paths: the loader (`fade_diag.DS(path, symbols)`) 
 
 The rebuild run of 2026-12-01 20:07 ET failed: 24 of 31 symbols errored, and the 7 that returned data start at 2024-12-02. A direct request for 2021-11-01 5-minute bars through the Massive connector answered NOT_ENTITLED ("not included in the current Massive plan", plans: https://massive.com/pricing). The current plan reaches back about 2 years, not 5. Until the plan covers 2021-11 onward, or a saved copy of the old tape turns up, book-level studies on 2022-2026 cannot be rerun; studies on 2024-12 .. today can.
 
+## Status 2026-12-02: 2-year tape rebuilt
+
+31 symbols, 2024-12-02 .. 2026-10-30, 480 sessions (the first 25 are warm-up for the 20-day averages, so book results start 2025-01-03). `massive_rest.py` follows every `next_url` and waits out 429s (about 1 symbol a minute, 35 minutes in all). Whole-book study on it: `v80_book2y.py` (`results/v80_book2y_2026-12-02.txt`). `drift_baseline.json` stays on the 5-year trade list: the 2-year list has 27 MIRROR trades, too few for windows. Command: `python3 -I tools/backtest/massive_rest.py $SP/tape/M5U.json.gz 2024-12-02 2026-10-30 <same symbols>`.
+
 ## Rebuild (about 30-60 minutes, needs the `MASSIVE_API_KEY` environment variable, never printed)
 
 ```
