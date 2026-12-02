@@ -30,7 +30,7 @@ FADE_ROWS = {'QQQ': ('TQQQ', 'SQQQ', 3, 3), 'SOXX': ('SOXL', 'SOXS', 3, 3), 'IWM
 PB_LIST = ['SOXS', 'LABD', 'TECS', 'UVXY', 'NVDQ', 'NVD', 'MSFU', 'SSG', 'TECL']     # tie order for same-bar pullback triggers (v5.2.21: + NVDQ NVD MSFU SSG; v5.2.70: + TECL)
 PB_LATE_FROM, PB_FIRST_K = '2026-12-01', 12   # v5.2.72 (governor 2026-11-30 "Do it"): PULLBACK entries from the 10:30 bar (k >= 12), not 10:10
 PB_QQQ_FROM, PB_QQQ_MIN = '2026-12-02', -2.0   # v5.2.74 (governor 2026-12-01 "Skip pullback after qqq down 2%+"): no PULLBACK entry on a day after QQQ fell more than 2%
-PB_QQQ_MAX = 1.0                               # v5.2.75 (governor 2026-12-01 "Ok go 1"): no PULLBACK entry on a day after QQQ rose more than 1%
+PB_QQQ_MAX, PB_QQQ_MAX_OLD, PB_MAX_FROM = 1.5, 1.0, '2026-12-03'   # v5.2.75 ("Ok go 1"): limit 1%; v5.2.82 (governor 2026-12-02 "Let's do 1.5% + push it"): no PULLBACK entry on a day after QQQ rose more than 1.5%, from Thu 2026-12-03
 _PBQ = {}
 
 
@@ -409,7 +409,7 @@ def simulate(today, prev, K, equity, base=None, streak=0, day=None):
         qr = qqq_prior_ret(day)
         if qr is None: print(f"WARNING: PULLBACK QQQ prior-day filter (v5.2.74) has no QQQ daily rows before {day} in archive/ibs_daily.json: run `ibs_trend.py signal` (C3) first")
         elif qr < PB_QQQ_MIN: pb_off = True; print(f"PULLBACK OFF TODAY (v5.2.74 B3.8a): QQQ prior day {qr:+.2f}% (below {PB_QQQ_MIN:+.1f}%)")
-        elif qr > PB_QQQ_MAX: pb_off = True; print(f"PULLBACK OFF TODAY (v5.2.75 B3.8a): QQQ prior day {qr:+.2f}% (above {PB_QQQ_MAX:+.1f}%)")
+        elif qr > (PB_QQQ_MAX if day >= PB_MAX_FROM else PB_QQQ_MAX_OLD): pb_off = True; print(f"PULLBACK OFF TODAY (v5.2.82 B3.8a): QQQ prior day {qr:+.2f}% (above {(PB_QQQ_MAX if day >= PB_MAX_FROM else PB_QQQ_MAX_OLD):+.1f}%)")
     for i, leg in enumerate(list(PB_LIST) + [x for x in X_ADD_PB if x not in PB_LIST]):          # idea switch: extra PULLBACK funds (shadow only)
         if pb_off: break
         if leg not in today or leg not in prev or leg in X_DROP_PB: continue

@@ -56,7 +56,7 @@ if I:
         ok("3% cap IBS-LONG size", abs(I.size_frac(I.stop_pct('long', day), day) - (3 / 5.25 if day >= '2026-12-02' else 1.0)) < 1e-9,
            f"{I.size_frac(I.stop_pct('long', day), day):.0%} of the account")
 if R: ok("RELVAL 3% cap and inverse half size dated", getattr(R, 'CAP_FROM', '') == '2026-12-02' and R.INV_HALF_FROM == '2026-12-02' and R.RISK == 3.0)
-if P: ok("PULLBACK QQQ filter bounds", (P.PB_QQQ_MIN, P.PB_QQQ_MAX) == (-2.0, 1.0) and P.PB_FIRST_K == 12)
+if P: ok("PULLBACK QQQ filter bounds", (P.PB_QQQ_MIN, P.PB_QQQ_MAX if day >= P.PB_MAX_FROM else P.PB_QQQ_MAX_OLD) == (-2.0, 1.5 if day >= '2026-12-03' else 1.0) and P.PB_FIRST_K == 12)
 # 4 exit paths on synthetic bars (100 = entry at the 9:35 open)
 if I:
     def bars(path):
@@ -87,7 +87,7 @@ if P:
     ok("RVOL baseline for today", os.path.exists(os.path.join(ROOT, 'archive', f'paper_rvol_{day}.json')))
     if day >= P.PB_QQQ_FROM:
         q = P.qqq_prior_ret(day); ok("PULLBACK QQQ filter input", q is not None,
-                                     f"QQQ prior day {q:+.2f}% -> PULLBACK {'OFF' if q < P.PB_QQQ_MIN or q > P.PB_QQQ_MAX else 'on'} today" if q is not None else "missing: rerun ibs_trend.py signal")
+                                     f"QQQ prior day {q:+.2f}% -> PULLBACK {'OFF' if q < P.PB_QQQ_MIN or q > (P.PB_QQQ_MAX if day >= P.PB_MAX_FROM else P.PB_QQQ_MAX_OLD) else 'on'} today" if q is not None else "missing: rerun ibs_trend.py signal")
 # 5b the shadow-improvement replay must equal the live code (improve_all.py, A4.9)
 try:
     import io, contextlib
