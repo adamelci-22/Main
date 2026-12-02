@@ -42,7 +42,7 @@ def bars_one(sym, a, b):
             t = datetime.fromtimestamp(r['t'] / 1000, timezone.utc); e = t.astimezone(ET)
             if e.weekday() > 4 or not (570 <= e.hour * 60 + e.minute < 960): continue
             out[e.strftime('%Y-%m-%d')].append([t.strftime('%H:%M'), r['o'], r['h'], r['l'], r['c'], r['v']])
-        url = j.get('next_url') if j.get('resultsCount', 0) >= 50000 else None      # fewer than the limit: no more pages (the API still sends a next_url)
+        url = j.get('next_url') if j.get('results') else None      # follow every page until one comes back empty (a page is cut short of the limit: stopping at it lost months, 2026-12-02)
     return out, {'status': 'OK'}
 
 

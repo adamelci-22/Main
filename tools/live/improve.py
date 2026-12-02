@@ -579,7 +579,7 @@ def cmd_rollback(a):
 #   4. better -> PUSH REQUEST to the governor; not different -> 5 more trades, still not different -> scrap and pick the next change;
 #      worse -> scrap and pick the next change. Continuous.
 CYCLE = os.path.join(IDIR, 'cycle.json'); TRIAL_LOG = os.path.join(IDIR, 'trial_log.csv')
-SYSN = {'fade': 'FADE', 'pb': 'PB'}; WAIT_TRADES, TRIAL_TRADES, EXTEND_TRADES = 5, 10, 5
+SYSN = {'fade': 'FADE', 'pb': 'PB'}; WAIT_TRADES, TRIAL_TRADES, EXTEND_TRADES = 20, 10, 5      # v5.2.80 (governor 2026-12-01): 20 trades before the goal check; improve_all.py runs the same 20-trade cycle for the other five systems
 DIFF_PCT = 0.20                 # a trial result counts as different when the paired total differs by at least 0.20% of the account
 TRIAL_HDR = ['day', 'system', 'id', 'cver', 'live_pct', 'new_pct', 'live_trades', 'new_trades', 'differs']
 

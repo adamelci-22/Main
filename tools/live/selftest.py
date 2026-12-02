@@ -88,6 +88,15 @@ if P:
     if day >= P.PB_QQQ_FROM:
         q = P.qqq_prior_ret(day); ok("PULLBACK QQQ filter input", q is not None,
                                      f"QQQ prior day {q:+.2f}% -> PULLBACK {'OFF' if q < P.PB_QQQ_MIN or q > P.PB_QQQ_MAX else 'on'} today" if q is not None else "missing: rerun ibs_trend.py signal")
+# 5b the shadow-improvement replay must equal the live code (improve_all.py, A4.9)
+try:
+    import io, contextlib
+    _a = sys.argv; sys.argv = ['x']
+    import improve_all as IA
+    sys.argv = _a; _b = io.StringIO()
+    with contextlib.redirect_stdout(_b): bad_ = IA.cmd_check([])
+    ok("improve_all replay = live code", bad_ == 0, _b.getvalue().strip().splitlines()[-1][:120])
+except Exception as e: ok("improve_all replay = live code", False, f"{type(e).__name__}: {e}")
 # 6 what must exist at the broker
 ibs = jload('archive/ibs_state.json', {}); rel = jload('archive/relval_state.json', {})
 exp = []

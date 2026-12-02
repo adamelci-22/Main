@@ -89,6 +89,10 @@ for src, f in (('live', os.path.join(health.ROOT, 'archive', 'fade_skips.csv')),
         if src == 'live' and r['day'] > day: continue
         skips.append(dict(n=len(skips) + 1, source=src, day=r['day'], proxy=r['proxy'], ticker=r['ticker'], entry_time=r['entry_time'], trend_pct=float(r['trend_pct']),
                           acct_pct=float(r['skipped_acct_pct']), reached_2R=r['skipped_reached_2R'] == 'yes', exit_reason=r['exit_reason'], note=r.get('note', '')))
+# improve.json / improve_cands.json: the self-improvement counters (improve_all.py, v5.2.80): one row per system, and the shadow candidates of the current cycle
+import improve_all as IA
+cnt = IA.counters(); json.dump(cnt['systems'], open(os.path.join(out, 'improve.json'), 'w'))
+cands = [dict(system=s, **r) for s in IA.SHADOWED for r in IA.candidate_table(s, IA.cycle()[s]['since'])]; json.dump(cands, open(os.path.join(out, 'improve_cands.json'), 'w'))
 json.dump(skips, open(os.path.join(out, 'fade_skips.json'), 'w'))
 json.dump(hrows, open(os.path.join(out, 'health.json'), 'w'))
 json.dump(daily, open(os.path.join(out, 'live_days.json'), 'w'))

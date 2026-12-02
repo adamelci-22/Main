@@ -15,7 +15,7 @@ while a:
 CSV = opts.get('csv', os.path.join(ROOT, 'archive', 'live_trades.csv')); EXE = opts.get('exec', os.path.join(ROOT, 'archive', 'execution_log.csv'))
 STATE = opts.get('state', os.path.join(ROOT, 'archive', 'review_state.json'))
 NEW = ['IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']; ALL = ['FADE', 'PULLBACK', 'RELVAL'] + NEW
-V72 = '2026-12-01'   # v5.2.72 (governor 2026-11-30 "Do it"): RELVAL at 50% until 20 live trades with PF above 1.3; MIRROR trail (v5.2.71) review at 20
+V72 = '2026-12-02'   # v5.2.72 (governor 2026-11-30 "Do it"): RELVAL at 50% until 20 live trades with PF above 1.3; MIRROR trail (v5.2.71) review at 20
 WATCH = {'RELVAL': ('RELVAL review (v5.2.73 B8.5): 20 live trades at 100% of cash, PF bar 1.3', 1.3),
          'IBS-LONG': ('IBS-LONG 1.75% stop review (v5.2.76 B6.5): 20 live IBS-LONG trades', 1.0),
          'MIRROR': ('MIRROR trail review (v5.2.71 B6.5a): 20 live MIRROR trades on the trail', 1.0),
@@ -53,7 +53,7 @@ if os.path.exists(EXE):
     for r in csv.DictReader(open(EXE)):
         if r.get('system', '').strip().upper() in NEW and r.get('purpose', '').lower() not in ('usdg', 'usdg_sell', 'usdg_rebuy', 'skipped') and num(r.get('slippage_pct')) is not None: slip.append(num(r['slippage_pct']))
 print(f"LIVE TRADE COUNT: new systems {newn} of 60 | " + ', '.join(f"{s} {S[s]['n']}" for s in ALL))
-print("WATCH (since v5.2.72, 2026-12-01): " + ' | '.join(f"{s} {S72[s]['n']}/20 PF {fmt(S72[s].get('pf'))}" for s in WATCH))
+print("WATCH (since the 2026-12-02 count reset, v5.2.80): " + ' | '.join(f"{s} {S72[s]['n']}/20 PF {fmt(S72[s].get('pf'))}" for s in WATCH))
 if not due: print("No review due."); sys.exit(0)
 for key, msg in due: print(f"REVIEW DUE: {msg}")
 print("\nREVIEW PACKET (live trades, account % per trade)")
