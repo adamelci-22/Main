@@ -48,6 +48,7 @@ def stop_pct(kind=None, day=None):
 
 V77_FROM = '2026-12-02'    # v5.2.77 (governor 2026-12-01): DIP takes all at +2R (proxy +2%, leg OCO limit F x 1.06); MIRROR: after a best of +2R the stop moves to +1R (leg F x 1.03)
 DIP_TP_R, MIRROR_LOCK = 2.0, (2.0, 1.0)
+LONG_RV_MIN, V80_FROM = 1.0, '2026-12-02'   # v5.2.80 (governor 2026-12-01 "Do this", freeze override for this one rule): IBS-LONG trades only when the 9:30 bar's volume is at least its 20-session average (relative volume >= 1.0)
 RISK_CAP, V79_FROM = 3.0, '2026-12-02'   # v5.2.79 (governor 2026-12-01 "the 3% cap"): every IBS-TREND trade risks at most 3% of the account to its leg stop
 
 
@@ -234,6 +235,8 @@ def cmd_enter(argv):
         k = K if K is not None else (max(raw[p][day]) - 570) // 5 + 1
         if k != 1: print(f"IBS-TREND: the entry slot is 9:35 only (bars completed {k}). Signal skipped today."); s['status'] = 'skipped'; jsave(STATE, state); return
         rv = b[0][4] / g['v0'] if g['v0'] else 0.0
+        if day >= V80_FROM and g.get('kind') == 'long' and rv < LONG_RV_MIN:
+            print(f"  {p:<5} IBS-LONG signal skipped (v5.2.80 B6.4a): first-bar relative volume {rv:.2f} (minimum {LONG_RV_MIN:.2f})"); continue
         print(f"  {p:<5} IBS {g['ibs']:.2f}, first-bar relative volume {rv:.2f}, 9:30 bar close {b[0][3]:.2f}")
         if best is None or rv > best[1]: best = (p, rv, b[0][3], g.get('side', 1))
     if not best:

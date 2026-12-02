@@ -50,6 +50,7 @@ except Exception as e: ok("rulebook version", False, str(e))
 # 3 gates in force today
 if I:
     ok("IBS-LONG stop", I.stop_pct('long', day) == (1.75 if day >= '2026-12-02' else 1.0), f"{I.stop_pct('long', day)}% of the proxy")
+    ok("IBS-LONG volume filter", getattr(I, 'LONG_RV_MIN', None) == 1.0 and getattr(I, 'V80_FROM', '') == '2026-12-02', f"minimum relative volume {getattr(I, 'LONG_RV_MIN', None)}")
     ok("MIRROR and DIP stop 1%", I.stop_pct('mirror', day) == 1.0 and I.stop_pct('dip', day) == 1.0)
     if hasattr(I, 'size_frac'):
         ok("3% cap IBS-LONG size", abs(I.size_frac(I.stop_pct('long', day), day) - (3 / 5.25 if day >= '2026-12-02' else 1.0)) < 1e-9,
