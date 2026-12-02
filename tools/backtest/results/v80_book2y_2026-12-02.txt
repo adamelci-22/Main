@@ -1,0 +1,26 @@
+Two-year book re-measure on the v5.2.80 rules (governor 2026-12-02 "Do this": the 2-year rebuild). Research only.
+sessions 455: 2025-01-03 .. 2026-10-30
+
+v5.2.77 sizing, no cap, no volume filter
+  total +694% over 1.81 years, annualised +215%, max drawdown 10.8%, ulcer 3.2, positive months 77% (22), worst month -4.5%, best month +50.7%
+  half-years: 2025H1 +63% (DD 7.6%), 2025H2 +63% (DD 8.3%), 2026H1 +146% (DD 10.8%), 2026H2 +22% (DD 8.6%)
+
+v5.2.80 rules, no 3% cap
+  total +567% over 1.81 years, annualised +186%, max drawdown 11.3%, ulcer 3.6, positive months 77% (22), worst month -4.5%, best month +54.9%
+  half-years: 2025H1 +57% (DD 8.5%), 2025H2 +41% (DD 9.8%), 2026H1 +139% (DD 10.8%), 2026H2 +26% (DD 11.3%)
+
+v5.2.80 rules, 3% cap (live)
+  total +472% over 1.81 years, annualised +163%, max drawdown 10.3%, ulcer 3.2, positive months 77% (22), worst month -5.1%, best month +48.7%
+  half-years: 2025H1 +60% (DD 8.2%), 2025H2 +34% (DD 8.4%), 2026H1 +114% (DD 10.3%), 2026H2 +25% (DD 9.5%)
+
+Cost of the 3% cap on this tape: total +567% -> +472%, max drawdown 11.3% -> 10.3%
+
+Systems on the live rules (leg %, costs in):
+  RELVAL     144 trades, win  49%, avg +0.11%, PF 1.28, alone on the account +16%
+  PULLBACK   113 trades, win  56%, avg +0.45%, PF 2.00, alone on the account +65%
+  IBS-LONG    40 trades, win  62%, avg +0.77%, PF 2.58, alone on the account +18%
+  MIRROR      27 trades, win  63%, avg +1.70%, PF 3.53, alone on the account +34%
+  DIP         94 trades, win  65%, avg +0.96%, PF 2.26, alone on the account +64%
+  OVERNIGHT   50 trades, win  64%, avg +0.89%, PF 2.17
+
+files -> /tmp/claude-0/-home-user-Main/25e526f4-e830-5567-84f8-7b0fb1f877cc/scratchpad/bt2: bt2_curve.json bt2_months.json bt2_halves.json bt2_trades.json
