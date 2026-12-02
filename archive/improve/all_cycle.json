@@ -1,0 +1,26 @@
+{
+ "DIP": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ },
+ "IBS-LONG": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ },
+ "MIRROR": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ },
+ "OVERNIGHT": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ },
+ "PULLBACK": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ },
+ "RELVAL": {
+  "cycle": 1,
+  "since": "2026-12-02"
+ }
+}

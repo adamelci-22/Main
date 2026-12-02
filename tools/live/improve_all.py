@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Self-improvement loop for EVERY system (RULEBOOK D4.2, v5.2.80; governor 2026-12-01 "extend to all of them and reset the count for all ... counter to 20").
+"""Self-improvement loop for EVERY system (RULEBOOK D4.2, v5.2.81; governor 2026-12-02: 15 live trades, one tweak paper-tested for 5 trades, request the push if better, reset, repeat).
 
 For each system the loop counts real live trades since the cycle start (`since`, reset to 2026-12-02 for all six). While it counts, every candidate setting of
 that system runs in SHADOW beside the live rule on each complete session (no orders): the candidate and the live rule replay the same day from the same signals and
-bars, and the paired difference (candidate minus live, % of the account) is recorded. At 20 live trades the loop prints a REVIEW PACKET: the live numbers, the
+bars, and the paired difference (candidate minus live, % of the account) is recorded. At 15 live trades the loop prints a REVIEW PACKET: the live numbers, the
 shadow table, and a verdict per candidate. It changes nothing: a candidate goes live only by the governor's written instruction (and D3.6, the change freeze).
 PULLBACK keeps its own champion/challenger machinery (improve.py, D4.1) and is counted here too, so all six counters read the same way.
 
@@ -11,6 +11,7 @@ PULLBACK keeps its own champion/challenger machinery (improve.py, D4.1) and is c
     improve_all.py status               counters and the shadow table (no recording)
     improve_all.py check                fidelity: each shadow replay with the live settings must equal the live code (ibs_trend.model, relval.model_exit) on every stored session
     improve_all.py counters [OUT.json]  write the counters for the scorecard artifact (default archive/improve/counters.json)
+    improve_all.py trial SYSTEM CAND "why"        after 15 trades: paper-test ONE candidate for 5 live trades (no orders); BETTER at 5 = PUSH REQUEST
     improve_all.py reset SYSTEM|all --note "..."    GOVERNOR: close the review and restart the count at the next trading day
 Files: archive/improve/all_cycle.json (cycle start per system), shadow_all.csv (the paired daily results), all_ledger.jsonl (events), counters.json.
 Data: tools/backtest/data/live_5m.json.gz (extend_live.py adds each complete session; the 13:30 fetch must include groups 4 and 5), archive/ibs_daily.json,
@@ -20,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 IDIR = os.environ.get('IMPROVE_ALL_DIR') or os.path.join(ROOT, 'archive', 'improve')
 CYC, SHADOW, LEDGER, COUNT = (os.path.join(IDIR, n) for n in ('all_cycle.json', 'shadow_all.csv', 'all_ledger.jsonl', 'counters.json'))
 DATA = os.path.join(ROOT, 'tools', 'backtest', 'data', 'live_5m.json.gz'); TRADES = os.path.join(ROOT, 'archive', 'live_trades.csv')
-TARGET, RESET = 20, '2026-12-02'
+TARGET, TRIAL, RESET = 15, 5, '2026-12-02'   # governor 2026-12-02: 15 live trades, then one tweak is paper-tested for 5 trades, then the change is requested or dropped, and the count restarts
 SYSTEMS = ['PULLBACK', 'RELVAL', 'IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']; SHADOWED = ['RELVAL', 'IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']
 DIFF_PCT = 0.20            # a candidate is BETTER when the paired total beats the live rule by at least 0.20% of the account (D4.4) and its 5th-percentile bootstrap total is above 0
 HDR = ['day', 'system', 'cand', 'live_trade', 'cand_trade', 'live_pct', 'cand_pct', 'live_pick', 'cand_pick', 'differs']
@@ -232,15 +233,22 @@ def candidate_table(system, since):
     return sorted(out, key=lambda x: -x['delta'])
 
 
+def cand_since(s):
+    c = cycle()[s]; return c.get('trial_since') if c.get('phase') in ('trial', 'decided') else c['since']
+
+
 def counters():
     c = cycle(); out = []; pbc = jload(os.path.join(ROOT, 'archive', 'improve', 'cycle.json'), {}).get('pb', {})
     for s in SYSTEMS:
-        since = c[s]['since']; lt = live_stats(real_trades(s, since)); n = lt['n']
-        row = dict(system=s, n=n, target=TARGET, pct=min(100, round(100 * n / TARGET)), since=since, cycle=c[s].get('cycle', 1), state='REVIEW DUE' if n >= TARGET else 'counting',
+        since = c[s]['since']; lt = live_stats(real_trades(s, since)); n = lt['n']; ph = c[s].get('phase', 'count'); tgt = TARGET; state = 'REVIEW DUE' if n >= TARGET else 'counting'
+        if s != 'PULLBACK' and ph in ('trial', 'decided'):
+            n = len(real_trades(s, c[s]['trial_since'])); tgt = TRIAL
+            state = f"paper trial {c[s]['cand']}" if ph == 'trial' else ('PUSH REQUEST ' + c[s]['cand'] if c[s].get('result') == 'BETTER' else 'trial done, keep live rule')
+        row = dict(system=s, n=min(n, tgt) if ph != 'count' else n, target=tgt, pct=min(100, round(100 * n / tgt)), since=since, cycle=c[s].get('cycle', 1), state=state,
                    live_win=round(lt.get('win', 0), 1) if n else None, live_pf=round(lt['pf'], 2) if n and lt.get('pf') else None, live_avg=round(lt.get('avg', 0), 3) if n else None)
         if s == 'PULLBACK': row.update(shadow_days=None, best=None, best_delta=None, verdict=None, note=f"D4 loop (improve.py): {pbc.get('state', '?')}")
         else:
-            t = candidate_table(s, since); row['shadow_days'] = t[0]['days'] if t else 0
+            t = candidate_table(s, cand_since(s)); row['shadow_days'] = t[0]['days'] if t else 0
             row.update(best=t[0]['cand'] if t and t[0]['days'] else None, best_delta=t[0]['delta'] if t and t[0]['days'] else None, verdict=t[0]['verdict'] if t and t[0]['days'] else None, note='shadow candidates beside the live rule')
         out.append(row)
     return dict(generated=dt.datetime.now(P.ET).isoformat(timespec='minutes'), target=TARGET, systems=out)
@@ -300,7 +308,7 @@ def packet(system, since):
         for r in candidate_table(system, since):
             out.append(f"    {r['cand']:<26} {r['verdict']:<13} total {r['delta']:+.2f}%  5th pct {r['lb']:+.2f}%  differed on {r['differed']} of {r['days']} sessions")
     else: out.append("  PULLBACK candidates: `improve.py status` and `improve.py review pb` (D4.1)")
-    out.append(f"  Decide: keep, or change one setting (a BETTER candidate is a PUSH REQUEST: governor's written instruction, then the change freeze D3.6). `improve_all.py reset {system} --note \"...\"` starts the next 20.")
+    out.append(f"  Decide: keep, or change one setting (a BETTER candidate is a PUSH REQUEST: governor's written instruction, then the change freeze D3.6). `improve_all.py reset {system} --note \"...\"` starts the next {TARGET}; or `improve_all.py trial {system} CAND \"why\"` paper-tests ONE candidate for {TRIAL} live trades first (D4.2).")
     return out
 
 
@@ -311,9 +319,20 @@ def cmd_tick(a):
     print(f"  shadow candidates (all systems but PULLBACK): {len(new)} new paired result(s) recorded (no orders)")
     for x in (replay_vs_real(d5) if d5 else []): print(x)
     top = []; c = cycle(); cnt = counters(); json.dump(cnt, open(COUNT, 'w'), indent=1); open(COUNT, 'a').write('\n')
-    print("  SELF-IMPROVEMENT COUNTERS (live trades since the cycle start, target 20): " + ' | '.join(f"{r['system']} {r['n']}/{TARGET}" for r in cnt['systems']))
+    print(f"  SELF-IMPROVEMENT COUNTERS (live trades since the cycle start, target {TARGET}, paper trial {TRIAL}): " + ' | '.join(f"{r['system']} {r['n']}/{r['target']}" for r in cnt['systems']))
     for r in cnt['systems']:
-        s = r['system']
+        s = r['system']; ph = c[s].get('phase', 'count')
+        if s != 'PULLBACK' and ph == 'trial':
+            if r['n'] >= TRIAL:
+                row = next((x for x in candidate_table(s, c[s]['trial_since']) if x['cand'] == c[s]['cand']), None)
+                c[s].update(phase='decided', result=row['verdict'] if row else 'no difference', trial_delta=row['delta'] if row else 0.0, trial_lb=row['lb'] if row else 0.0)
+                ledger('trial_done', system=s, cand=c[s]['cand'], result=c[s]['result'], delta=c[s]['trial_delta'], lb=c[s]['trial_lb'])
+                ph = 'decided'
+            else: print(f"  {s}: paper trial {c[s]['cand']} {r['n']} of {TRIAL} live trades since {c[s]['trial_since']}"); continue
+        if s != 'PULLBACK' and ph == 'decided':
+            if c[s]['result'] == 'BETTER': top.append(f"PUSH REQUEST ({s}): paper trial {c[s]['cand']} beat the live rule over {TRIAL} live trades, paired total {c[s]['trial_delta']:+.2f}% of the account, 5th pct {c[s]['trial_lb']:+.2f}%. Waits for the governor's written go (then D3.6), then `improve_all.py reset {s} --note ...`")
+            else: top.append(f"TRIAL DONE ({s}): {c[s]['cand']} {c[s]['result']} (total {c[s]['trial_delta']:+.2f}%, 5th pct {c[s]['trial_lb']:+.2f}%). Keep the live rule: `improve_all.py reset {s} --note \"trial kept live\"` starts the next {TARGET}.")
+            continue
         if r['n'] >= TARGET:
             first = not c[s].get('alerted')
             if first: c[s]['alerted'] = dt.datetime.now(P.ET).isoformat(timespec='minutes'); ledger('review_due', system=s, n=r['n'], since=r['since'])
@@ -325,10 +344,22 @@ def cmd_tick(a):
     for x in top: print(x)
 
 
+def cmd_trial(a):
+    if len(a) < 3: sys.exit('usage: improve_all.py trial SYSTEM CANDIDATE "why"')
+    s, name, why = a[0].upper(), a[1], a[2]; c = cycle()
+    if s not in SHADOWED: sys.exit(f"{s}: trials for PULLBACK run through improve.py; others {', '.join(SHADOWED)}")
+    if name not in [n for n, _ in CANDS[s]]: sys.exit(f"unknown candidate {name}; choose from {', '.join(n for n, _ in CANDS[s])}")
+    if c[s].get('phase', 'count') != 'count' or len(real_trades(s, c[s]['since'])) < TARGET: sys.exit(f"{s}: a trial starts only after {TARGET} live trades in the count phase")
+    x = dt.datetime.now(P.ET).date() + dt.timedelta(days=1)
+    while x.weekday() >= 5 or x.isoformat() in P.NO_TRADE: x += dt.timedelta(days=1)
+    c[s].update(phase='trial', cand=name, trial_since=x.isoformat(), why=why); c[s].pop('alerted', None); save_cycle(c); ledger('trial_start', system=s, cand=name, since=x.isoformat(), why=why)
+    print(f"paper trial {s} {name} from {x.isoformat()} for {TRIAL} live trades. No orders. ({why})")
+
+
 def cmd_status(a):
-    cnt = counters(); print("SELF-IMPROVEMENT COUNTERS (target 20): " + ' | '.join(f"{r['system']} {r['n']}/{TARGET} since {r['since']}" for r in cnt['systems']))
+    cnt = counters(); print(f"SELF-IMPROVEMENT COUNTERS (target {TARGET}, paper trial {TRIAL}): " + ' | '.join(f"{r['system']} {r['n']}/{r['target']} {r['state']}" for r in cnt['systems']))
     for s in SHADOWED:
-        since = cycle()[s]['since']; t = candidate_table(s, since)
+        since = cand_since(s); t = candidate_table(s, since)
         print(f"{s}: {t[0]['days'] if t else 0} sessions shadowed since {since}")
         for r in t: print(f"    {r['cand']:<26} {r['verdict']:<13} total {r['delta']:+.2f}%  5th pct {r['lb']:+.2f}%  differed {r['differed']}/{r['days']}")
 
@@ -375,5 +406,5 @@ def cmd_check(a):
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    r = {'tick': cmd_tick, 'status': cmd_status, 'counters': cmd_counters, 'reset': cmd_reset, 'check': cmd_check}.get(cmd, lambda a: print(__doc__))(sys.argv[2:])
+    r = {'tick': cmd_tick, 'status': cmd_status, 'counters': cmd_counters, 'reset': cmd_reset, 'trial': cmd_trial, 'check': cmd_check}.get(cmd, lambda a: print(__doc__))(sys.argv[2:])
     sys.exit(1 if (cmd == 'check' and r) else 0)

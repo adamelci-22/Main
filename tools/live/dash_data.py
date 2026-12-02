@@ -92,7 +92,7 @@ for src, f in (('live', os.path.join(health.ROOT, 'archive', 'fade_skips.csv')),
 # improve.json / improve_cands.json: the self-improvement counters (improve_all.py, v5.2.80): one row per system, and the shadow candidates of the current cycle
 import improve_all as IA
 cnt = IA.counters(); json.dump(cnt['systems'], open(os.path.join(out, 'improve.json'), 'w'))
-cands = [dict(system=s, **r) for s in IA.SHADOWED for r in IA.candidate_table(s, IA.cycle()[s]['since'])]; json.dump(cands, open(os.path.join(out, 'improve_cands.json'), 'w'))
+cands = [dict(system=s, **r) for s in IA.SHADOWED for r in IA.candidate_table(s, IA.cand_since(s))]; json.dump(cands, open(os.path.join(out, 'improve_cands.json'), 'w'))
 json.dump(skips, open(os.path.join(out, 'fade_skips.json'), 'w'))
 json.dump(hrows, open(os.path.join(out, 'health.json'), 'w'))
 json.dump(daily, open(os.path.join(out, 'live_days.json'), 'w'))
