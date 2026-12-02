@@ -545,6 +545,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-02 (Wednesday): second restart at 9:33 ET** (uptime 0 at the 9:33 check). No entry was possible (no IBS-TREND signal, PULLBACK off, nothing overnight), the account was flat at 9:30, so nothing was lost. The 10:00-11:25 batch waiters were not started on a no-entry day.
 - **2026-12-02 (Wednesday): restart before 8:41 ET** (uptime 0). Account flat, nothing open. Hook output reached the session (A2.6 working). The 9:30 waiter was restarted at 8:44 after a doubled background flag made the first one exit immediately: start waiters with the plain command in run_in_background and no trailing `&`.
 - **2026-12-01 (Tuesday): a third restart at about 20:01 ET (after the close).** The account was flat. The 5-year backtest tapes in the scratchpad were already lost at 13:29; rebuild started 20:07 with `tools/backtest/massive_rest.py` (`tools/backtest/DATA.md`). Restart recovery (A2.6) added in v5.2.79.
 - **2026-12-01 (Tuesday): the 5-year tape cannot be rebuilt on the current data plan.** The Massive key and connector reach back about 2 years (2021 5-minute bars answer NOT_ENTITLED). Book-level research on 2022-2026 is blocked until the plan covers it; `tools/backtest/DATA.md`.
