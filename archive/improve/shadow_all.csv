@@ -1,0 +1,38 @@
+day,system,cand,live_trade,cand_trade,live_pct,cand_pct,live_pick,cand_pick,differs
+2026-12-02,RELVAL,target 0.4 gap,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,target 0.6 gap,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,stop 0.75 gap,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,stop 1.25 gap,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,trigger 2.0 sd,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,trigger 3.0 sd,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,inverse leg 25%,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,inverse leg 75%,0,0,0.0,0.0,,,0
+2026-12-02,RELVAL,inverse leg 100%,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,stop 1.5%,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,stop 2.0%,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,take all at +2R,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,take all at +3R,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,volume floor 0.75,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,volume floor 1.5,0,0,0.0,0.0,,,0
+2026-12-02,IBS-LONG,IBS under 0.05,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,lock after +1.5R,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,lock after +2.5R,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,trail 0.5R,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,trail 1.0R,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,QQQ first bar under 0.10%,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,QQQ first bar under 0.25%,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,stop 0.75%,0,0,0.0,0.0,,,0
+2026-12-02,MIRROR,stop 1.25%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,take all at +1.5R,0,0,0.0,0.0,,,0
+2026-12-02,DIP,take all at +3R,0,0,0.0,0.0,,,0
+2026-12-02,DIP,stop 0.75%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,stop 1.25%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,floor -3.0%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,floor -4.0%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,range under 0.8%,0,0,0.0,0.0,,,0
+2026-12-02,DIP,range under 1.1%,0,0,0.0,0.0,,,0
+2026-12-02,OVERNIGHT,sell at 9:30,0,0,0.0,0.0,,,0
+2026-12-02,OVERNIGHT,sell at 9:45,0,0,0.0,0.0,,,0
+2026-12-02,OVERNIGHT,sell at 10:00,0,0,0.0,0.0,,,0
+2026-12-02,OVERNIGHT,IBS under 0.05,0,0,0.0,0.0,,,0
+2026-12-02,OVERNIGHT,IBS under 0.15,0,0,0.0,0.0,,,0
