@@ -536,6 +536,13 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Friday 2026-12-04, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
+- **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders, no overnight position (the 12-03 overnight check skipped: no proxy in the bottom 10% of its range). Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
+- **IBS-TREND:** NO IBS-TREND SIGNAL (QQQ IBS 0.72, SOXX 0.82, IWM 0.93, XLK 0.72, XBI 0.78, XLF 0.94 below its average, SPY 0.79). **PULLBACK ON today:** QQQ prior day +0.88% (inside -2% to +1.5%, B3.8a). RELVAL runs from 13:35 (trigger levels SOXX 5.23%, IWM 2.46%, XLK 1.49%, DIA 2.70%, XLF 3.30%, XLRE 3.89%, XLE 4.41%).
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK (673 replays, 0 mismatches). RVOL baseline 2026-11-05..12-03 -> `archive/paper_rvol_2026-12-04.json`.
+- **Container:** restarted before 8:41 (uptime 0). Waiters 9:30 and 10:00 to 10:40 started plain, no trailing `&`.
+- **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force. No pending proposal.
+
 **Thursday 2026-12-03, 9:00 research (morning trigger fired 8:42 ET, v5.2.82; PULLBACK QQQ upper limit 1.5% in force from today).**
 - **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders, no overnight position. Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
 - **IBS-TREND:** NO IBS-TREND SIGNAL (QQQ IBS 0.56, SOXX 0.43 below its average, IWM 0.73, XLK 0.63 below, XBI 0.82, XLF 0.46, SPY 0.45). **PULLBACK ON today:** QQQ prior day -0.56% (inside -2% to +1.5%, B3.8a). RELVAL runs from 13:35 (trigger levels SOXX 4.99%, IWM 2.43%, XLK 1.50%, DIA 2.68%, XLF 3.31%, XLRE 3.85%, XLE 4.36%).
@@ -551,6 +558,9 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force.
 
 ## E6. Known issues
+
+- **2026-12-04 (Friday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Hook and the 8:41 trigger revived the session. Waiters 9:30 to 10:40 started at 8:42. No loss.
+- **2026-12-03 (Thursday): no restart after the 8:42 start.** The 13:30 close had no waiter in the recover list, so the 13:30 waiter was started by hand at 13:25 with a 15 minute timeout. Nothing was lost.
 
 - **2026-12-02 (Wednesday): second restart at 9:33 ET** (uptime 0 at the 9:33 check). No entry was possible (no IBS-TREND signal, PULLBACK off, nothing overnight), the account was flat at 9:30, so nothing was lost. The 10:00-11:25 batch waiters were not started on a no-entry day.
 - **2026-12-02 (Wednesday): restart before 8:41 ET** (uptime 0). Account flat, nothing open. Hook output reached the session (A2.6 working). The 9:30 waiter was restarted at 8:44 after a doubled background flag made the first one exit immediately: start waiters with the plain command in run_in_background and no trailing `&`.
