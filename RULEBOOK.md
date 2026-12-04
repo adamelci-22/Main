@@ -542,6 +542,9 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK (673 replays, 0 mismatches). RVOL baseline 2026-11-05..12-03 -> `archive/paper_rvol_2026-12-04.json`.
 - **Container:** restarted before 8:41 (uptime 0). Waiters 9:30 and 10:00 to 10:40 started plain, no trailing `&`.
 - **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force. No pending proposal.
+- **9:35 to 12:55 slots (waiters 10:00 on; 9:35 and 9:40 to 9:55 had none, run by hand at 9:35):** no real entry. The model took PB TECS at 10:50 (entry visible only at the 10:55 run, the 10:50 bar was unpublished at 10:50:15), stopped out at 10:55 for -0.79% (-$20.20 paper). Real account never held it (ghost, A3). PB UVXY at 11:05 skipped (PB lost earlier today, v5.2.41).
+- **13:30 close:** real account flat at $2,466.70, no real trades today. `paper.py --close` logged 1 model trade, paper equity $2,532.78. Health HEALTHY (since Oct 16: 13 trades, 9 wins, PF 1.64). Counters 0 of 15 for all six systems. FADE skips none. Review alert none. Drift none. Scorecard datasets refreshed (live_trades v40, live_days v42, health v35, improve v5, improve_cands v4, periods v39).
+- **Fault noted:** `improve.py status` fails with `KeyError: 'cver'` (improve.py line 313, `evidence()`). `improve.py tick` and `improve_all.py status` run clean. Code unchanged under the freeze. Needs a governor decision to fix.
 
 **Thursday 2026-12-03, 9:00 research (morning trigger fired 8:42 ET, v5.2.82; PULLBACK QQQ upper limit 1.5% in force from today).**
 - **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders, no overnight position. Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
