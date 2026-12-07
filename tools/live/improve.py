@@ -37,7 +37,7 @@ import paper
 
 TUN = os.path.join(HERE, 'tunables.json'); IDEAS = os.path.join(HERE, 'ideas.json'); WATCH = os.path.join(HERE, 'watchlist.json'); RLEDGER = os.environ.get('IMPROVE_RLEDGER') or os.path.join(HERE, 'research_ledger.json')
 IDIR = os.environ.get('IMPROVE_DIR') or os.path.join(ROOT, 'archive', 'improve')
-LEDGER, PENDING, SHADOW = (os.path.join(IDIR, n) for n in ('ledger.jsonl', 'pending.json', 'shadow_all.csv'))
+LEDGER, PENDING, SHADOW = (os.path.join(IDIR, n) for n in ('ledger.jsonl', 'pending.json', 'shadow_pb.csv'))
 PAPER_LOG = os.path.join(ROOT, 'archive', 'paper_trades.csv')
 HWM = os.path.join(ROOT, 'archive', 'hwm.json')
 ET = ZoneInfo('America/New_York')
