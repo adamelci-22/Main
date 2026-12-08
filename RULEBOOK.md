@@ -536,6 +536,13 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Tuesday 2026-12-08, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
+- **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders (equity and advanced), no overnight position (the 12-07 overnight check skipped: no proxy above its 20-close average in the bottom 10% of its range). Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
+- **IBS-TREND:** NO IBS-TREND SIGNAL (QQQ IBS 0.38, SOXX 0.66, XLK 0.49, SPY 0.32 below their averages, IWM 0.12 and XLF 0.09 below their averages with IBS not under 0.10 or not above the average, XBI 0.53 above its average). **PULLBACK ON today:** QQQ prior day -1.60% (inside -2% to +1.5%, B3.8a). RELVAL runs from 13:35 (trigger levels SOXX 4.82%, IWM 2.47%, XLK 1.47%, DIA 2.65%, XLF 3.24%, XLRE 3.55%, XLE 3.77%).
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK (715 replays, 0 mismatches). RVOL baseline 2026-11-09..12-07 -> `archive/paper_rvol_2026-12-08.json`.
+- **Container:** restarted before 8:42 (uptime 0). Waiters 9:30 and 10:00 to 10:40 started plain, no trailing `&`. Standing triggers present (morning, 9:33, 9:36 and 10:06 watchdogs, 13:30 loop, 13:36 and 14:06 watchdogs, 15:51, 15:57).
+- **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force. No pending proposal.
+
 **Monday 2026-12-07, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **9:00 value (A1.2 base): $2,466.70** (read 8:42 ET), all cash, flat, no open orders (equity and advanced), no overnight position (the 12-04 overnight check skipped: no proxy in the bottom 10% of its range). Drawdown stop clear (high $2,634.56, -6.37%, stop level $1,975.92).
 - **IBS-TREND:** NO IBS-TREND SIGNAL (QQQ IBS 0.21, SOXX 0.31, XLK 0.22, XLF 0.22, SPY 0.23 all below their averages, IWM 0.19 and XBI 0.16 above but IBS not under 0.10). **PULLBACK OFF today:** QQQ prior day -2.61% (below the -2% bound, B3.8a). RELVAL runs from 13:35 (trigger levels SOXX 5.14%, IWM 2.43%, XLK 1.49%, DIA 2.70%, XLF 3.28%, XLRE 3.89%, XLE 3.79%).
