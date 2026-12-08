@@ -576,6 +576,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-08 (Tuesday): container restarted before 13:30 ET (restart handled by the SessionStart hook, waiters through 15:30 restored).** Account flat, no orders. The 15:55 waiter was started by the 14:06 watchdog. The 14:36, 15:06 and 15:36 watchdogs found nothing missing, uptime 5 to 7 hours. One UVXY PULLBACK trade (11:35 entry, 116 shares at 21.14) stopped out in 3 minutes for -$22.48. RELVAL slots 13:35 to 15:30 found no signal (SOXX closest at -2.40% against 4.82%). Counters correction: improve_all.py status is the live source (PULLBACK 1/15, others 0/15). archive/improve/counters.json can be stale. No rule change.
 - **2026-12-04 (Friday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Hook and the 8:41 trigger revived the session. Waiters 9:30 to 10:40 started at 8:42. No loss.
 - **2026-12-03 (Thursday): no restart after the 8:42 start.** The 13:30 close had no waiter in the recover list, so the 13:30 waiter was started by hand at 13:25 with a 15 minute timeout. Nothing was lost.
 
