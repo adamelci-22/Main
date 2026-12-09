@@ -100,5 +100,16 @@
  "2026-12-08": {
   "signals": {},
   "status": "none"
+ },
+ "2026-12-09": {
+  "signals": {
+   "XBI": {
+    "ibs": 0.129,
+    "kind": "dip",
+    "side": 1,
+    "v0": 120549.05
+   }
+  },
+  "status": "signal"
  }
 }
