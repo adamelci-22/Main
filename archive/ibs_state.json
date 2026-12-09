@@ -115,8 +115,9 @@
     "v0": 120549.05
    }
   },
-  "status": "open",
+  "status": "skipped",
   "ticker": "LABU",
+  "why": "LABU spread 0.39% to 0.64% from 9:35 to 9:40, above the 0.30% A1.7 limit, entry blocked",
   "xbar": null
  }
 }
