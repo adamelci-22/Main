@@ -536,6 +536,15 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Thursday 2026-12-10, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
+- **IBS-TREND SIGNAL TODAY: SOXX mirror, leg SOXS.** SOXX close 135.81 below its 20-session average 139.81, IBS 0.99. The 9:35 waiter is started. Other proxies: no signal.
+- **PULLBACK QQQ filter: on today** (QQQ prior day +0.64%).
+- **9:00 value (A1.2 base): $2,444.22**, all cash, flat, no open orders (equity and advanced), no overnight position. Drawdown stop clear (high $2,634.56, -7.22%, stop $1,975.92). Losing streak 3 of 5.
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK. RVOL baseline 2026-11-11..12-09.
+- **RELVAL triggers:** SOXX 4.82%, IWM 2.49%, XLK 1.36%, DIA 2.49%, XLF 3.08%, XLRE 3.36%, XLE 3.74%.
+- **Cycle (D4):** no pending proposal, no challenger. Change freeze D3.6 holds.
+- **Container:** restarted overnight (uptime 0 at 8:41). Waiters 9:30, 9:35 and 10:00 to 10:40 started. All nine standing triggers enabled.
+
 **Wednesday 2026-12-09, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **IBS-TREND SIGNAL TODAY: XBI dip, leg LABU (long).** XBI close 157.59 above its 20-session average 154.20, IBS 0.13. The 9:35 waiter is started. Other proxies: no signal.
 - **PULLBACK QQQ filter: on today** (QQQ prior day +0.87%, inside the -2% to +1.5% band).
@@ -585,6 +594,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-10 (Thursday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-09 (Wednesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-09 (Wednesday): restart at 11:30 ET** (uptime 169 min). Account flat, no orders. Waiters 13:10 to 13:25 started. 11:30 slot ran: no signal. No loss.
 - **2026-12-08 (Tuesday): container restarted before 13:30 ET (restart handled by the SessionStart hook, waiters through 15:30 restored).** Account flat, no orders. The 15:55 waiter was started by the 14:06 watchdog. The 14:36, 15:06 and 15:36 watchdogs found nothing missing, uptime 5 to 7 hours. One UVXY PULLBACK trade (11:35 entry, 116 shares at 21.14) stopped out in 3 minutes for -$22.48. RELVAL slots 13:35 to 15:30 found no signal (SOXX closest at -2.40% against 4.82%). Counters correction: improve_all.py status is the live source (PULLBACK 1/15, others 0/15). archive/improve/counters.json can be stale. No rule change.
