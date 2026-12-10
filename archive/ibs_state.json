@@ -129,6 +129,7 @@
     "v0": 1321045.8
    }
   },
-  "status": "signal"
+  "status": "skipped",
+  "why": "v5.2.72 entry filter"
  }
 }
