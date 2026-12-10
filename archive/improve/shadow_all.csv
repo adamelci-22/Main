@@ -184,3 +184,40 @@ day,system,cand,live_trade,cand_trade,live_pct,cand_pct,live_pick,cand_pick,diff
 2026-12-08,OVERNIGHT,sell at 10:00,0,0,0.0,0.0,,,0
 2026-12-08,OVERNIGHT,IBS under 0.05,0,0,0.0,0.0,,,0
 2026-12-08,OVERNIGHT,IBS under 0.15,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,target 0.4 gap,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,target 0.6 gap,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,stop 0.75 gap,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,stop 1.25 gap,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,trigger 2.0 sd,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,trigger 3.0 sd,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,inverse leg 25%,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,inverse leg 75%,0,0,0.0,0.0,,,0
+2026-12-09,RELVAL,inverse leg 100%,0,0,0.0,0.0,,,0
+2026-12-09,IBS-LONG,stop 1.5%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,stop 2.0%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,take all at +2R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,take all at +3R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,volume floor 0.75,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,volume floor 1.5,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,IBS-LONG,IBS under 0.05,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,lock after +1.5R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,lock after +2.5R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,trail 0.5R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,trail 1.0R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,QQQ first bar under 0.10%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,QQQ first bar under 0.25%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,stop 0.75%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,MIRROR,stop 1.25%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,take all at +1.5R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,take all at +3R,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,stop 0.75%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,stop 1.25%,1,1,0.5957,0.4766,XBI:dip,XBI:dip,1
+2026-12-09,DIP,floor -3.0%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,floor -4.0%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,range under 0.8%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,DIP,range under 1.1%,1,1,0.5957,0.5957,XBI:dip,XBI:dip,0
+2026-12-09,OVERNIGHT,sell at 9:30,0,0,0.0,0.0,,,0
+2026-12-09,OVERNIGHT,sell at 9:45,0,0,0.0,0.0,,,0
+2026-12-09,OVERNIGHT,sell at 10:00,0,0,0.0,0.0,,,0
+2026-12-09,OVERNIGHT,IBS under 0.05,0,0,0.0,0.0,,,0
+2026-12-09,OVERNIGHT,IBS under 0.15,0,0,0.0,0.0,,,0

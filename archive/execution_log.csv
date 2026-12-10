@@ -123,3 +123,4 @@ date,ticker,system,side,purpose,checkpoint_et,sent_et_sec,ack_et_sec,bid,ask,spr
 2026-12-10,NVDQ,PULLBACK,sell,stop_placed,10:55,10:55:53,10:55:54,13.66,13.67,0.07,,13.52,,,120,"stop-market 120 GTC at 13.52 verified confirmed; order 6b1acb89-8e49-4c6f-920b-27908afb46e1",,
 2026-12-10,NVDQ,PULLBACK,sell,tp_fill,10:55,,10:58:24,,,,,13.78,13.78,0.00,59,"OCO take-profit leg filled 59 @ 13.78 at 10:58:24 (fees 0.02), stop leg cancelled; found at the 11:00 slot; +$7.56 gross on the 1/3",,
 2026-12-10,NVDQ,PULLBACK,sell,stop_moved,11:00,11:00:25,11:00:34,13.82,13.83,0.07,,13.65,,,120,"runner stop moved to breakeven: cancelled 6b1acb89 (13.52) verified cancelled, placed stop-market 120 GTC at 13.65 order 6b1acca2-58e4-4beb-ad83-b2cd14178eeb",,
+2026-12-10,NVDQ,PULLBACK,sell,b57_close,13:30,13:31:04,13:31:04,14.11,14.12,0.07,14.12,14.05,14.10,-0.14,120,"stop 6b1acca2 cancelled and verified, then marketable limit 14.05 filled 14.10 (fees 0.04); account flat",,
