@@ -536,6 +536,15 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Friday 2026-12-11, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
+- **IBS-TREND SIGNAL TODAY: XBI long, leg LABU.** XBI close 156.50 above its 20-session average 154.46, IBS 0.08, RSI2 23. The 9:35 waiter is started. Other proxies: no signal (all below average, no IBS above 0.95).
+- **PULLBACK QQQ filter: OFF today** (QQQ prior day -3.27%, below the -2% floor).
+- **9:00 value (A1.2 base): $2,505.83**, all cash, flat, no open orders (equity and advanced), no overnight position. Drawdown stop clear (high $2,634.56, -4.89%, stop $1,975.92). Losing streak 0 of 5.
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK. RVOL baseline 2026-11-12..12-10.
+- **RELVAL triggers:** SOXX 4.81%, IWM 2.49%, XLK 1.40%, DIA 2.48%, XLF 3.09%, XLRE 3.37%, XLE 3.63%.
+- **Cycle (D4):** no pending proposal, no challenger. Change freeze D3.6 holds.
+- **Container:** restarted overnight (uptime 0 at 8:41). Waiters 9:30, 9:35 and 10:00 to 10:40 started.
+
 **Thursday 2026-12-10, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **IBS-TREND SIGNAL TODAY: SOXX mirror, leg SOXS.** SOXX close 135.81 below its 20-session average 139.81, IBS 0.99. The 9:35 waiter is started. Other proxies: no signal.
 - **PULLBACK QQQ filter: on today** (QQQ prior day +0.64%).
@@ -594,6 +603,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-11 (Friday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-10 (Thursday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-09 (Wednesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-09 (Wednesday): restart at 11:30 ET** (uptime 169 min). Account flat, no orders. Waiters 13:10 to 13:25 started. 11:30 slot ran: no signal. No loss.
