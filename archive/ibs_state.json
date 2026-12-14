@@ -143,5 +143,9 @@
   },
   "status": "skipped",
   "why": "v5.2.72 entry filter"
+ },
+ "2026-12-14": {
+  "signals": {},
+  "status": "none"
  }
 }
