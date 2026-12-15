@@ -147,5 +147,16 @@
  "2026-12-14": {
   "signals": {},
   "status": "none"
+ },
+ "2026-12-15": {
+  "signals": {
+   "XBI": {
+    "ibs": 0.0541,
+    "kind": "long",
+    "side": 1,
+    "v0": 121286.55
+   }
+  },
+  "status": "signal"
  }
 }
