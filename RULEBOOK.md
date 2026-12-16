@@ -545,6 +545,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **2026-12-15 result:** one live trade, TECS PULLBACK stopped out at 11:07 (-$32.76, -1.31% of the account). RELVAL no signal all day. Overnight leg skipped (all five proxies below the 20-close average).
 - **Cycle (D4):** no pending proposal, no challenger. Change freeze D3.6 holds.
 - **Container:** restarted before 8:41 (uptime 0 at the hook). Waiters 9:30 and 9:35 started at 8:43. Batch 1 (10:00 to 10:40) starts at 9:30.
+- **9:35 result:** XBI IBS-LONG signal passed the volume filter (first-bar relative volume 1.27) but the LABU spread was 0.40% to 0.79% against the 0.30% limit (A1.7) from 9:35 to 9:37. Entry skipped, no replacement. No loss.
 
 **Tuesday 2026-12-15, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **IBS-TREND SIGNAL TODAY: XBI long, leg LABU.** XBI closed 155.85 above its 20-session average 154.69 with IBS 0.05. Every other proxy (QQQ, SOXX, IWM, XLK, XLF, SPY) is below its average with IBS 0.00 to 0.01. Entry at the 9:35 slot via `ibs_trend.py enter`.
