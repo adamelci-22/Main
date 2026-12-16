@@ -159,5 +159,16 @@
   },
   "status": "skipped",
   "why": "v5.2.72 entry filter"
+ },
+ "2026-12-16": {
+  "signals": {
+   "XBI": {
+    "ibs": 0.0228,
+    "kind": "long",
+    "side": 1,
+    "v0": 118960.05
+   }
+  },
+  "status": "signal"
  }
 }
