@@ -536,6 +536,16 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Wednesday 2026-12-16, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
+- **IBS-TREND SIGNAL TODAY: XBI long, leg LABU.** XBI closed 154.99 above its 20-session average 154.92 (margin 0.07), IBS 0.02, RSI2 10. Every other proxy (QQQ, SOXX, IWM, XLK, XLF, SPY) is below its average with IBS 0.00 to 0.04. Entry at the 9:35 slot via `ibs_trend.py enter`. The 9:35 filter rejected the 12-15 XBI signal on first-bar relative volume 0.90.
+- **PULLBACK QQQ filter: on today** (QQQ prior day -0.86%, inside the -2% floor).
+- **9:00 value (A1.2 base): $2,473.07**, all cash, flat, no open orders (equity and advanced), no overnight position. Drawdown stop clear (high $2,634.56, -6.13%, stop $1,975.92). Losing streak 0 of 5.
+- **Controls:** earnings clear (MSFT 2027-01-27 tentative, NVDA 2027-02-24 tentative). Self-test OK. RVOL baseline 2026-11-17..12-15.
+- **RELVAL triggers:** SOXX 4.80%, IWM 2.23%, XLK 1.18%, DIA 2.38%, XLF 2.76%, XLRE 3.23%, XLE 3.82%.
+- **2026-12-15 result:** one live trade, TECS PULLBACK stopped out at 11:07 (-$32.76, -1.31% of the account). RELVAL no signal all day. Overnight leg skipped (all five proxies below the 20-close average).
+- **Cycle (D4):** no pending proposal, no challenger. Change freeze D3.6 holds.
+- **Container:** restarted before 8:41 (uptime 0 at the hook). Waiters 9:30 and 9:35 started at 8:43. Batch 1 (10:00 to 10:40) starts at 9:30.
+
 **Tuesday 2026-12-15, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **IBS-TREND SIGNAL TODAY: XBI long, leg LABU.** XBI closed 155.85 above its 20-session average 154.69 with IBS 0.05. Every other proxy (QQQ, SOXX, IWM, XLK, XLF, SPY) is below its average with IBS 0.00 to 0.01. Entry at the 9:35 slot via `ibs_trend.py enter`.
 - **PULLBACK QQQ filter: on today** (QQQ prior day -1.35%, inside the -2% floor).
@@ -621,6 +631,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-16 (Wednesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30 and 9:35 started at 8:43, batch 1 follows at 9:30. No loss.
 - **2026-12-15 (Tuesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42 to 8:45. No loss.
 - **2026-12-14 (Monday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-11 (Friday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42. No loss.
