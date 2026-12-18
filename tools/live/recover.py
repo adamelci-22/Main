@@ -57,6 +57,10 @@ ibs_signal = t.get('status') == 'signal'
 rel_open = r.get('status') == 'open'
 rel_blocked = t.get('status') == 'closed' and t.get('why') in ('stop', 'lock', 'target', 'trail')
 print(f"RECOVER {day} {now:%H:%M} ET | uptime {up:.0f} min" + (" -> CONTAINER RESTARTED (under 10 min)" if up is not None and up < 10 else '') if up is not None else f"RECOVER {day} {now:%H:%M} ET")
+try:
+    _rs = float(json.load(open(os.path.join(ROOT, 'archive', 'reserve.json'))).get('reserve', 0) or 0)
+except Exception: _rs = 0.0
+if _rs: print(f"  RESERVE ${_rs:,.2f} (A1.14): size, check the drawdown and the daily loss on broker value MINUS ${_rs:,.2f}; effective buying power = broker buying power - ${_rs:,.2f}. `python3 -I tools/live/reserve.py eff <total> <buying power>`.")
 if wk or nt:
     print(f"  {'weekend' if wk else 'NO_TRADE day: ' + nt}: no waiters needed."); sys.exit(0)
 need = []

@@ -17,6 +17,12 @@ LIMIT = 0.25                 # v5.2.65 (governor 2026-11-19 "raise to 25%"); was
 def load(): return json.load(open(F))
 
 
+def reserve():
+    """A1.14: money being withdrawn but not yet out of the account; the check runs on VALUE minus it (archive/reserve.json)."""
+    try: return float(json.load(open(os.path.join(os.path.dirname(F), 'reserve.json'))).get('reserve', 0) or 0)
+    except Exception: return 0.0
+
+
 def save(s): json.dump(s, open(F, 'w'), indent=1); open(F, 'a').write('\n')
 
 
@@ -34,7 +40,8 @@ def report(s, v=None):
 if __name__ == '__main__':
     s = load(); c = sys.argv[1] if len(sys.argv) > 1 else 'status'
     if c == 'check':
-        v = float(sys.argv[2])
+        raw = float(sys.argv[2]); r = reserve(); v = raw - r
+        if r: print(f"reserve ${r:,.2f} (A1.14): broker value ${raw:,.2f} -> effective value ${v:,.2f}")
         if v > s['hwm']: s['hwm'] = round(v, 2); s['events'].append(f"{now()} new high ${v:,.2f}")
         if not s['halted'] and v <= s['hwm'] * (1 - LIMIT):
             s['halted'] = True; s['halted_at'] = now(); s['events'].append(f"{now()} HALT: value ${v:,.2f} <= {1-LIMIT:.0%} of high ${s['hwm']:,.2f}")
