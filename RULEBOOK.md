@@ -651,6 +651,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-18 (Friday): second restart at 9:59 ET** (uptime 0 at the hook) with the MIRROR TZA open (47 sh at 52.3467). Broker matched state: 47 TZA, stop-market 50.77 GTC confirmed resting. All waiters 10:00 to 11:55 restarted at 9:59 to 10:01. Last manage was the 9:55 slot. No loss.
 - **2026-12-18 (Friday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30, 9:35 and 10:00 to 10:40 started at 8:42 to 8:45. No loss.
 - **2026-12-17 (Thursday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30 and 10:00 to 10:40 started at 8:42. No loss.
 - **2026-12-16 (Wednesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat, nothing open. Waiters 9:30 and 9:35 started at 8:43, batch 1 follows at 9:30. No loss.
