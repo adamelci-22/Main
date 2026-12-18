@@ -203,8 +203,9 @@
     "v0": 679857.6
    }
   },
-  "status": "open",
+  "status": "closed",
   "ticker": "TZA",
-  "xbar": null
+  "why": "stop",
+  "xbar": 18
  }
 }
