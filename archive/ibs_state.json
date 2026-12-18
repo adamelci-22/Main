@@ -182,5 +182,22 @@
  "2026-12-17": {
   "signals": {},
   "status": "none"
+ },
+ "2026-12-18": {
+  "signals": {
+   "IWM": {
+    "ibs": 0.9957,
+    "kind": "mirror",
+    "side": -1,
+    "v0": 376646.2
+   },
+   "XLF": {
+    "ibs": 0.961,
+    "kind": "mirror",
+    "side": -1,
+    "v0": 679857.6
+   }
+  },
+  "status": "signal"
  }
 }
