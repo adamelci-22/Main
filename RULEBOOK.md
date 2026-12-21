@@ -537,6 +537,14 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Monday 2026-12-21, 9:00 research (morning trigger fired 8:41 ET, v5.2.83). NO IBS-TREND SIGNAL.**
+- **9:00 value (A1.2 base): $2,399.04**, flat, no open orders. Reserve $0 (A1.14, cancelled 12-21). High $2,634.56, stop level $1,975.92, drawdown -8.94%.
+- **Controls:** PULLBACK QQQ filter: prior day QQQ not below -2% nor above +1.5%, filter not blocking (QQQ IBS 0.99, above average). Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24. Clear.
+- **IBS-TREND:** QQQ, SOXX, XLK, SPY, XBI above average with IBS above 0.95 only for QQQ, SOXX, XLK, SPY (IWM and XLF below average, IBS 0.67 and 0.60). No LONG (needs IBS under 0.10) and no MIRROR (needs below average). No 9:35 waiter.
+- **RVOL baseline:** 20 sessions 2026-11-20..12-18 built. RELVAL prep done.
+- **Selftest:** OK after the baseline build. Container restarted before 8:41 (uptime 0). Waiters 9:30 to 10:40 started.
+- **Triggers (A2):** standing triggers enabled. Cycle (D4): no pending proposal.
+
 **Friday 2026-12-18, 9:00 research (morning trigger fired 8:41 ET, v5.2.82).**
 - **IBS-TREND SIGNAL TODAY: IWM mirror (leg TZA) and XLF mirror (leg FAZ).** IWM close 264.91 below its 20-session average 267.71, IBS 1.00, RSI2 81. XLF close 54.24 below its average 55.53, IBS 0.96, RSI2 77. QQQ, SOXX, XLK, SPY sit above their averages with IBS 0.97 to 0.99 (no mirror above the average). XBI IBS 0.60. The 9:35 waiter is started. `enter` picks the entry and the size.
 - **PULLBACK QQQ filter: OFF today** (QQQ prior day +4.49%, above the +1.5% limit, B3.8a).
