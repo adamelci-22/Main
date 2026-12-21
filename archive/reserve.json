@@ -1,6 +1,8 @@
 {
- "reserve": 1000.0,
+ "reserve": 0.0,
  "since": "2026-12-18",
  "note": "governor 2026-12-18: rules run as if the $1,000 to be withdrawn is already out. Effective value = broker value minus reserve. hwm.py deposit -1000 applied on 2026-12-18 so the high already excludes it. Release with reserve.py release once the transfer has left the account.",
- "events": []
+ "events": [
+  "2026-12-20 21:46 ET cancelled $1,000.00: withdrawal off"
+ ]
 }
