@@ -539,7 +539,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 **Monday 2026-12-21, 9:00 research (morning trigger fired 8:41 ET, v5.2.83). NO IBS-TREND SIGNAL.**
 - **9:00 value (A1.2 base): $2,399.04**, flat, no open orders. Reserve $0 (A1.14, cancelled 12-21). High $2,634.56, stop level $1,975.92, drawdown -8.94%.
-- **Controls:** PULLBACK QQQ filter: prior day QQQ not below -2% nor above +1.5%, filter not blocking (QQQ IBS 0.99, above average). Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24. Clear.
+- **Controls:** PULLBACK QQQ filter: PULLBACK OFF TODAY (B3.8a). QQQ prior day +1.54%, above +1.5%. The 9:00 line said the filter was not blocking. That was wrong. The 10:00 slot printed the correct state. Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24. Clear.
 - **IBS-TREND:** QQQ, SOXX, XLK, SPY, XBI above average with IBS above 0.95 only for QQQ, SOXX, XLK, SPY (IWM and XLF below average, IBS 0.67 and 0.60). No LONG (needs IBS under 0.10) and no MIRROR (needs below average). No 9:35 waiter.
 - **RVOL baseline:** 20 sessions 2026-11-20..12-18 built. RELVAL prep done.
 - **Selftest:** OK after the baseline build. Container restarted before 8:41 (uptime 0). Waiters 9:30 to 10:40 started.
