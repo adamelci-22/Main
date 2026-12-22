@@ -131,3 +131,6 @@ date,ticker,system,side,purpose,checkpoint_et,sent_et_sec,ack_et_sec,bid,ask,spr
 2026-12-18,TZA,MIRROR,buy,entry,09:35,09:35:32,09:35:33,52.34,52.38,0.08,52.38,52.45,52.3467,-0.06,47,"IBS-TREND MIRROR (IWM IBS 1.00, rvol 1.16, best of IWM XLF); marketable limit 47 x 52.45 gfd regular_hours, filled 52.3467; order 6b2544b4-489c-402b-a632-9fa32325925e",0,09:35:15
 2026-12-18,TZA,MIRROR,sell,stop_placed,09:35,09:35:42,09:35:42,52.34,52.38,0.08,,50.77,,,47,"stop-market 47 GTC regular_hours at 50.77 (fill x 0.97, floor) verified confirmed; order 6b2544be-d7f3-45b7-8b2e-4926aab039b9; exit 15:55",,
 2026-12-18,TZA,MIRROR,sell,stop_fill,11:02,,11:02:41,,,,,50.77,50.7725,0.005,47,"stop-market filled 47 @ 50.7725 at 11:02:41 (fee 0.05); -$74.04 net; flat, cash $2399.04; found at the 11:05 check, no sell needed",,
+2026-12-22,UVXY,PULLBACK,buy,entry,11:15,11:15:31,11:15:32,17.93,17.96,0.17,17.91,17.91,17.91,0.00,78,limit 17.91 filled 11:17:00 (rested 1.5 min below ask),0,
+2026-12-22,UVXY,PULLBACK,sell,stop,11:15,11:19:43,11:19:43,18.02,18.04,0.11,17.72,,,,52,stop-market 17.72 on 2/3 (B5.6); placed 2m43s after fill,4,
+2026-12-22,UVXY,PULLBACK,sell,oco,11:15,11:19:47,11:19:48,18.02,18.04,0.11,18.15,,,,26,OCO 1/3 target 18.15 stop 17.72 gfd,4,
