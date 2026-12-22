@@ -1,6 +1,6 @@
 {
- "hwm": 1634.56,
- "halted": true,
+ "hwm": 1399.04,
+ "halted": false,
  "events": [
   "2026-10-26 v5.2.16 start: high set to the 2026-10-24 13:30 total value $2,535.56 (highest recorded; governor instruction: hard stop at -15% from the all-time high)",
   "2026-10-27 10:15 ET new high $2,536.22",
@@ -21,7 +21,7 @@
   "2026-12-18 16:32 ET deposit/withdrawal -1,000.00: high now $1,634.56",
   "2026-12-20 21:46 ET deposit/withdrawal +1,000.00: high now $2,634.56",
   "2026-12-22 08:42 ET HALT: value $1,399.04 <= 75% of high $2,634.56",
-  "2026-12-22 10:36 ET deposit/withdrawal -1,000.00: high now $1,634.56"
- ],
- "halted_at": "2026-12-22 08:42 ET"
+  "2026-12-22 10:36 ET deposit/withdrawal -1,000.00: high now $1,634.56",
+  "2026-12-22 10:37 ET governor cleared the halt; high restarts at $1,399.04"
+ ]
 }
