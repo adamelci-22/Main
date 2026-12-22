@@ -666,6 +666,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-22 (Tuesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat. No loss. **UVXY PULLBACK deviations, same day:** protection went in 2 min 43 s after the 11:17:00 fill, the exits were GFD (B5.1.5 says GTC), and the `live_trades.csv` row was added at 12:26, not at the 11:39 exit (B5.8). No loss from any of them: the lowest bar before the stops went in was 17.90. Full month audit: `archive/audit_2026-12-22.md`.
 - **2026-12-18 (Friday): second restart at 9:59 ET** (uptime 0 at the hook) with the MIRROR TZA open (47 sh at 52.3467). Broker matched state: 47 TZA, stop-market 50.77 GTC confirmed resting. All waiters 10:00 to 11:55 restarted at 9:59 to 10:01. Last manage was the 9:55 slot. No loss.
 - **2026-12-18 (Friday): third restart at 13:30 ET** (uptime 0 at the hook), account flat after the 11:02 TZA MIRROR stop-out (-$74.04). Broker matched state: no positions, no open or advanced orders, cash $2,399.04. No waiters needed at the time. The 13:30 close ran by hand from the trigger (hwm check, paper close, health, improve ticks, scorecard). RELVAL blocked for the day by the IBS-TREND stop-out, so only the 15:55 waiter is needed. No loss.
 - **2026-12-18 (Friday): fourth restart at 14:06 ET** (uptime 0 at the hook), account flat (no positions, no open or advanced orders, cash $2,399.04). Only the 15:55 waiter was missing (RELVAL blocked by the TZA stop-out). Started at 14:06. No loss.
