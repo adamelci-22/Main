@@ -537,6 +537,11 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Research overnight:** four-system build in `archive/systems_2026-11-13.md` (nothing adopted). The year-split rebuild ran at 9:40 ET on the governor's "Run the 3 am": results in `archive/systems_split_2026-11-13.md`.
 - **New rules from Monday 2026-11-16 (governor, 10:27 and 10:45 ET): v5.2.48 IBS-TREND, v5.2.49 its mirror and v5.2.50 its dip signal (B6).** The morning research runs `ibs_trend.py signal`. On a signal day: USDG sold at 9:31, entry at the 9:35 slot, stop-market at fill × 0.97, afternoon waiters, exit at 15:55, backstop trigger at 15:57. No FADE or PULLBACK entry while it is open.
 
+**Tuesday 2026-12-22, 9:00 research (morning trigger fired 8:41 ET, container restarted, uptime 0). NO IBS-TREND SIGNAL. DRAWDOWN STOP ACTIVE (A1.13): NO ENTRIES.**
+- Broker value $1,399.04 (cash, flat, no orders), down exactly $1,000 from Monday's $2,399.04 with no trade. Reserve $0. High $2,634.56, stop level $1,975.92, drawdown -46.90%. `hwm.py check` prints DRAWDOWN STOP ACTIVE - NO ENTRIES, FLATTEN.
+- Cause not verified. The bank feed shows no matching transfer. Likely a $1,000 withdrawal, but the governor's last words were 'No just keep the full fund as is' and 'Add the 1k back'. I did NOT run `hwm.py deposit -1000`. The governor decides: confirm the withdrawal (then record it and the stop resets to the lower high) or say the money should return.
+- Waiters restarted 9:30 and 10:00..10:40. Selftest OK. Earnings clear (MSFT 2027-01-27, NVDA 2027-02-24). RVOL baseline 20 sessions. PULLBACK on (QQQ prior day +0.03%) but blocked by the stop. No IBS-TREND signal: QQQ 678.00 IBS 0.58, SOXX 0.79, IWM 0.71, XLK 0.56, XBI 0.22, XLF 0.72, SPY 0.63.
+
 **Monday 2026-12-21, 9:00 research (morning trigger fired 8:41 ET, v5.2.83). NO IBS-TREND SIGNAL.**
 - **9:00 value (A1.2 base): $2,399.04**, flat, no open orders. Reserve $0 (A1.14, cancelled 12-21). High $2,634.56, stop level $1,975.92, drawdown -8.94%.
 - **Controls:** PULLBACK QQQ filter: PULLBACK OFF TODAY (B3.8a). QQQ prior day +1.54%, above +1.5%. The 9:00 line said the filter was not blocking. That was wrong. The 10:00 slot printed the correct state. Earnings: MSFT next 2027-01-27, NVDA next 2027-02-24. Clear.
