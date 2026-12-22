@@ -120,6 +120,24 @@
     "win": 38.167,
     "avg": -0.284
    }
+  },
+  "BOOK": {
+   "trades": 468,
+   "pf": 2.136,
+   "win": 57.479,
+   "avg": 0.508,
+   "pace_per_day": 1.0286,
+   "p25": {
+    "pf": 1.463,
+    "win": 53.333,
+    "avg": 0.201
+   },
+   "p5": {
+    "pf": 0.474,
+    "win": 40.0,
+    "avg": -0.406
+   },
+   "note": "whole book, 2-year tape v80_book2y (468 trades, 2025-01-03..2026-10-30), % of the account at the v5.2.79 sizes, RELVAL at an average 65%; v5.2.84"
   }
  }
 }

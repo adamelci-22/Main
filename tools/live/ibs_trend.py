@@ -22,7 +22,7 @@ position; read by paper.py), archive/ibs_trades.csv (the model record, on the pr
 Evidence: archive/systems_split_2026-11-13.md (train 2022/2024/2026, test 2023/2025)."""
 import csv, gzip, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
-import paper as P
+import paper as P, risk_cap
 LEG = {p: r[0] for p, r in P.FADE_ROWS.items()}          # proxy -> 3x long leg
 INV = {p: r[1] for p, r in P.FADE_ROWS.items()}          # proxy -> 3x inverse leg (the mirror, v5.2.49)
 OVN_DROP = {'XBI': '2026-11-20', 'XLF': '2026-11-25'}   # v5.2.68 (governor 2026-11-20 "push OVERNIGHT: drop XBI"); v5.2.70 (governor 2026-11-24 "Do these"): XLF out
@@ -52,9 +52,10 @@ LONG_RV_MIN, V80_FROM = 1.0, '2026-12-02'   # v5.2.80 (governor 2026-12-01 "Do t
 RISK_CAP, V79_FROM = 3.0, '2026-12-02'   # v5.2.79 (governor 2026-12-01 "the 3% cap"): every IBS-TREND trade risks at most 3% of the account to its leg stop
 
 
-def size_frac(sp, day):
+def size_frac(sp, day, kind=None):
     """Share of the account to buy: 100% of cash before v5.2.79; from it min(1, 3% / leg stop %). IBS-LONG 1.75% proxy stop = 5.25% leg -> 57%."""
-    return min(1.0, RISK_CAP / (LEV * sp)) if day >= V79_FROM else 1.0
+    # v5.2.84: with a kind given, the cap is risk_cap.cap(kind, day): 1.5% until the system has 10 live trades, then 3%
+    return min(1.0, (risk_cap.cap(kind, day) if kind else RISK_CAP) / (LEV * sp)) if day >= V79_FROM else 1.0
 DIP_RANGE_MIN = 0.93       # v5.2.73 (governor 2026-12-01): DIP: skip the signal when the prior day's range (high - low) / close was under 0.93%
 DIP_RSI, DIP_SMA, DIP_FROM = 10, 50, '2026-11-16'            # v5.2.50: dip-buy in an uptrend (needs 50 closes in the daily store)
 MIRROR_FROM = '2026-11-16'                               # the mirror trades from this day (replays before it: long side only unless --mirror)
@@ -246,8 +247,8 @@ def cmd_enter(argv):
     s.update(status='open', proxy=p, ticker=leg, side=side, kind=s['signals'][p].get('kind'), k=1, xbar=None, ref=ref); jsave(STATE, state); persist('entry ' + day)
     print(f"  LIVE ACTIONS (only if the real account is flat; A1 safety checks first):")
     print(f"    ENTER IBS-TREND: buy {leg} now (marketable limit, B5.2 steps). {'Long' if side > 0 else 'MIRROR (inverse leg)'}: proxy {p} {ref:.2f}, proxy stop about {ref * (1 - side * SP / 100):.2f} ({SP:g}% of the proxy {'below' if side > 0 else 'above'} = {LEV * SP:g}% on {leg}).")
-    fr = size_frac(SP, day)
-    if day >= V79_FROM: print(f"      size (v5.2.79 3% cap): {fr:.0%} of the account, shares = floor(min(buying power, {fr:.4f} x total value) / ask): the {LEV * SP:g}% leg stop then risks at most {RISK_CAP:g}% of the account. Whole shares, floor.")
+    kd = s['kind'] or ('long' if side > 0 else 'mirror'); fr = size_frac(SP, day, kd)
+    if day >= V79_FROM: print(f"      size ({risk_cap.note(kd, day)}): {fr:.0%} of the account, shares = floor(min(buying power, {fr:.4f} x total value) / ask): the {LEV * SP:g}% leg stop then risks at most {risk_cap.cap(kd, day):g}% of the account. Whole shares, floor.")
     else: print(f"      size: 100% of cash (the cap); risk to the stop {LEV * SP:g}% of the position" + (" (v5.2.76 IBS-LONG 1.75% proxy stop)" if SP != STOP_PCT else " (B4.1: 3% risk)") + ". Whole shares, floor.")
     print(f"      after the fill F: one stop-market for ALL shares at F x {LS:.4f}, rounded down to the cent" + (f" (est. at {leg} {lb[0][3]:.2f}: stop {lb[0][3] * LS:.2f})" if lb else '') + ". No take-profit order.")
     if day >= V77_FROM and s['signals'][p].get('kind') == 'dip':

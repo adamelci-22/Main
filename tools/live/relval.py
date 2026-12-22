@@ -23,7 +23,7 @@ archive/relval_trades.csv (the model record on the proxy chart: 3 x the proxy mo
 import csv, json, os, statistics as st, sys
 from datetime import datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
-import paper as P
+import paper as P, risk_cap
 BASE = ['SOXX', 'IWM', 'XLK', 'DIA', 'XLF']; REF = 'QQQ'             # v5.2.66 (governor 2026-11-19 "push it"): DIA replaces XBI
 ADD_FROM = {'XLRE': '2026-11-25', 'XLE': '2026-11-25'}           # v5.2.70 (governor 2026-11-24 "Do these"): XLRE (DRN/DRV 3x) and XLE (ERX/ERY 2x) join
 PROXIES = BASE + list(ADD_FROM)                                   # every proxy the store keeps; proxies(day) is the list that trades that day
@@ -200,8 +200,8 @@ def cmd_signal(argv):
     print("  LIVE ACTIONS (A1 safety checks first: account flat, no open orders, spread A1.7, daily loss limit A1.2, losing streak A1.1):")
     print(f"    ENTER RELVAL: buy {c['ticker']} now (marketable limit, B5.2 steps). Gap {gap * 100:.2f}% on {c['proxy']} -> leg risk {lr:.2f}%.")
     if full and day >= CAP_FROM:
-        base = 0.5 if (c['side'] < 0 and day >= INV_HALF_FROM) else 1.0; fr = min(base, RISK / lr)
-        print(f"      size (v5.2.79 3% cap): {fr:.0%} of the account, shares = floor(min(buying power, {fr:.4f} x total value) / ask): base {base:.0%} ({'inverse' if c['side'] < 0 else 'long'} leg), capped so the {lr:.2f}% leg stop risks at most {RISK:.0f}% of the account. Whole shares, floor.")
+        base = 0.5 if (c['side'] < 0 and day >= INV_HALF_FROM) else 1.0; rc = risk_cap.cap('RELVAL', day); fr = min(base, rc / lr)
+        print(f"      size ({risk_cap.note('RELVAL', day)}): {fr:.0%} of the account, shares = floor(min(buying power, {fr:.4f} x total value) / ask): base {base:.0%} ({'inverse' if c['side'] < 0 else 'long'} leg), capped so the {lr:.2f}% leg stop risks at most {rc:g}% of the account. Whole shares, floor.")
     elif full and c['side'] < 0 and day >= INV_HALF_FROM: print(f"      size (v5.2.76 inverse leg): 50% of cash, shares = floor(0.5 x buying power / ask). Risk to the stop = half the {lr:.2f}% leg stop. Whole shares, floor.")
     elif full and day >= HALF_FROM: print(f"      size (v5.2.72 half size): 50% of cash, shares = floor(0.5 x buying power / ask). Risk to the stop = half the {lr:.2f}% leg stop. Whole shares, floor. (Back to 100% only by the governor's instruction once 20 live RELVAL trades show PF above 1.3.)")
     elif full: print(f"      size (v5.2.69 full size): 100% of cash, shares = floor(buying power / ask). Risk to the stop = the {lr:.2f}% leg stop. Whole shares, floor.")

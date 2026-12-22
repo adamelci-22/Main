@@ -1,5 +1,6 @@
 import re,collections,statistics as st,datetime as dt
-f='/root/.claude/projects/-home-user-Main/d6a9e090-9583-566d-9ad1-594794b6be25.jsonl'
+import glob,os
+f=max(glob.glob('/root/.claude/projects/-home-user-Main/*.jsonl'),key=os.path.getmtime)   # the newest transcript (v5.2.84)
 txt=open(f).read().replace('\\n','\n').replace('\\"','"')
 parts=txt.split('This read was made at ')[1:]
 recs=[];seen=set()

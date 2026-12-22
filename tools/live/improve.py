@@ -634,6 +634,10 @@ def sys_candidates(t, sysk):
 
 
 def sys_trades(sysk, since):
+    if sysk == 'pb':     # v5.2.84 (governor 2026-12-22 "fix the counters"): PULLBACK counts REAL live trades, as D4.2 and improve_all.py do; the paper model's ghost trades no longer count
+        p = os.path.join(ROOT, 'archive', 'live_trades.csv')
+        return [dict(day=r['date'], system='PB', ticker=r['ticker'], reason=r['exit_reason'][:15], usd=float(r['pnl_usd']), acct_pct=float(r['acct_pct']), pct_leg=float(r['pnl_pct_position']))
+                for r in csv.DictReader(open(p)) if r['system'].strip().upper() == 'PULLBACK' and r['date'] >= since]
     return [x for x in model_trades() if x['system'] == SYSN[sysk] and x['day'] >= since]
 
 

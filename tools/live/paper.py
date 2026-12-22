@@ -656,6 +656,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('dumps', nargs='+'); ap.add_argument('--now', required=True, help='ET time of the checkpoint, HH:MM')
     ap.add_argument('--day', help='ET date (default: latest date in the dumps)'); ap.add_argument('--close', action='store_true')
+    ap.add_argument('--real', type=float, help='with --close: the real account total value; the paper account restarts from it for the next day (v5.2.84)')
     ap.add_argument('--real-free', action='store_true', help='the real account is flat although the model still holds a position (governor closed it by hand): list new signals anyway; the broker check (A1.5) still guards entries')
     ap.add_argument('--live', action='store_true', help='also print the real-order instructions for this checkpoint (RULEBOOK B5)')
     ap.add_argument('--skip', default='', help='comma list of proxies/legs barred from real entries today (A1.9 earnings), e.g. --skip XBI')
@@ -746,10 +747,10 @@ def main():
                 e += c['usd']
                 w.writerow([day, c['system'], c['proxy'], c['ticker'], k2t(c['k']), px(c['leg_entry'], 4), f"{c['stop0']:.4f}", f"{c['target']:.4f}",
                             k2t(c['xbar']), c['why'], f"{c['pct']:.3f}", f"{c['notional']:.2f}", f"{c['usd']:.2f}", f"{e:.2f}"])
-        S['equity'] = round(eq, 2); S['days_logged'].append(day); S['start'] = S['start'] or day
+        S['equity'] = round(a.real if a.real else eq, 2); S['days_logged'].append(day); S['start'] = S['start'] or day
         S['loss_streak'] = taken[-1]['streak'] if taken else streak0
         json.dump(S, open(STATE, 'w'), indent=1)
-        print(f"  logged {len(taken)} trade(s) to archive/paper_trades.csv; paper equity ${eq:,.2f}")
+        print(f"  logged {len(taken)} trade(s) to archive/paper_trades.csv; paper equity ${eq:,.2f}" + (f", next day starts from the real ${a.real:,.2f}" if a.real else ' (WARNING: no --real VALUE, the paper account drifts from the real one)'))
 
 
 if __name__ == '__main__':

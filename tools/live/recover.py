@@ -81,6 +81,10 @@ pos = []
 if ibs_open: pos.append(f"IBS-TREND {t.get('kind')} {t.get('ticker')} (needs its resting stop or OCO, B5.5)")
 if rel_open: pos.append(f"RELVAL {r.get('ticker')} {r.get('shares')} sh (needs its OCO)")
 for d, v in ovn_open: pos.append(f"OVERNIGHT {v.get('ticker')} from {d} (needs its GTC stop at fill x 0.90)")
+try:
+    import pb_pos
+    for d, v in pb_pos.open_entries(): pos.append(pb_pos.text(v) + ('' if d == day else f' [record from {d}: STALE]'))
+except Exception as e: pos.append(f'PULLBACK record unreadable ({e}): check the broker')
 print(f"  state files say open: {'; '.join(pos) or 'nothing (expect a flat account, no orders)'}")
 if up is not None and up < 10 or miss:
     print("  CHECK NOW: get_equity_positions, get_equity_orders (symbol + created_at_gte), get_advanced_orders; the account must match the line above."

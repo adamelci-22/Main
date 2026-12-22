@@ -30,7 +30,7 @@ def jload(p, d):
 print(f"SELFTEST {day}")
 # 1 imports
 mods = {}
-for m in ('paper', 'ibs_trend', 'relval', 'review_alert', 'hwm', 'recover'):
+for m in ('paper', 'ibs_trend', 'relval', 'risk_cap', 'pb_pos', 'review_alert', 'hwm', 'recover'):
     try:
         _argv = sys.argv; sys.argv = ['x']
         if m in ('review_alert', 'recover'):
@@ -56,6 +56,11 @@ if I:
         ok("3% cap IBS-LONG size", abs(I.size_frac(I.stop_pct('long', day), day) - (3 / 5.25 if day >= '2026-12-02' else 1.0)) < 1e-9,
            f"{I.size_frac(I.stop_pct('long', day), day):.0%} of the account")
 if R: ok("RELVAL 3% cap and inverse half size dated", getattr(R, 'CAP_FROM', '') == '2026-12-02' and R.INV_HALF_FROM == '2026-12-02' and R.RISK == 3.0)
+C = mods.get('risk_cap')
+if C and I and R:
+    caps = {s: C.cap(s, day) for s in C.SYSTEMS}
+    ok("risk caps (v5.2.84)", all(c == (1.5 if day >= '2026-12-22' and C.count(s, day) < 10 else 3.0) for s, c in caps.items()) and C.cap('PULLBACK', day) == 3.0, ', '.join(f"{s} {c:g}% ({C.count(s, day)}/10)" for s, c in caps.items()))
+    ok("size at the cap: MIRROR", abs(I.size_frac(1.0, day, 'mirror') - min(1.0, caps['MIRROR'] / 3.0)) < 1e-9, f"{I.size_frac(1.0, day, 'mirror'):.0%} of the account")
 if P: ok("PULLBACK QQQ filter bounds", (P.PB_QQQ_MIN, P.PB_QQQ_MAX if day >= P.PB_MAX_FROM else P.PB_QQQ_MAX_OLD) == (-2.0, 1.5 if day >= '2026-12-03' else 1.0) and P.PB_FIRST_K == 12)
 # 4 exit paths on synthetic bars (100 = entry at the 9:35 open)
 if I:
@@ -106,6 +111,8 @@ for d, v in ibs.items():
     if d[:2] == '20' and v.get('status') == 'open' and d < day: exp.append(f"STALE IBS-TREND day trade {v.get('ticker')} from {d} still 'open' in the state file")
 for d, v in rel.items():
     if v.get('status') == 'open' and d < day: exp.append(f"STALE RELVAL {v.get('ticker')} from {d} still 'open' in the state file")
+if mods.get('pb_pos'):
+    for d, v in mods['pb_pos'].open_entries(): exp.append(('' if d == day else f'STALE record from {d}: ') + mods['pb_pos'].text(v))
 ok("no stale open day trades in the state files", not any(x.startswith('STALE') for x in exp))
 print(f"  BROKER MUST SHOW: {'; '.join(exp) if exp else 'a flat account with no open orders'} (check get_equity_positions, get_equity_orders by symbol + created_at_gte, get_advanced_orders)")
 print(f"SELFTEST {'OK' if not fails else f'FAILED ({len(fails)}): ' + ', '.join(fails)}")

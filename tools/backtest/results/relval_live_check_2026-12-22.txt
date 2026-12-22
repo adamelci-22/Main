@@ -1,0 +1,21 @@
+R.A 48 R.Z 72 min 1.0% k 2.5 sd; sessions 44 2026-10-15..2026-12-18
+2026-11-20 SOXX SIGNAL bar 68 -4.20%; IWM SIGNAL bar 68 +2.05%; XLK SIGNAL bar 60 -1.50%; DIA NO BARS | closest XLK 107% of its trigger | live: closed SDOW
+2026-11-23 no signal | closest DIA 57% of its trigger | live: none 
+2026-11-24 no signal | closest IWM 84% of its trigger | live: none 
+2026-11-30 DIA NO BARS; XLRE NO BARS; XLE NO BARS | closest IWM 42% of its trigger | live: none 
+2026-12-01 no signal | closest XLRE 61% of its trigger | live: none 
+2026-12-02 no signal | closest IWM 14% of its trigger | live: none 
+2026-12-03 no signal | closest SOXX 46% of its trigger | live: none 
+2026-12-04 no signal | closest XLRE 37% of its trigger | live: none 
+2026-12-07 no signal | closest IWM 33% of its trigger | live: none 
+2026-12-08 no signal | closest SOXX 50% of its trigger | live: none 
+2026-12-09 no signal | closest SOXX 46% of its trigger | live: none 
+2026-12-10 no signal | closest XLK 43% of its trigger | live: none 
+2026-12-11 no signal | closest XLE 64% of its trigger | live: none 
+2026-12-14 no signal | closest IWM 26% of its trigger | live: none 
+2026-12-15 no signal | closest DIA 33% of its trigger | live: none 
+2026-12-16 no signal | closest XLF 38% of its trigger | live: none 
+2026-12-17 no signal | closest XLK 42% of its trigger | live: none 
+2026-12-18 no signal | closest IWM 37% of its trigger | live: none 
+116 proxy-days compared, 0 mismatches
+2-year tape: 144 trades, 15-weekday windows: mean 4.6, zero trades in 7.1%, one or fewer in 22.9%

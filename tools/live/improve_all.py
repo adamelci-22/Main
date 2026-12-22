@@ -25,7 +25,7 @@ TARGET, TRIAL, RESET = 15, 5, '2026-12-02'   # governor 2026-12-02: 15 live trad
 SYSTEMS = ['PULLBACK', 'RELVAL', 'IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']; SHADOWED = ['RELVAL', 'IBS-LONG', 'MIRROR', 'DIP', 'OVERNIGHT']
 DIFF_PCT = 0.20            # a candidate is BETTER when the paired total beats the live rule by at least 0.20% of the account (D4.4) and its 5th-percentile bootstrap total is above 0
 HDR = ['day', 'system', 'cand', 'live_trade', 'cand_trade', 'live_pct', 'cand_pct', 'live_pick', 'cand_pick', 'differs']
-import paper as P, ibs_trend as I, relval as R
+import paper as P, ibs_trend as I, relval as R, risk_cap
 
 # ------------------------------------------------------------------ the live settings (read from the live code, so they cannot drift) and the candidates
 LIVE = dict(stop_long=I.IBS_LONG_STOP, stop_mirror=I.STOP_PCT, stop_dip=I.STOP_PCT, long_tp=None, dip_tp=I.DIP_TP_R, mir_lock=I.MIRROR_LOCK,
@@ -109,7 +109,7 @@ def ibs_day(store, d5, day, prm):
         if best is None or rv > best[1]: best = (p, rv, s, b)
     if not best: return None
     p, rv, s, b = best; kind, side = s['kind'], s['side']; e, px, why = sim_ibs(b, side, kind, prm)
-    leg = I.LEV * side * (px / e - 1) * 100 - I.COST; frac = min(1.0, I.RISK_CAP / (I.LEV * prm['stop_' + kind]))
+    leg = I.LEV * side * (px / e - 1) * 100 - I.COST; frac = min(1.0, risk_cap.cap(kind, day) / (I.LEV * prm['stop_' + kind]))
     return dict(kind=kind, pick=f"{p}:{kind}", leg=leg, pct=frac * leg, why=why)
 
 
@@ -147,7 +147,7 @@ def rel_day(store, d5, day, prm):
     j, p, rp, pb = max(same, key=lambda x: P.rvol(tb, base, x[1], x[0] + 1))
     e, px, why = sim_rel(pb, j + 1, rp, prm['tg'], prm['sm']); s = -1 if rp > 0 else 1; L = R.lev(p)
     leg = L * s * (px / e - 1) * 100 - R.COST; lr = L * abs(rp) * 100 * prm['sm']
-    frac = min(prm['inv_base'] if s < 0 else 1.0, R.RISK / lr)
+    frac = min(prm['inv_base'] if s < 0 else 1.0, risk_cap.cap('RELVAL', day) / lr)
     return dict(pick=f"{p}:{'inv' if s < 0 else 'long'}", leg=leg, pct=frac * leg, why=why)
 
 

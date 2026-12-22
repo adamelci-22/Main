@@ -92,6 +92,25 @@ def system(name, rows, day, tdays, specific):
     return meas, fg, n, gap, freq, got, exp
 
 
+def book(rows, day, tdays):
+    """Whole-book line (v5.2.84, governor 2026-12-22): every real trade of every system together, in % of the account."""
+    allr = sorted((r for r in rows if r['date'] <= day), key=lambda r: (r['date'], r['exit_time'])); x = [float(r['acct_pct']) for r in allr]; l = x[-WINDOW:]; b = BASE['BOOK']
+    f = lambda v: (sum(a for a in v if a > 0) / -sum(a for a in v if a < 0)) if any(a < 0 for a in v) else float('inf')
+    p, win, avg = f(l), 100 * sum(float(r['pnl_usd']) > 0 for r in allr[-WINDOW:]) / len(l), sum(l) / len(l); wd = set(tdays[-FREQ_DAYS:]); got = sum(r['date'] in wd for r in allr); exp = b['pace_per_day'] * len(wd)
+    g = [grade(v, b['p25'][k], b['p5'][k]) for k, v in (('pf', p), ('win', win), ('avg', avg))]; k = 0
+    for r in reversed(allr):
+        if float(r['pnl_usd']) > 0: break
+        k += float(r['pnl_usd']) < 0
+    tot = sum(float(r['pnl_usd']) for r in allr); v = 'ACT' if g.count('ACT') >= 2 else 'WATCH' if any(a != 'HEALTHY' for a in g) else 'HEALTHY'
+    print(f"\nWHOLE BOOK {day}  (all systems, last {len(l)} real trades, % of the account)")
+    for n, now_, kk, u, gg in (('Profit factor', f'{p:.2f}', 'pf', '', g[0]), ('Win rate', f'{win:.0f}%', 'win', '%', g[1]), ('Average trade', f'{avg:+.2f}%', 'avg', '%', g[2])):
+        line(n, now_, f"> {b['p25'][kk]:.2f}{u}  (2-yr avg {b[kk]:.2f}{u})", f"{b['p5'][kk]:.2f} to {b['p25'][kk]:.2f}{u}", f"< {b['p5'][kk]:.2f}{u}", gg)
+    print(f"  Trades, last {len(wd)} trading days: {got} vs {exp:.0f} expected ({100 * got / exp:.0f}% of pace)" + (' - LOW: check signals against the backtest' if got < 0.6 * exp else ''))
+    print(f"  Since Oct 16: {len(x)} trades, {sum(float(r['pnl_usd']) > 0 for r in allr)} wins, {'+' if tot >= 0 else '-'}${abs(tot):,.2f}. REAL losing streak {k} of 5 (A1.1).")
+    print(f"  WHOLE BOOK VERDICT: {v}" + (': put this at the top of the report' if v != 'HEALTHY' else ''))
+    return dict(book_trades=len(x), book_pf=f'{p:.2f}', book_win_pct=f'{win:.0f}', book_avg_pct=f'{avg:+.3f}', book_trades_30d=got, book_expected_30d=f'{exp:.1f}', book_streak=k, book_verdict=v)
+
+
 def verdict(meas, fg, extra, act_text):
     gs = [m[5] for m in meas] + extra
     acts = sum(g == 'ACT' for g in gs)
@@ -126,6 +145,7 @@ def main():
                 (f'Win rate, last {WINDOW} trades', 'n/a' if win is None else f'{win:.0f}%', wth + f'  ({wavg})', wtw, wta, grade(win, wh, ww)),
                 ('Average trade (% of position)', 'n/a' if avg is None else f'{avg:+.2f}%', ath + f'  ({aavg})', atw, ata, grade(avg, ah, aw))]
 
+    bk = book(rows, day, tdays)
     fm, ffg, fn, fgap, ffreq, fgot, fexp = system('FADE', rows, day, tdays, fade_specific)
     line('Drawdown from all-time high', f'{dd:.1f}%', '< 7%', '7-10%', '>= 10%', g_dd)
     print(f"      (account high ${hwm:,.2f}; hard stop at 25%)")
@@ -140,7 +160,8 @@ def main():
     hdr = ['date', 'fade_trades', 'fade_pf', 'pct_reach_2R', 'drawdown_pct', 'total_value', 'hwm', 'pf_status', 'reach_2R_status', 'dd_status', 'act_count', 'verdict',
            'pb_trades', 'pb_pf', 'pb_win_pct', 'pb_avg_pct', 'pb_pf_status', 'pb_win_status', 'pb_avg_status', 'pb_act_count', 'pb_verdict',
            'fade_exec_gap_pct', 'fade_exec_status', 'fade_trades_30d', 'fade_expected_30d', 'fade_freq_status',
-           'pb_exec_gap_pct', 'pb_exec_status', 'pb_trades_30d', 'pb_expected_30d', 'pb_freq_status']
+           'pb_exec_gap_pct', 'pb_exec_status', 'pb_trades_30d', 'pb_expected_30d', 'pb_freq_status',
+           'book_trades', 'book_pf', 'book_win_pct', 'book_avg_pct', 'book_trades_30d', 'book_expected_30d', 'book_streak', 'book_verdict']
     old = [r for r in csv.DictReader(open(LOG))] if os.path.exists(LOG) else []
     old = [r for r in old if r['date'] != day]
     num = lambda s: s.split(' ')[0]
@@ -149,7 +170,7 @@ def main():
                     pb_trades=pn, pb_pf=pm[0][1].split(' (n=')[0], pb_win_pct=pm[1][1].rstrip('%').replace('n/a', ''), pb_avg_pct=pm[2][1].rstrip('%').replace('n/a', ''),
                     pb_pf_status=pm[0][5], pb_win_status=pm[1][5], pb_avg_status=pm[2][5], pb_act_count=pacts, pb_verdict=pv.split(':')[0],
                     fade_exec_gap_pct='' if fgap is None else f'{fgap:+.2f}', fade_exec_status=fm[2][5], fade_trades_30d=fgot, fade_expected_30d=f'{fexp:.1f}', fade_freq_status=ffg,
-                    pb_exec_gap_pct='' if pgap is None else f'{pgap:+.2f}', pb_exec_status=pm[3][5], pb_trades_30d=pgot, pb_expected_30d=f'{pexp:.1f}', pb_freq_status=pfg))
+                    pb_exec_gap_pct='' if pgap is None else f'{pgap:+.2f}', pb_exec_status=pm[3][5], pb_trades_30d=pgot, pb_expected_30d=f'{pexp:.1f}', pb_freq_status=pfg, **bk))
     with open(LOG, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=hdr, lineterminator='\n', restval=''); w.writeheader(); w.writerows(sorted(old, key=lambda r: r['date']))
     print(f"\n  recorded in archive/health_log.csv")
