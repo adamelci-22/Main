@@ -1,0 +1,24 @@
+/home/user/Main/tools/backtest/xbi_blocked.py:36: RuntimeWarning: divide by zero encountered in scalar divide
+  a = np.array([t['pct'] * min(1, cap / RISK[t['fam']]) for t in P]); return len(a), a.sum(), a.mean(), 100 * (a > 0).mean(), a[a > 0].sum() / -a[a < 0].sum()
+XBI in the 9:35 family when the spread rule A1.7 (0.30%) blocks its leg (governor 2026-12-22 "Do all 7", item 5). Research only.
+sessions 455: 2025-01-03 .. 2026-10-30; family picks 93, XBI 20 (IBS-LONG 7, MIRROR 3, DIP 10); days with a replacement 1
+
+cap 3%
+  A every XBI pick trades                  book   +526%  max DD 10.3%  halves +116% / +190% | family 93 trades, sum +96.8, avg +1.04% of account, win 65%, PF 2.68
+  B XBI picks blocked, no replacement      book   +393%  max DD 11.0%  halves +91% / +158% | family 73 trades, sum +74.3, avg +1.02% of account, win 66%, PF 2.89
+  B2 LABU blocked only (LABD trades)       book   +409%  max DD 11.0%  halves +97% / +158% | family 76 trades, sum +77.8, avg +1.02% of account, win 64%, PF 2.71
+  C XBI off the list, next signal trades   book   +392%  max DD 11.0%  halves +91% / +158% | family 74 trades, sum +74.5, avg +1.01% of account, win 66%, PF 2.90
+  random half of the XBI picks blocked (200 draws)  median book +456%, 5th to 95th +393% to +541%
+  XBI picks alone                          20 trades, sum +22.5, avg +1.13% of account, win 60%, PF 2.22
+  replacements alone                       1 trades, sum +0.3, avg +0.26% of account, win 100%, PF -inf
+
+cap 1.5%
+  A every XBI pick trades                  book   +275%  max DD  7.1%  halves +78% / +111% | family 93 trades, sum +48.4, avg +0.52% of account, win 65%, PF 2.68
+  B XBI picks blocked, no replacement      book   +227%  max DD  7.4%  halves +66% / +97% | family 73 trades, sum +37.1, avg +0.51% of account, win 66%, PF 2.89
+  B2 LABU blocked only (LABD trades)       book   +232%  max DD  7.4%  halves +68% / +97% | family 76 trades, sum +38.9, avg +0.51% of account, win 64%, PF 2.71
+  C XBI off the list, next signal trades   book   +226%  max DD  7.4%  halves +65% / +97% | family 74 trades, sum +37.3, avg +0.50% of account, win 66%, PF 2.90
+  random half of the XBI picks blocked (200 draws)  median book +250%, 5th to 95th +229% to +275%
+  XBI picks alone                          20 trades, sum +11.3, avg +0.56% of account, win 60%, PF 2.22
+  replacements alone                       1 trades, sum +0.1, avg +0.13% of account, win 100%, PF -inf
+
+XBI picks at the 1.5% cap: mean +0.56% of the account, bootstrap 90% range -0.05 to +1.21, chance the mean is at or below zero 7%
