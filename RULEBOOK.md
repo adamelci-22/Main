@@ -672,8 +672,20 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Container:** restarted before 8:41 (uptime 0); the hook and the 8:41 trigger revived it. The 9:30 waiter was started on the new container (a first attempt exited at once and was restarted).
 - **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force.
 
+**Wednesday 2026-12-23, 9:00 research (morning trigger fired 8:41 ET, container restarted, uptime 0). NO IBS-TREND SIGNAL.**
+- **9:00 value (A1.2 base): $1,384.44** (cash, flat, no open or advanced orders). Daily loss limit (3%) fires at $1,342.91. Drawdown stop clear: high $1,634.56, stop level $1,225.92, -15.30%.
+- **Controls:** real losing streak 3 of 5 (TECS 12-15, TZA 12-18, UVXY 12-22). Earnings clear: MSFT 2027-01-27, NVDA 2027-02-24 (both tentative). Regular session today. 12-24 is an early close and a no-trade day, so no overnight leg is bought today (B7).
+- **PULLBACK QQQ filter:** QQQ prior day -1.29% -> PULLBACK on today.
+- **Risk caps:** 1.5% on IBS-LONG (0/10), MIRROR (2/10), DIP (1/10), RELVAL (1/10).
+- **RELVAL trigger levels |rp|:** SOXX 4.22%, IWM 1.73%, XLK 1.00%, DIA 1.77%, XLF 2.02%, XLRE 2.72%, XLE 2.37%.
+- **RVOL baseline:** 20 sessions 2026-11-24..12-22 -> `archive/paper_rvol_2026-12-23.json`. Selftest OK.
+- **Corporate actions:** quotes only, no notice search run. No fund is near the 20% exclusion. Premarket: SOXX -1.3%, SOXL -4.3%, SOXS +4.6%, QQQ -0.2%, IWM +0.1%, UVXY -0.7%. SSG book is wide (26.17 x 30.93), the spread check applies at order time.
+- **Context:** the web search found no 2026-12-23 economic calendar. Scheduled releases are not verified.
+- **Triggers (A2):** all 9 standing ones enabled. Christmas pause 12-24 16:00 ET and re-enable 12-28 8:00 ET are set. No pending proposal, no approved challenger.
+
 ## E6. Known issues
 
+- **2026-12-23 (Wednesday): two restarts, both outside market hours,** found at 01:14 ET and at 8:41 ET (uptime 1 and 0 minutes). Account flat, no open orders. No slot missed, no loss.
 - **2026-12-22 (Tuesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat. No loss. **UVXY PULLBACK deviations, same day:** protection went in 2 min 43 s after the 11:17:00 fill, the exits were GFD (B5.1.5 says GTC), and the `live_trades.csv` row was added at 12:26, not at the 11:39 exit (B5.8). No loss from any of them: the lowest bar before the stops went in was 17.90. Full month audit: `archive/audit_2026-12-22.md`.
 - **2026-12-18 (Friday): second restart at 9:59 ET** (uptime 0 at the hook) with the MIRROR TZA open (47 sh at 52.3467). Broker matched state: 47 TZA, stop-market 50.77 GTC confirmed resting. All waiters 10:00 to 11:55 restarted at 9:59 to 10:01. Last manage was the 9:55 slot. No loss.
 - **2026-12-18 (Friday): third restart at 13:30 ET** (uptime 0 at the hook), account flat after the 11:02 TZA MIRROR stop-out (-$74.04). Broker matched state: no positions, no open or advanced orders, cash $2,399.04. No waiters needed at the time. The 13:30 close ran by hand from the trigger (hwm check, paper close, health, improve ticks, scorecard). RELVAL blocked for the day by the IBS-TREND stop-out, so only the 15:55 waiter is needed. No loss.
