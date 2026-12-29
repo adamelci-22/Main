@@ -672,6 +672,19 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Container:** restarted before 8:41 (uptime 0); the hook and the 8:41 trigger revived it. The 9:30 waiter was started on the new container (a first attempt exited at once and was restarted).
 - **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force.
 
+**Tuesday 2026-12-29, 9:00 research (morning trigger fired 8:41 ET, container restarted, uptime 0, v5.2.84). NO IBS-TREND SIGNAL. NVD BARRED TODAY.**
+- **9:00 value (A1.2 base): $1,384.44** (cash, flat, no open or advanced orders). Daily loss limit (3%) fires at $1,342.91. Drawdown stop clear: high $1,634.56, stop level $1,225.92, -15.30%.
+- **Controls:** real losing streak 3 of 5 (TECS 12-15, TZA 12-18, UVXY 12-22). Earnings clear: MSFT 2027-01-27, NVDA 2027-02-24 (both tentative). Regular session today.
+- **PULLBACK QQQ filter:** QQQ prior day +0.22% -> PULLBACK on today.
+- **IBS-TREND:** nearest was XBI, below its average with IBS 0.18, and IWM, below with IBS 0.38 (MIRROR needs above 0.95). No 9:35 waiter.
+- **Risk caps:** 1.5% on IBS-LONG (0/10), MIRROR (2/10), DIP (1/10), RELVAL (1/10).
+- **RELVAL trigger levels |rp|:** SOXX 3.72%, IWM 1.33%, XLK 1.00%, DIA 1.25%, XLF 1.71%, XLRE 2.41%, XLE 2.26%.
+- **RVOL baseline:** 20 sessions 2026-11-30..12-28 (one half day, 12-24) -> `archive/paper_rvol_2026-12-29.json`. Selftest OK.
+- **Corporate actions:** the broker's adjusted prior close for NVD is $4.0897 against a raw close of $4.66 (-12.2%) while NVDA is flat (141.76 vs 141.85). This looks like a distribution of about $0.57 going ex today. Inferred from the broker feed: a web search found no December 2026 notice. The move is under the 20% line, but both PULLBACK EMAs carry over from the prior session (B3.3), so NVD's 9 and 20 EMA start the day about 14% too high. NVD is barred for the day with `paper.py --skip NVD` (C2 step 3). Smaller adjustments (under 1%) on SOXL, SOXS, TNA, TECS, LABD, FAS, FAZ, MSFU, YINN: not excluded.
+- **Premarket:** QQQ -0.3%, SOXX -1.1%, SOXL -3.5%, SOXS +3.8%, IWM -0.2%, XLK -0.1%, NVDA -0.1%, UVXY flat.
+- **Context (web search, not checked against the agencies):** house price index and Dallas Fed services index today. Fed minutes Wednesday 14:00 ET. Friday 01-01 closed.
+- **Triggers (A2):** the 9 standing ones are enabled. No pending proposal, no approved challenger.
+
 **Monday 2026-12-28, 9:00 research (morning trigger fired 8:41 ET, v5.2.84). NO IBS-TREND SIGNAL.**
 - **9:00 value (A1.2 base): $1,384.44** (cash, flat, no open or advanced orders). Daily loss limit (3%) fires at $1,342.91. Drawdown stop clear: high $1,634.56, stop level $1,225.92, -15.30%.
 - **Controls:** real losing streak 3 of 5 (TECS 12-15, TZA 12-18, UVXY 12-22). Earnings clear: MSFT 2027-01-27, NVDA 2027-02-24 (both tentative). Regular session today. Prior trading day is 12-23 (12-24 is in NO_TRADE).
@@ -697,6 +710,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-29 (Tuesday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. Account flat, no open orders. Waiters 9:30 and 10:00 to 10:40 started by 8:43. No slot missed, no loss.
 - **2026-12-28 (Monday): container restart at 8:00 ET,** first wake after the Christmas pause (12-24 16:00 ET to 12-28 8:00 ET). Cause: idle container. Account flat, no open orders. No slot missed, no loss.
 - **2026-12-23 (Wednesday): two restarts, both outside market hours,** found at 01:14 ET and at 8:41 ET (uptime 1 and 0 minutes). Account flat, no open orders. No slot missed, no loss.
 - **2026-12-22 (Tuesday): restart before 8:41 ET** (uptime 0 at the hook). Account flat. No loss. **UVXY PULLBACK deviations, same day:** protection went in 2 min 43 s after the 11:17:00 fill, the exits were GFD (B5.1.5 says GTC), and the `live_trades.csv` row was added at 12:26, not at the 11:39 exit (B5.8). No loss from any of them: the lowest bar before the stops went in was 17.90. Full month audit: `archive/audit_2026-12-22.md`.
