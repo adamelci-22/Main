@@ -227,5 +227,13 @@
  "2026-12-29": {
   "signals": {},
   "status": "none"
+ },
+ "overnight": {
+  "2026-12-29": {
+   "proxy": "FXI",
+   "ref": 31.16,
+   "status": "open",
+   "ticker": "YINN"
+  }
  }
 }
