@@ -3,11 +3,14 @@
   "fill": 39.0871,
   "fill_seen": "2026-12-30T11:00:41-05:00",
   "limit": 39.16,
+  "oco_id": "6b352449-0b98-4799-bcc3-74975961bc38",
   "order_id": "6b352a9d-798d-48b5-8f58-e52865015066",
+  "protect_sec": 6,
   "sent": "2026-12-30T11:00:33-05:00",
   "shares": 36,
-  "status": "filled",
+  "status": "protected",
   "stop": 38.8,
+  "stop_id": "6b352aa7-cb43-43e0-8356-cb0cc066a0f0",
   "target": 39.5,
   "ticker": "SOXS"
  }
