@@ -8,10 +8,11 @@
   "protect_sec": 6,
   "sent": "2026-12-30T11:00:33-05:00",
   "shares": 36,
-  "status": "runner",
+  "status": "closed",
   "stop": 38.8,
   "stop_id": "6b352f42-1d3c-47fe-b26b-7e509c7dd138",
   "target": 39.5,
-  "ticker": "SOXS"
+  "ticker": "SOXS",
+  "why": "13:30 time exit"
  }
 }
