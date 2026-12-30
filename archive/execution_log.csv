@@ -138,3 +138,5 @@ date,ticker,system,side,purpose,checkpoint_et,sent_et_sec,ack_et_sec,bid,ask,spr
 2026-12-22,UVXY,PULLBACK,sell,stop_fill,11:35,,11:39:54,,,,17.72,17.72,17.72,0.00,26,"OCO stop leg filled 26 @ 17.72 at 11:39:54; target leg cancelled; trade -$14.60 net; flat cash $1384.44",,
 2026-12-29,YINN,OVERNIGHT,buy,entry,15:55,15:55:31,15:55:31,19.04,19.05,0.05,19.045,19.07,19.045,0.00,36,"first live OVERNIGHT entry, proxy FXI; marketable limit filled 36 @ 19.045 at 15:55:31.7; first live YINN fill; exit 12-30 9:35 slot",0.5,
 2026-12-29,YINN,OVERNIGHT,sell,stop_placed,15:55,15:55:37,15:55:37,,,,19.045,17.14,,,36,"GTC stop-market 17.14 (fill x 0.90) confirmed 5.6 s after the fill, order 6b341e49-18f5-4ae5-84e1-64a2d1b68267",,
+2026-12-30,YINN,OVERNIGHT,sell,stop_cancelled,09:35,09:35:09,09:35:09,,,,,17.14,,,36,overnight GTC stop 6b341e49 cancelled for the 9:35 exit,,
+2026-12-30,YINN,OVERNIGHT,sell,exit,09:35,09:35:14,09:35:14,19.91,19.92,0.05,19.91,19.89,19.90,0.05,36,"B7.5 exit, marketable limit filled 36 @ 19.90 in 0.1 s; +30.76 net of 0.02 fees; flat cash 1415.20",0.1,
