@@ -234,9 +234,11 @@
  },
  "overnight": {
   "2026-12-29": {
+   "exit_day": "2026-12-30",
+   "pct": 4.561,
    "proxy": "FXI",
    "ref": 31.16,
-   "status": "open",
+   "status": "closed",
    "ticker": "YINN"
   }
  }
