@@ -672,6 +672,18 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Container:** restarted before 8:41 (uptime 0); the hook and the 8:41 trigger revived it. The 9:30 waiter was started on the new container (a first attempt exited at once and was restarted).
 - **Cycle:** all six counters 0 of 15 since 2026-12-02 (D4.2). Change freeze D3.6 in force.
 
+**Wednesday 2026-12-30, 9:00 research (morning trigger fired 8:41 ET, container restarted, uptime 0, v5.2.84). NO IBS-TREND SIGNAL. OVERNIGHT YINN HELD, SOLD AT 9:35.**
+- **9:00 value (A1.2 base): $1,419.36** (pre-open, read 8:41 ET: $698.82 cash plus YINN $720.54). Daily loss limit (3%) fires at $1,376.78. Drawdown stop clear: high $1,634.56, stop level $1,225.92, -13.17%.
+- **Overnight position (B7):** 36 YINN bought 12-29 15:55 at $19.045, pre-open mark $20.015 (+5.1%, +$34.92). Bid $19.92, ask $20.02. GTC stop-market $17.14 confirmed at the broker. Exit at the 9:35 slot (B7.5), not at 9:30.
+- **Controls:** real losing streak 3 of 5 (TECS 12-15, TZA 12-18, UVXY 12-22). Earnings clear: MSFT 2027-01-27, NVDA 2027-02-24 (both tentative). Regular session today.
+- **PULLBACK QQQ filter:** QQQ prior day -0.59% -> PULLBACK on today.
+- **Risk caps:** 1.5% on IBS-LONG (0/10), MIRROR (2/10), DIP (1/10), RELVAL (1/10).
+- **RELVAL trigger levels |rp|:** SOXX 3.56%, IWM 1.37%, XLK 1.00%, DIA 1.26%, XLF 1.71%, XLRE 2.25%, XLE 2.34%.
+- **RVOL baseline:** 20 sessions 2026-12-01..12-29 -> `archive/paper_rvol_2026-12-30.json`. Selftest OK.
+- **Corporate actions:** none. Raw and adjusted prior closes match on all 39 symbols checked. The NVD bar of 12-29 is lifted.
+- **Premarket:** QQQ +0.5%, SOXX +1.0%, SOXL +2.9%, SOXS -2.9%, IWM +0.1%, XLK +0.7%, FXI +1.5%, XLE -0.7%, NVDA +0.7%, UVXY -0.2%.
+- **Triggers (A2):** the 9 standing ones are enabled. No pending proposal, no approved challenger.
+
 **Tuesday 2026-12-29, 9:00 research (morning trigger fired 8:41 ET, container restarted, uptime 0, v5.2.84). NO IBS-TREND SIGNAL. NVD BARRED TODAY.**
 - **9:00 value (A1.2 base): $1,384.44** (cash, flat, no open or advanced orders). Daily loss limit (3%) fires at $1,342.91. Drawdown stop clear: high $1,634.56, stop level $1,225.92, -15.30%.
 - **Controls:** real losing streak 3 of 5 (TECS 12-15, TZA 12-18, UVXY 12-22). Earnings clear: MSFT 2027-01-27, NVDA 2027-02-24 (both tentative). Regular session today.
@@ -710,6 +722,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 
 ## E6. Known issues
 
+- **2026-12-30 (Wednesday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. YINN 36 shares and its GTC stop $17.14 confirmed at the broker at 8:41. Waiters 9:30, 9:35 and 10:00 to 10:40 started by 8:45. No slot missed, no loss.
 - **2026-12-29 (Tuesday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. Account flat, no open orders. Waiters 9:30 and 10:00 to 10:40 started by 8:43. No slot missed, no loss.
 - **2026-12-28 (Monday): container restart at 8:00 ET,** first wake after the Christmas pause (12-24 16:00 ET to 12-28 8:00 ET). Cause: idle container. Account flat, no open orders. No slot missed, no loss.
 - **2026-12-23 (Wednesday): two restarts, both outside market hours,** found at 01:14 ET and at 8:41 ET (uptime 1 and 0 minutes). Account flat, no open orders. No slot missed, no loss.
