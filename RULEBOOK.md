@@ -790,7 +790,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 - **Local git can desync from the remote.** If a push is rejected, fetch and merge; never force-push.
 - **Early-close days and holidays** aren't handled by `paper.py`, so they're not traded (A1.10).
 - **Daylight saving ends 2026-11-01.** Trigger UTC times shift one hour from 11-02. Handled in v5.2.15 by `et2utc.sh` and an offset-free `slot_clock.sh`.
-- **Dated chores:** the 2027 holiday and early-close calendar was added to `paper.py` on 2026-10-24 (source: NYSE hours-calendars page; only Fri 2027-11-26 shows as an early close; re-check the page in December 2026); the bimonthly session-reset reminder fires 2026-11-01 (`trig_01Dwv81fMNH5Rw141Uy3wLKP`); Thanksgiving 2026-11-26 closed and Fri 11-27 early close are already in `NO_TRADE`; extend `NO_TRADE` for 2028 before 2027-12-31.
+- **Dated chores:** the 2027 holiday and early-close calendar was added to `paper.py` on 2026-10-24 (source: NYSE hours-calendars page; only Fri 2027-11-26 shows as an early close; re-checked 2026-12-31: all 11 dates for 2027 match; the page lists for 2028: closed 01-17, 02-21, 04-14, 05-29, 06-19, 07-04, 09-04, 11-23, 12-25, early close 07-03 and 11-24); the bimonthly session-reset reminder fires 2026-11-01 (`trig_01Dwv81fMNH5Rw141Uy3wLKP`); Thanksgiving 2026-11-26 closed and Fri 11-27 early close are already in `NO_TRADE`; extend `NO_TRADE` for 2028 before 2027-12-31.
 - **Stress findings:**
   - semis carry the most;
   - a few big days matter;
