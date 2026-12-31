@@ -19,11 +19,14 @@
   "fill": 17.1188,
   "fill_seen": "2026-12-31T12:35:54-05:00",
   "limit": 17.15,
+  "oco_id": "6b36836a-5114-423a-b2e6-7f046fcc8c8d",
   "order_id": "6b369264-e8b0-45c3-8f6d-5124b78d3ddd",
+  "protect_sec": 1,
   "sent": "2026-12-31T12:35:54-05:00",
   "shares": 83,
-  "status": "filled",
+  "status": "protected",
   "stop": 16.97,
+  "stop_id": "6b36926c-eb42-4b10-9185-7432faef329e",
   "target": 17.29,
   "ticker": "UVXY"
  }
