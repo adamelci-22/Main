@@ -24,9 +24,9 @@
   "protect_sec": 1,
   "sent": "2026-12-31T12:35:54-05:00",
   "shares": 83,
-  "status": "protected",
+  "status": "runner",
   "stop": 16.97,
-  "stop_id": "6b36926c-eb42-4b10-9185-7432faef329e",
+  "stop_id": "6b3694b0-0394-4209-87fe-a15cb805ff99",
   "target": 17.29,
   "ticker": "UVXY"
  }
