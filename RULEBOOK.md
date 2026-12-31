@@ -735,6 +735,7 @@ Earlier E5 text is kept in `archive/e5_history.md`.
 ## E6. Known issues
 
 - **2026-12-31 (Thursday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. Account flat, no orders. Waiters 9:30 and 10:00 to 10:40 started by 8:45. No slot missed, no loss.
+- **2026-12-31 (Thursday): container restart at 13:30 ET, during the 13:30 close.** Cause: the host replaced the container while the C4 chain ran. The disk was new: the scratchpad, the bar files and the uncommitted close output were lost. The repo was clean at the 13:25 commit. Broker checked: flat at $1,442.90, no orders. All 24 waiters (13:35 to 15:30) restarted by 13:32, bars fetched again, close rerun from the start. No slot missed, no loss.
 - **2026-12-30 (Wednesday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. YINN 36 shares and its GTC stop $17.14 confirmed at the broker at 8:41. Waiters 9:30, 9:35 and 10:00 to 10:40 started by 8:45. No slot missed, no loss.
 - **2026-12-29 (Tuesday): container restart before 8:41 ET** (uptime 0 at the hook). Cause: idle container overnight. Account flat, no open orders. Waiters 9:30 and 10:00 to 10:40 started by 8:43. No slot missed, no loss.
 - **2026-12-28 (Monday): container restart at 8:00 ET,** first wake after the Christmas pause (12-24 16:00 ET to 12-28 8:00 ET). Cause: idle container. Account flat, no open orders. No slot missed, no loss.
